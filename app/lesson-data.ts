@@ -1,9 +1,11 @@
+import week13 from "../content/week13-lessons.json";
 import pi from "../content/pi-agent-lessons.json";
 import ubuntu from "../content/ubuntu-lessons.json";
 import databases from "../content/database-lessons.json";
 import lessons from "../content/lessons.json";
 import type { Language, Lesson, UnitId } from "./data";
 export function getLesson(lang: Language, week: UnitId): Lesson {
+  if (week === 13) return week13[lang] as Lesson;
   if (week === "pi-agent") return pi[lang] as Lesson;
   if (week === "ubuntu-deploy") return ubuntu[lang] as Lesson;
   if (week === "databases") return databases[lang] as Lesson;
