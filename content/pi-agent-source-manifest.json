@@ -1,0 +1,26 @@
+[
+  {
+    "week": "pi-agent",
+    "language": "zh",
+    "source": "pi-agent-zh.pptx",
+    "download": "pi-agent-zh.pptx",
+    "slides": 64,
+    "sha256": "1c3d6e8576bec379ae6b75726e7070bf31ca8665ccc92078506568af8125b16b"
+  },
+  {
+    "week": "pi-agent",
+    "language": "en",
+    "source": "pi-agent-en.pptx",
+    "download": "pi-agent-en.pptx",
+    "slides": 64,
+    "sha256": "aeefffd7dfcdbea83399ffe18bcfc2b1bece6a80426fb319a270e68feee4a61c"
+  },
+  {
+    "week": "pi-agent",
+    "language": "ja",
+    "source": "pi-agent-ja.pptx",
+    "download": "pi-agent-ja.pptx",
+    "slides": 64,
+    "sha256": "c713486540e13cec7347618c78db9bc63379e10e34de08d4a250964a08917b74"
+  }
+]

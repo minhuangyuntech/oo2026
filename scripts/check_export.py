@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import zipfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'out'
@@ -39,7 +40,9 @@ database_lessons=json.loads((ROOT/"content/database-lessons.json").read_text(enc
 lessons.update({f"{lang}-databases": lesson for lang,lesson in database_lessons.items()})
 ubuntu_lessons=json.loads((ROOT/"content/ubuntu-lessons.json").read_text(encoding="utf-8"))
 lessons.update({f"{lang}-ubuntu-deploy": lesson for lang,lesson in ubuntu_lessons.items()})
-units=[1,2,3,4,5,6,7,8,12,"testing","gui","django","pygame","memory","pypi","django-case","databases","ubuntu-deploy"]
+pi_lessons=json.loads((ROOT/"content/pi-agent-lessons.json").read_text(encoding="utf-8"))
+lessons.update({f"{lang}-pi-agent": lesson for lang,lesson in pi_lessons.items()})
+units=["pi-agent",1,2,3,4,5,6,7,8,12,"testing","gui","django","pygame","memory","pypi","django-case","databases","ubuntu-deploy"]
 for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/ja','ja')]:
     home=pages[prefix+'/']
     assert home.lang == html_lang
@@ -63,6 +66,26 @@ for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/
             if parsed.fragment and target.suffix=='.html':
                 assert unquote(parsed.fragment) in Page(target).ids,(route,'missing target anchor',url)
 for week in range(7,19):assert f'/week/{week}/' in pages
+
+# Pi lessons preserve all 64 slides and each complete, editable code block.
+ns={'a':'http://schemas.openxmlformats.org/drawingml/2006/main','p':'http://schemas.openxmlformats.org/presentationml/2006/main'}
+for lang,prefix in [('zh',''),('en','/en'),('ja','/ja')]:
+    lesson=pi_lessons[lang]
+    page=pages[prefix+'/pi-agent/']
+    assert [s['number'] for s in lesson['slides']]==list(range(1,65))
+    assert {f'chapter-{n}' for n in range(1,11)}<=page.ids
+    assert all(BASE+p+'/pi-agent/' in page.links for p in ['', '/en', '/ja'])
+    assert BASE+'/materials/'+lesson['download'] in page.links
+    with zipfile.ZipFile(ROOT/'public/materials'/lesson['download']) as z:
+        assert len([p for p in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',p)])==64
+        table_count=0
+        for slide in lesson['slides']:
+            xml=ET.fromstring(z.read(f'ppt/slides/slide{slide["number"]}.xml'))
+            textboxes=['\n'.join(''.join(p.itertext()) for p in box.findall('a:p',ns)) for box in xml.findall('.//p:txBody',ns)]
+            for snippet in slide.get('snippets',[]):
+                assert snippet['code'] in textboxes,(lang,slide['number'],'code must remain one copyable text box')
+            table_count+=len(xml.findall('.//a:tbl',ns))
+        assert table_count==9,(lang,table_count)
 
 # Public Ubuntu lessons must keep the connection details as placeholders.
 for lang, prefix in [('zh', ''), ('en', '/en'), ('ja', '/ja')]:
@@ -135,7 +158,7 @@ for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/
     html=(OUT/route.lstrip('/')/'index.html').read_text(encoding='utf-8')
     assert 'rel="canonical" href="https://minhuangyuntech.github.io'+BASE+route+'"' in html
 
-manifest=[source for name in ['source-manifest.json','additional-source-manifest.json','django-source-manifest.json','pygame-source-manifest.json','memory-source-manifest.json','week8-source-manifest.json','week12-source-manifest.json','testing-source-manifest.json','week7-source-manifest.json','pypi-source-manifest.json','django-case-source-manifest.json','database-source-manifest.json','ubuntu-source-manifest.json'] for source in json.loads((ROOT/'content'/name).read_text(encoding='utf-8'))]
+manifest=[source for name in ['source-manifest.json','additional-source-manifest.json','django-source-manifest.json','pygame-source-manifest.json','memory-source-manifest.json','week8-source-manifest.json','week12-source-manifest.json','testing-source-manifest.json','week7-source-manifest.json','pypi-source-manifest.json','django-case-source-manifest.json','database-source-manifest.json','ubuntu-source-manifest.json','pi-agent-source-manifest.json'] for source in json.loads((ROOT/'content'/name).read_text(encoding='utf-8'))]
 for source in manifest:
     file=ROOT/'public/materials'/source['download']
     assert hashlib.sha256(file.read_bytes()).hexdigest()==source['sha256'],source['source']
