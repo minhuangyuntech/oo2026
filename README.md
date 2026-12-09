@@ -169,3 +169,11 @@ PygameApp 持有原有 Game，處理事件、縮放座標與繪圖。物件標�
 三語 Django 實作頁的 `#mblog-download` 提供 `materials/mblog-complete.zip` 與三語 HTML 安裝指南。專案原始碼位於 `examples/mblog/`，ZIP 不包含資料庫、使用者帳密或虛擬環境。
 
 修改專案或 README 後，先安裝 `examples/mblog/requirements.txt`，執行 `python scripts/build_mblog_package.py` 重新產生 ZIP、三語指南與 manifest，再執行 `python scripts/check_mblog_package.py`。檢查會從下載 ZIP 解壓縮、套用 migration、重複匯入示範資料、執行 11 項測試、收集靜態資源並核對 Bootstrap 與三語指南。網站建置後另執行 `python scripts/check_export.py` 驗證三語下載入口。
+
+## 第 14 週：Python、JavaScript 與 LLM 應用
+
+三語路徑為 `/week/14/`、`/en/week/14/`、`/ja/week/14/`，各 67 頁、7 章，依 3 小時安排。`content/week14-slides.json` 保存共同教材來源，執行 `python scripts/sync_week14.py` 重建網頁內容；PPTX 位於 `public/materials/week-14-{zh,en,ja}.pptx`，雜湊記錄於 `content/week14-source-manifest.json`。
+
+`public/materials/ai-course-feedback-analyzer.zip` 包含完整 Django / SQLite / pandas / Pydantic / Chart.js / htmx 專案、三語介面與 README、合成 CSV、測試及 `examples/` 獨立範例。預設 demo 不呼叫模型，另可設定 OpenRouter 或 Ollama。GitHub Pages 僅提供教材與下載；Django 需在學生自己的環境執行。
+
+執行 `python scripts/check_week14_package.py public/materials/ai-course-feedback-analyzer.zip` 做結構檢查；在裝好 ZIP 中依賴的隔離環境加上 `--run`，驗證 migration、Django 測試及 demo 匯出。CI 會建立獨立虛擬環境執行上述檢查。`scripts/check_export.py` 核對三語路由、章節、下載及完整可複製的程式碼文字框。
