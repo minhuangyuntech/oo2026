@@ -1124,7 +1124,7 @@
       "type": "list",
       "items": [
         "選擇繁體中文、English 或日本語。",
-        "上傳 sample_feedback.csv，檢查匯入的回饋筆數。",
+        "上傳 data/demo.csv，檢查匯入的回饋筆數。",
         "按下分析，等待全部結果驗證並存入資料庫。",
         "查看主題統計圖，篩選單一主題，再下載 Excel。"
       ],
@@ -2495,7 +2495,7 @@
       "type": "list",
       "items": [
         "Choose Traditional Chinese, English or Japanese.",
-        "Upload sample_feedback.csv and check the imported record count.",
+        "Upload data/demo.csv and check the imported record count.",
         "Start analysis; wait for all results to be validated and saved.",
         "View the topic chart, filter one topic and download Excel."
       ],
@@ -3866,7 +3866,7 @@
       "type": "list",
       "items": [
         "繁體中文・English・日本語から選ぶ。",
-        "sample_feedback.csv を送り、読込件数を確認する。",
+        "data/demo.csv を送り、読込件数を確認する。",
         "分析を押し、全結果の検証と DB 保存を待つ。",
         "主題別グラフを見て絞り込み、Excel を取得する。"
       ],

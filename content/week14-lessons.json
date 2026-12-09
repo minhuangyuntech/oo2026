@@ -1737,7 +1737,7 @@
           },
           {
             "type": "text",
-            "text": "上傳 sample_feedback.csv，檢查匯入的回饋筆數。"
+            "text": "上傳 data/demo.csv，檢查匯入的回饋筆數。"
           },
           {
             "type": "text",
@@ -3805,7 +3805,7 @@
           },
           {
             "type": "text",
-            "text": "Upload sample_feedback.csv and check the imported record count."
+            "text": "Upload data/demo.csv and check the imported record count."
           },
           {
             "type": "text",
@@ -5873,7 +5873,7 @@
           },
           {
             "type": "text",
-            "text": "sample_feedback.csv を送り、読込件数を確認する。"
+            "text": "data/demo.csv を送り、読込件数を確認する。"
           },
           {
             "type": "text",
