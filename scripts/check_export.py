@@ -46,7 +46,9 @@ week13_lessons=json.loads((ROOT/"content/week13-lessons.json").read_text(encodin
 lessons.update({f"{lang}-13": lesson for lang,lesson in week13_lessons.items()})
 week14_lessons=json.loads((ROOT/"content/week14-lessons.json").read_text(encoding="utf-8"))
 lessons.update({f"{lang}-14": lesson for lang,lesson in week14_lessons.items()})
-units=["pi-agent",1,2,3,4,5,6,7,8,12,13,14,"testing","gui","django","pygame","memory","pypi","django-case","databases","ubuntu-deploy"]
+week15_lessons=json.loads((ROOT/"content/week15-lessons.json").read_text(encoding="utf-8"))
+lessons.update({f"{lang}-15": lesson for lang,lesson in week15_lessons.items()})
+units=["pi-agent",1,2,3,4,5,6,7,8,12,13,14,15,"testing","gui","django","pygame","memory","pypi","django-case","databases","ubuntu-deploy"]
 for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/ja','ja')]:
     home=pages[prefix+'/']
     assert home.lang == html_lang
@@ -162,7 +164,7 @@ for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/
     html=(OUT/route.lstrip('/')/'index.html').read_text(encoding='utf-8')
     assert 'rel="canonical" href="https://minhuangyuntech.github.io'+BASE+route+'"' in html
 
-manifest=[source for name in ['source-manifest.json','additional-source-manifest.json','django-source-manifest.json','pygame-source-manifest.json','memory-source-manifest.json','week8-source-manifest.json','week12-source-manifest.json','week13-source-manifest.json','week14-source-manifest.json','testing-source-manifest.json','week7-source-manifest.json','pypi-source-manifest.json','django-case-source-manifest.json','database-source-manifest.json','ubuntu-source-manifest.json','pi-agent-source-manifest.json'] for source in json.loads((ROOT/'content'/name).read_text(encoding='utf-8'))]
+manifest=[source for name in ['source-manifest.json','additional-source-manifest.json','django-source-manifest.json','pygame-source-manifest.json','memory-source-manifest.json','week8-source-manifest.json','week12-source-manifest.json','week13-source-manifest.json','week14-source-manifest.json','week15-source-manifest.json','testing-source-manifest.json','week7-source-manifest.json','pypi-source-manifest.json','django-case-source-manifest.json','database-source-manifest.json','ubuntu-source-manifest.json','pi-agent-source-manifest.json'] for source in json.loads((ROOT/'content'/name).read_text(encoding='utf-8'))]
 for source in manifest:
     file=ROOT/'public/materials'/source['download']
     assert hashlib.sha256(file.read_bytes()).hexdigest()==source['sha256'],source['source']
@@ -348,7 +350,7 @@ for lang,deck in testing_raw.items():
     layout=[([(b['type'],b.get('language')) for b in s['body']],'intro' in s,s.get('image','').replace(f'-{lang}-','-')) for s in deck]
     testing_layout=testing_layout or layout
     assert layout==testing_layout,lang
-    assert BASE+route in pages[prefix+'/'].links and BASE+route in pages[prefix+'/week/14/'].links
+    assert BASE+route in pages[prefix+'/'].links and BASE+route in pages[prefix+'/week/15/'].links
     for locale in ['','/en','/ja']:assert BASE+locale+'/testing/' in page.links
     assert BASE+'/materials/'+lesson['download'] in page.links and BASE+'/materials/'+lesson['examples'] in page.links
     images=[s['image'] for s in deck if s.get('image')]
@@ -378,6 +380,31 @@ for lang,deck in week7_raw.items():
     with zipfile.ZipFile(ROOT/'public/materials'/lesson['download']) as pptx:
         assert len([n for n in pptx.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)])==24
 topics=sum(len(lesson['slides']) for lesson in lessons.values())
+
+# Week 15 combines localized prompts with one shared offline Git repository.
+for lang,prefix in [('zh',''),('en','/en'),('ja','/ja')]:
+    lesson=week15_lessons[lang]
+    route=prefix+'/week/15/'
+    page=pages[route]
+    assert len(lesson['slides'])==84 and BASE+route in pages[prefix+'/'].links
+    assert {f'chapter-{n}' for n in range(1,12)}<=page.ids
+    assert all(BASE+loc+'/week/15/' in page.links for loc in ['','/en','/ja'])
+    assert BASE+'/archive/week-15/' in page.links
+    for name in [lesson['download'],lesson['examples'],'ai-course-feedback-analyzer.zip']:
+        assert BASE+'/materials/'+name in page.links
+    with zipfile.ZipFile(ROOT/'public/materials'/lesson['download']) as pptx:
+        assert len([n for n in pptx.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)])==84
+        for slide in lesson['slides']:
+            xml=ET.fromstring(pptx.read(f"ppt/slides/slide{slide['number']}.xml"))
+            boxes=['\n'.join(''.join(p.itertext()) for p in shape.findall('.//a:p',ns)) for shape in xml.findall('.//p:sp',ns)]
+            assert slide['title'] in [box.replace('\n',' ') for box in boxes], (lang,slide['number'])
+            for block in slide['body']:
+                if block['type']=='code':
+                    assert any(block['text'].rstrip('\n') in box for box in boxes),(lang,slide['number'],block['label'])
+with zipfile.ZipFile(ROOT/'public/materials/week-15-git-lab.zip') as lab:
+    assert lab.testzip() is None
+    assert {'feedback.bundle','README.zh-TW.md','README.en.md','README.ja.md'}<=set(lab.namelist())
+    assert lab.read('feedback.bundle').startswith(b'# v')
 
 # Week 14 preserves every code block as one editable PowerPoint text shape.
 week14_raw=json.loads((ROOT/'content/week14-slides.json').read_text(encoding='utf-8'))

@@ -1,0 +1,26 @@
+[
+  {
+    "week": 15,
+    "language": "zh",
+    "source": "week-15-zh.pptx",
+    "download": "week-15-zh.pptx",
+    "slides": 84,
+    "sha256": "54b5534123c7d5af50876155cc5a4fcece27212eeb49ede6b29259ce502154f8"
+  },
+  {
+    "week": 15,
+    "language": "en",
+    "source": "week-15-en.pptx",
+    "download": "week-15-en.pptx",
+    "slides": 84,
+    "sha256": "640b06431ac9811f562c5e866d75c3624014079e6a3c511eb3da9a106998c7ff"
+  },
+  {
+    "week": 15,
+    "language": "ja",
+    "source": "week-15-ja.pptx",
+    "download": "week-15-ja.pptx",
+    "slides": 84,
+    "sha256": "e3d649d1f95d967e91305fcbe8b0ef5b7e177a2fbce931502a1224524b1306f5"
+  }
+]
