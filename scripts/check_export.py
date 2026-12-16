@@ -390,7 +390,11 @@ for lang,prefix in [('zh',''),('en','/en'),('ja','/ja')]:
     assert {f'chapter-{n}' for n in range(1,12)}<=page.ids
     assert all(BASE+loc+'/week/15/' in page.links for loc in ['','/en','/ja'])
     assert BASE+'/archive/week-15/' in page.links
-    for name in [lesson['download'],lesson['examples'],'ai-course-feedback-analyzer.zip']:
+    pdf_name=f'week-15-{lang}.pdf'
+    pdf=(OUT/'materials'/pdf_name).read_bytes()
+    assert pdf.startswith(b'%PDF-') and pdf.rstrip().endswith(b'%%EOF'),pdf_name
+    assert pdf==(ROOT/'public/materials'/pdf_name).read_bytes(),pdf_name
+    for name in [lesson['download'],pdf_name,lesson['examples'],'ai-course-feedback-analyzer.zip']:
         assert BASE+'/materials/'+name in page.links
     with zipfile.ZipFile(ROOT/'public/materials'/lesson['download']) as pptx:
         assert len([n for n in pptx.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)])==84
