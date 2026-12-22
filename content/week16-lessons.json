@@ -1,0 +1,3188 @@
+{
+  "zh": {
+    "source": "week-16-zh.pptx",
+    "sourceLanguage": "zh",
+    "download": "week-16-zh.pptx",
+    "examples": "week-16-agent-lab.zip",
+    "slides": [
+      {
+        "number": 1,
+        "title": "AI 程式設計工具（二） 用代理修正 Django 匯出功能",
+        "intro": "另一個分頁更新了資料，舊畫面的下載連結會拿到哪一版？",
+        "body": [
+          {
+            "type": "text",
+            "text": "第 16 週 · AI 課程回饋分析器 · 雙分頁案例"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "兩份 Excel 的編號都對，內容卻不同",
+        "intro": "同一個瀏覽器開啟兩個分頁，使用同一個工作階段。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "分頁 A"
+          },
+          {
+            "type": "text",
+            "text": "4、9、14　中文"
+          },
+          {
+            "type": "text",
+            "text": "套用 pace 篩選後，畫面停留在第一次分析的結果。"
+          },
+          {
+            "type": "heading",
+            "text": "分頁 B"
+          },
+          {
+            "type": "text",
+            "text": "4、9、14　英文"
+          },
+          {
+            "type": "text",
+            "text": "將同一份 CSV 改用英文重新分析。資料庫已換成第二版。"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "舊連結為什麼下載到英文？",
+        "intro": "分頁 A 保留了畫面，伺服器收到下載請求時才查詢資料。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "操作",
+                "分頁 A 看到的內容",
+                "伺服器儲存的結果"
+              ],
+              [
+                "A 完成分析",
+                "中文，第 1 版",
+                "中文，第 1 版"
+              ],
+              [
+                "B 重新分析",
+                "仍是中文，第 1 版",
+                "英文，第 2 版"
+              ],
+              [
+                "A 按舊連結",
+                "畫面沒有更新",
+                "原版匯出第 2 版"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "畫面語言和分析語言由不同欄位控制",
+        "intro": "試著只將選單切換成日文。已儲存的中文摘要會繼續保留。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "lang"
+          },
+          {
+            "type": "text",
+            "text": "目前的操作介面"
+          },
+          {
+            "type": "text",
+            "text": "決定按鈕與錯誤訊息的語言。重新分析時也用來指定新的輸出語言。"
+          },
+          {
+            "type": "heading",
+            "text": "result_language"
+          },
+          {
+            "type": "text",
+            "text": "這一筆分析的語言"
+          },
+          {
+            "type": "text",
+            "text": "寫入 Feedback 物件，匯出後位於 Excel 的 F 欄。"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "舊畫面可以下載哪一版？",
+        "intro": "這個專案只保存最新結果。舊連結失效時，使用者需要重新整理。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "方案",
+                "按下舊連結後",
+                "需要的設計"
+              ],
+              [
+                "永遠給最新版",
+                "可能拿到沒看過的資料",
+                "清楚標示下載的是最新結果"
+              ],
+              [
+                "阻擋過期連結",
+                "回傳 409，提示重新整理",
+                "比較版本號，本案例採用此方案"
+              ],
+              [
+                "保留每一版",
+                "下載當時看到的內容",
+                "另存歷史資料並管理存取權"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "交給 AI 代理的任務範圍",
+        "intro": "把「匯出有問題」改寫成能重現、能驗收的需求。",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. 保留主題篩選和工作階段的隔離。下載連結要記住畫面上的版本。"
+          },
+          {
+            "type": "text",
+            "text": "2. 當資料已更新，停止下載並用目前介面的語言說明下一步。"
+          },
+          {
+            "type": "text",
+            "text": "3. 保留舊程式直接呼叫 /export/ 的行為。沒有版本號時，仍提供最新資料。"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "在本機重現問題",
+        "intro": "解壓縮範例，在含有 before 與 after 的目錄開啟終端機。以下使用 Python 3.12。",
+        "body": [
+          {
+            "type": "code",
+            "text": "python -m venv .venv\nsource .venv/bin/activate\ncd before\npython -m pip install -r requirements.txt\npython manage.py migrate\npython manage.py runserver 127.0.0.1:8000",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "Windows PowerShell 啟用指令為 .\\.venv\\Scripts\\Activate.ps1。安裝套件需要網路。"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "用兩個分頁重現舊連結",
+        "intro": "在本機開啟 http://127.0.0.1:8000/，使用預設的 demo 模式與範例 CSV。",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. A 選中文、載入範例並分析。篩選「課程進度」，保留目前畫面。"
+          },
+          {
+            "type": "text",
+            "text": "2. 同一瀏覽器另開 B，切換英文，重新載入範例並分析。不要重新整理 A。"
+          },
+          {
+            "type": "text",
+            "text": "3. 回到 A 下載 Excel。原版 F 欄為 en。修正版顯示 409，返回後重新整理再下載。"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "先保存可比較的起點",
+        "intro": "在 before 目錄停止伺服器後執行。先用 git status 確認資料庫與私密設定未列入。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git init -b main\ngit add .gitignore config data feedback manage.py requirements.txt\ngit status --short\ngit commit -m \"Reproduce stale export in two tabs\"\ngit switch -c fix/export-revision\npython manage.py test feedback.test_revision",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "若 Git 尚未設定提交身分，先依範例說明設定本機姓名與電子郵件。"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "VS Code 與 GitHub Copilot 的規劃模式",
+        "intro": "在 VS Code 開啟 before 資料夾，登入可使用 Copilot 的帳號，開啟 Chat。",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. 選擇 Plan 或輸入 /plan。用 # 附加 views.py、results.html 和 test_revision.py。"
+          },
+          {
+            "type": "text",
+            "text": "2. 要求代理列出資料來源與預計修改的函式。檢查計畫是否保留既有下載行為。"
+          },
+          {
+            "type": "text",
+            "text": "3. 核對計畫後才開始實作。工具選單決定代理可用的工具，執行指令前仍需檢查內容。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "在終端機用 Claude Code 調查",
+        "intro": "已安裝並登入 Claude Code 時，在 before 目錄進入計畫模式。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit grep -n \"revision\" -- feedback\ngit grep -n \"export_xlsx\" -- feedback\nclaude --permission-mode plan",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "代理服務可能需要帳號或額度。範例的 demo 分析與測試可獨立執行。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://code.claude.com/docs/en/permission-modes"
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "第一輪提示詞只要求調查",
+        "intro": "附上發生問題的操作順序，要求代理區分親眼看到的程式與尚未驗證的推論。",
+        "body": [
+          {
+            "type": "code",
+            "text": "先不要改檔。A 以中文分析，B 以英文重新分析，A 的舊連結下載到英文。\n請找出畫面與匯出各自讀取資料的位置，列出檔名、函式和證據。\n指出哪些結論還需要測試，並列出最少要修改的檔案。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "若代理只說「應該是快取」，請它指出哪一行程式讀取了快取。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "讀懂代理的操作紀錄",
+        "intro": "以下是操作紀錄示例。每個動作能證明的事情不同。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "操作",
+                "可以確認",
+                "仍要查證"
+              ],
+              [
+                "搜尋 revision",
+                "哪些檔案提到版本號",
+                "下載時是否真的比對版本"
+              ],
+              [
+                "開啟 views.py",
+                "哪些函式查詢資料庫",
+                "使用者點到哪個網址"
+              ],
+              [
+                "讀取 results.html",
+                "連結的參數如何組成",
+                "局部更新後的實際連結"
+              ],
+              [
+                "執行測試",
+                "指定案例的實際結果",
+                "有沒有遺漏另一個分頁"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Dataset 和 Feedback 各自記錄什麼？",
+        "intro": "models.py 節錄。一個工作階段有一份 Dataset，底下有多筆 Feedback。",
+        "body": [
+          {
+            "type": "code",
+            "text": "class Dataset(models.Model):\n    owner = models.CharField(max_length=40, unique=True)\n    revision = models.PositiveIntegerField(default=0)\n\nclass Feedback(models.Model):\n    dataset = models.ForeignKey(\n        Dataset, on_delete=models.CASCADE, related_name=\"records\"\n    )\n    source_id = models.PositiveIntegerField()\n    result_language = models.CharField(max_length=2, blank=True)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "revision 屬於整份結果。source_id 只在該份資料內識別一列。"
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "title": "第 1 版怎麼變成第 2 版？",
+        "intro": "analyze() 已在寫入時檢查舊版本。成功更新時，版號和整批結果一起改變。",
+        "body": [
+          {
+            "type": "code",
+            "text": "with transaction.atomic():\n    updated = Dataset.objects.filter(\n        pk=dataset.pk, revision=expected_revision\n    ).update(revision=expected_revision + 1)\n    if not updated:\n        raise AnalysisError(\"conflict\")\n    dataset.records.all().delete()\n    Feedback.objects.bulk_create(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "若另一個請求已經更新，符合條件的資料列為 0，這次寫入會停止。"
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "title": "舊畫面的下載請求重新查詢資料",
+        "intro": "原版 export_xlsx() 的節錄。topic 只回答「哪個主題」，無法識別分析版本。",
+        "body": [
+          {
+            "type": "code",
+            "text": "topic = request.GET.get(\"topic\", \"\")\nrecords = dataset_for(request).records.all()\nif topic:\n    records = records.filter(topic=topic)\noutput = workbook_bytes(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "在 A 點連結時，records 讀到的是同一工作階段目前儲存的資料。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "title": "審查代理提出的三種修法",
+        "intro": "同一個問題可能有多個看似合理的修法。用反例逐一檢驗。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "代理提案",
+                "容易忽略的情況",
+                "判斷"
+              ],
+              [
+                "把 lang 設成 zh",
+                "同為中文也能重新分析",
+                "語言無法識別版本"
+              ],
+              [
+                "只比較列數",
+                "兩次篩選都得到三筆",
+                "筆數也無法識別版本"
+              ],
+              [
+                "沿用 revision",
+                "每次成功分析都遞增",
+                "可直接比較，不必新增欄位"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "title": "讓代理提出可以審查的修改計畫",
+        "intro": "把允許修改的檔案、相容性需求和停止條件放進同一次請求。",
+        "body": [
+          {
+            "type": "code",
+            "text": "請列出 views.py 和 results.html 的最小修改計畫。\n說明舊網址沒有 rev 時的行為，以及如何處理非法值和過期值。\n若需改資料表、套件或測試，先停下來說明原因。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "判斷計畫好壞的依據，是能否指出每次修改會改變哪一項測試結果。"
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "title": "下載網址的輸入與回應",
+        "intro": "以下規格假設目前工作階段已完成兩次分析，最新版本為 2。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "查詢參數",
+                "預期回應",
+                "原因"
+              ],
+              [
+                "topic=pace&rev=2",
+                "200，回傳 Excel",
+                "與目前版本相符"
+              ],
+              [
+                "topic=pace&rev=1",
+                "409，提示重新整理",
+                "網址格式正確，資料已更新"
+              ],
+              [
+                "rev=abc 或 rev=01",
+                "400，拒絕下載",
+                "不符合本案例的十進位格式"
+              ],
+              [
+                "沒有 rev",
+                "200，匯出最新結果",
+                "相容於舊版呼叫方式"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "title": "一個測試用戶端就能模擬兩個分頁",
+        "intro": "test_revision.py 的 setUp() 已完成中文分析。兩次請求共用同一個工作階段。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def test_stale(self):\n    old = self.link()\n    self.analyze(\"en\")\n    response = self.client.get(old)\n    self.assertEqual(response.status_code, 409)\n    self.assertNotIn(\"Content-Disposition\", response)\n    self.assertContains(response, \"重新整理\", status_code=409)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "保留 old 才能測到過期連結。若重新取得網址，就會拿到更新後的版本號。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/topics/testing/tools/"
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "title": "只執行能重現錯誤的測試",
+        "intro": "在 before 目錄執行。第一個指令只檢查舊連結，第二個指令再看所有新增案例。",
+        "body": [
+          {
+            "type": "code",
+            "text": "python manage.py test feedback.test_revision.RevisionTests.test_stale\npython manage.py test feedback.test_revision",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "測試依方法名稱定位。失敗時先看最後一條斷言，再往上找呼叫位置。"
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "title": "如何解讀 200 != 409？",
+        "intro": "以下節錄自修正前的測試。請求已成功執行，回應狀態卻不符合新規格。",
+        "body": [
+          {
+            "type": "code",
+            "text": "FAIL: test_stale (feedback.test_revision.RevisionTests.test_stale)\n\n    self.assertEqual(response.status_code, 409)\nAssertionError: 200 != 409\n\nRan 45 tests\nFAILED (failures=6)",
+            "language": "text",
+            "label": "測試輸出"
+          },
+          {
+            "type": "text",
+            "text": "讓代理解釋為何傳回 200。若直接把預期值改成 200，過期連結仍可下載。"
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "title": "新增的九項測試各檢查什麼？",
+        "intro": "修正前有三項已通過。這些測試用來保護既有行為。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "檢查範圍",
+                "測試方法的簡稱",
+                "修正前"
+              ],
+              [
+                "兩種頁面與舊連結",
+                "both_links、stale",
+                "失敗 2 項"
+              ],
+              [
+                "參數與錯誤訊息",
+                "invalid、conflict_language",
+                "失敗 2 項"
+              ],
+              [
+                "工作階段與產檔中變更",
+                "other_session、change_during_export",
+                "失敗 2 項"
+              ],
+              [
+                "既有行為",
+                "reload、ui_language_only、unversioned",
+                "通過 3 項"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "title": "把失敗訊息交給代理",
+        "intro": "貼上測試名稱、實際值和預期值，要求它先提出最小的驗證步驟。",
+        "body": [
+          {
+            "type": "code",
+            "text": "test_stale 預期 409，實際是 200。請沿著 self.link() 找出舊網址的參數。\n先比較完整頁面與局部回應中的連結，再檢查匯出端。\n保留所有斷言，列出可以推翻你第一個猜測的測試。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "如果兩種回應都沒有 rev，先修正兩者共用的範本。"
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "title": "授權代理修改兩個檔案",
+        "intro": "在 VS Code 檢查計畫後，切換到可編輯的代理。只開啟這次需要的工具。",
+        "body": [
+          {
+            "type": "code",
+            "text": "只修改 feedback/views.py 和 feedback/templates/feedback/results.html。\n連結帶入 rev，格式錯誤回 400，過期回 409。保留主題與工作階段限制。\n執行新增測試後列出未通過項目。不要修改測試、提交或推送。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "提示詞說明範圍。工具能執行哪些操作仍取決於實際的權限設定。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 26,
+        "title": "把畫面的版本交給範本",
+        "intro": "在 context() 建立顯示資料時，同時提供這份 Dataset 的版本。以下只列出相關欄位。",
+        "body": [
+          {
+            "type": "code",
+            "text": "dataset = dataset_for(request)\nrecords = dataset.records.all()\ntopic = request.GET.get(\"topic\", \"\")\nselected = records.filter(topic=topic) if topic in TOPICS else records\n\ndata = {\n    \"revision\": str(dataset.revision),\n    \"rows\": list(selected),\n    \"topic\": topic,\n}",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "使用 str() 讓網址取得十進位字串，避免版號被格式化為帶有千分位的數字。"
+          }
+        ]
+      },
+      {
+        "number": 27,
+        "title": "讓下載連結隨結果區更新",
+        "intro": "將連結放在 results.html。htmx 替換 #results 內容時，表格與連結一起更新。",
+        "body": [
+          {
+            "type": "code",
+            "text": "{% url 'export' as export_url %}\n<a href=\"{{ export_url }}?lang={{ lang }}&amp;topic={{ topic|urlencode }}&amp;rev={{ revision }}\">\n  {{ t.export }}\n</a>\n\n<!-- /export/?lang=zh&topic=pace&rev=1 -->",
+            "language": "html",
+            "label": "HTML"
+          },
+          {
+            "type": "text",
+            "text": "範本的 &amp; 會在瀏覽器的網址中成為 &。這一版只要在原連結後加上 rev。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://htmx.org/attributes/hx-target/"
+          }
+        ]
+      },
+      {
+        "number": 28,
+        "title": "區分「沒有提供」與「提供空值」",
+        "intro": "getlist() 保留重複參數。沒有 rev 得到空串列，rev= 則得到只含空字串的串列。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def valid_revision(values):\n    if not values:\n        return True\n    rev = values[0]\n    if len(values) != 1 or not rev.isascii() or not rev.isdecimal():\n        return False\n    return len(rev) == 1 or not rev.startswith(\"0\")\n\nvalues = request.GET.getlist(\"rev\")",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "本案例拒絕重複參數、負數、空值與多餘的前導零。單獨的 0 代表初始版本。"
+          }
+        ]
+      },
+      {
+        "number": 29,
+        "title": "先找出自己的資料，再比對版本",
+        "intro": "以下用簡化函式說明第一輪檢查。主題與 rev 的格式已通過檢查，才進行版本比較。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def export_rows(request, topic, values, lang):\n    dataset = dataset_for(request)\n    if values and values[0] != str(dataset.revision):\n        return stale_export(lang)\n\n    records = dataset.records.all()\n    if topic:\n        records = records.filter(topic=topic)\n    return workbook_bytes(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "不同工作階段都可能有第 1 版。只靠 rev 尋找 Dataset 會選錯資料。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 30,
+        "title": "第一輪修正仍有一個時間差",
+        "intro": "QuerySet 會等到實際讀取時才取得資料。比較版本與製作檔案發生在不同時刻。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "先比對"
+          },
+          {
+            "type": "text",
+            "text": "第 1 版符合"
+          },
+          {
+            "type": "text",
+            "text": "A 通過檢查。B 隨即完成第二次分析，提交第 2 版。"
+          },
+          {
+            "type": "heading",
+            "text": "再讀取"
+          },
+          {
+            "type": "text",
+            "text": "讀到第 2 版"
+          },
+          {
+            "type": "text",
+            "text": "workbook_bytes() 讀取更新後的資料。只在開頭檢查一次就可能漏掉這次變更。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+          }
+        ]
+      },
+      {
+        "number": 31,
+        "title": "第二輪只處理剩下的失敗",
+        "intro": "假設代理已在產檔前比對版本，卻漏了產檔中的變更。",
+        "body": [
+          {
+            "type": "code",
+            "text": "請重跑 test_change_during_export，說明測試在哪個位置改變版本。\n找出檔案完成到回傳之前，哪裡能再讀一次資料庫版本。\n保留現有篩選與錯誤訊息，不要加入新的套件。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "把失敗名稱和觀察到的現象一起送回代理，避免它重新改寫整個功能。"
+          }
+        ]
+      },
+      {
+        "number": 32,
+        "title": "用測試替身重現特定時機",
+        "intro": "patch 暫時替換 views.py 呼叫的函式。真正的 Excel 產生後，測試才改變版號。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def test_change_during_export(self):\n    def changed(queryset):\n        data = workbook_bytes(queryset)\n        Dataset.objects.update(revision=2)\n        return data\n\n    with patch(\"feedback.views.workbook_bytes\", side_effect=changed):\n        self.assertEqual(self.client.get(self.link()).status_code, 409)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "這段更新只在隔離的測試資料庫執行。它模擬一次版本變化，未啟動兩個並行程序。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.python.org/3/library/unittest.mock.html#patch"
+          }
+        ]
+      },
+      {
+        "number": 33,
+        "title": "回傳前再讀一次資料庫的版本",
+        "intro": "只看記憶體裡的 dataset.revision 可能仍是舊值。refresh_from_db() 重新讀取指定欄位。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def checked_export(dataset, records, values, lang):\n    output = workbook_bytes(records)\n    if values:\n        dataset.refresh_from_db(fields=[\"revision\"])\n        if values[0] != str(dataset.revision):\n            return stale_export(lang)\n    return FileResponse(io.BytesIO(output), as_attachment=True,\n                        filename=\"course-feedback.xlsx\")",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "這個判斷依賴所有結果更新都增加版號。它無法還原歷史資料，也不會鎖住資料庫。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/instances/"
+          }
+        ]
+      },
+      {
+        "number": 34,
+        "title": "測試直接檢查 Excel 的 A 欄和 F 欄",
+        "intro": "第一列是欄名。由第 2 列開始讀，索引 0 是編號，索引 5 是分析語言。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def rows(self, url):\n    response = self.client.get(url)\n    self.assertEqual(response.status_code, 200)\n    book = load_workbook(BytesIO(b\"\".join(response.streaming_content)))\n    return [(r[0], r[5]) for r in\n            book.active.iter_rows(min_row=2, values_only=True)]",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "重新整理後應讀到 [(4, \"en\"), (9, \"en\"), (14, \"en\")]。只檢查 HTTP 200 無法驗證內容。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/topics/testing/tools/"
+          }
+        ]
+      },
+      {
+        "number": 35,
+        "title": "比較兩個目錄的測試結果",
+        "intro": "從未修改的 before 開始，在同一個已啟用的虛擬環境中依序執行。",
+        "body": [
+          {
+            "type": "code",
+            "text": "python manage.py test\ncd ../after\npython manage.py test feedback.test_revision\npython manage.py test",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "兩邊執行同一份測試。Django 會自動建立測試資料庫，測試不需外部模型金鑰。"
+          }
+        ]
+      },
+      {
+        "number": 36,
+        "title": "修正前後的 45 項測試結果",
+        "intro": "這組數字來自範例專案的 demo 模式。兩邊都有 36 項既有測試和 9 項新測試。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "測試集合",
+                "before",
+                "after"
+              ],
+              [
+                "既有行為 36 項",
+                "36 通過",
+                "36 通過"
+              ],
+              [
+                "新增驗收 9 項",
+                "3 通過，6 失敗",
+                "9 通過"
+              ],
+              [
+                "總計 45 項",
+                "39 通過，6 失敗",
+                "45 通過，0 失敗"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 37,
+        "title": "從網頁到 Excel 的最後檢查",
+        "intro": "在修正版中，A 先看中文結果，B 再改用英文分析同一份檔案。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "操作",
+                "檢查位置",
+                "預期結果"
+              ],
+              [
+                "A 下載舊結果",
+                "瀏覽器的網路面板",
+                "409，沒有下載檔案"
+              ],
+              [
+                "A 返回並重新整理",
+                "結果區中的下載連結",
+                "topic=pace，版號已更新"
+              ],
+              [
+                "重新下載",
+                "Excel 的 A 欄與 F 欄",
+                "4、9、14，語言均為 en"
+              ],
+              [
+                "只將介面改成日文",
+                "重新套用 pace 並下載",
+                "結果語言仍為 en"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 38,
+        "title": "第二個代理如何獨立審查？",
+        "intro": "另開對話，只提供需求與程式差異，讓審查者自己推導預期結果。",
+        "body": [
+          {
+            "type": "code",
+            "text": "請只審查目前分支的 git diff，先不要修改。\n找出能讓錯誤資料通過檢查的最小反例。逐項附上檔名、觸發條件與影響。\n確認有沒有改弱斷言，並分開列出已執行和建議執行的測試。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "審查者若聲稱已驗證，應能提供實際指令、執行目錄與測試摘要。"
+          }
+        ]
+      },
+      {
+        "number": 39,
+        "title": "提交前確認實際修改範圍",
+        "intro": "回到代理修改的 before 分支工作目錄。下載包的 after 是獨立的參考解答。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit diff --stat\ngit diff -- feedback/views.py feedback/templates/feedback/results.html\npython manage.py test\ngit add feedback/views.py feedback/templates/feedback/results.html\ngit diff --cached --check\ngit diff --cached",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "git diff 不含未追蹤檔案。先看 status，再核對暫存區的內容。"
+          }
+        ]
+      },
+      {
+        "number": 40,
+        "title": "代理改錯檔案時如何保留現場？",
+        "intro": "若發現額外修改，先暫存整批工作並檢視差異。以下在有本次修改的功能分支執行。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit stash push -u -m \"Inspect agent export edits\"\ngit stash list\ngit stash show -p --include-untracked \"stash@{0}\"\ngit status --short\ngit stash apply --index \"stash@{0}\"",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "確認 stash 成功且清單最上方是本次修改後再操作。apply 保留備份，發生衝突時先檢查 status。"
+          },
+          {
+            "type": "heading",
+            "text": "延伸閱讀"
+          },
+          {
+            "type": "text",
+            "text": "https://git-scm.com/docs/git-restore"
+          },
+          {
+            "type": "text",
+            "text": "https://git-scm.com/docs/git-stash"
+          }
+        ]
+      },
+      {
+        "number": 41,
+        "title": "可以查證的變更摘要",
+        "intro": "以下為範例專案的審查摘要。合併前，仍應在實際提交的分支上重新執行測試。",
+        "body": [
+          {
+            "type": "code",
+            "text": "原本的連結只記得主題，重新分析後仍會下載新資料。\n現在下載前後都會比對版本，過期時回傳 409。\n同一組 45 項測試，修正前 6 項失敗，修正後全數通過。\n直接呼叫未帶 rev 的舊網址，仍會取得最新資料。",
+            "language": "text",
+            "label": "提示詞"
+          },
+          {
+            "type": "text",
+            "text": "確認 git diff --cached 後，可使用 git commit -m \"Reject stale exports\" 保存修改。"
+          }
+        ]
+      },
+      {
+        "number": 42,
+        "title": "這次修正能保證什麼？",
+        "intro": "審查 AI 產生的程式時，要能指出承諾成立的條件。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "版本檢查的範圍"
+          },
+          {
+            "type": "text",
+            "text": "同一工作階段內的下載"
+          },
+          {
+            "type": "text",
+            "text": "畫面帶入版本，後端檢查資料是否改變。既有測試也確認主題篩選仍有效。"
+          },
+          {
+            "type": "heading",
+            "text": "仍需另外設計的需求"
+          },
+          {
+            "type": "text",
+            "text": "歷史查詢與嚴格並行控制"
+          },
+          {
+            "type": "text",
+            "text": "目前只保留最新版。若要隨時取回舊報表，必須另存版本並管理存取權。"
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "source": "week-16-en.pptx",
+    "sourceLanguage": "en",
+    "download": "week-16-en.pptx",
+    "examples": "week-16-agent-lab.zip",
+    "slides": [
+      {
+        "number": 1,
+        "title": "AI Coding Tools II Fixing a Django export with an agent",
+        "intro": "Which data will an old download link return after a second tab updates the results?",
+        "body": [
+          {
+            "type": "text",
+            "text": "Week 16 · AI Course Feedback Analyzer · Two browser tabs"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Same IDs, different results",
+        "intro": "Two tabs in one browser share a session.",
+        "body": [
+          {
+            "type": "heading",
+            "text": "Tab A"
+          },
+          {
+            "type": "text",
+            "text": "4, 9, 14 in Chinese"
+          },
+          {
+            "type": "text",
+            "text": "The pace filter still shows the first analysis."
+          },
+          {
+            "type": "heading",
+            "text": "Tab B"
+          },
+          {
+            "type": "text",
+            "text": "4, 9, 14 in English"
+          },
+          {
+            "type": "text",
+            "text": "Running the same CSV in English replaces the saved results."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Why does the old link return English?",
+        "intro": "Tab A retains its page. Django reads the data when the download request arrives.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Action",
+                "What tab A shows",
+                "Saved results"
+              ],
+              [
+                "A runs analysis",
+                "Chinese, revision 1",
+                "Chinese, revision 1"
+              ],
+              [
+                "B reruns analysis",
+                "Still Chinese, revision 1",
+                "English, revision 2"
+              ],
+              [
+                "A clicks the old link",
+                "The page is unchanged",
+                "The original app exports revision 2"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Interface language and result language",
+        "intro": "Switching the menus to Japanese leaves the stored Chinese summaries intact.",
+        "body": [
+          {
+            "type": "heading",
+            "text": "lang"
+          },
+          {
+            "type": "text",
+            "text": "Interface language"
+          },
+          {
+            "type": "text",
+            "text": "Controls labels and messages. A new analysis also uses it to choose its output language."
+          },
+          {
+            "type": "heading",
+            "text": "result_language"
+          },
+          {
+            "type": "text",
+            "text": "Language of a saved result"
+          },
+          {
+            "type": "text",
+            "text": "Stored on each Feedback object and written to column F in Excel."
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "What should an old link do?",
+        "intro": "The project stores only the latest results. A stale page needs a refresh.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Policy",
+                "Old link behavior",
+                "Design requirement"
+              ],
+              [
+                "Always send latest",
+                "May return unseen results",
+                "Label the link as a live export"
+              ],
+              [
+                "Reject stale links",
+                "Return 409 and ask for a reload",
+                "Compare revisions, as in this case"
+              ],
+              [
+                "Preserve history",
+                "Download the original results",
+                "Store versions and control access"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "A concrete task for the coding agent",
+        "intro": "Replace “the export is broken” with behavior that can be reproduced and tested.",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. Keep the topic filter and session isolation. Include the displayed revision in each download link."
+          },
+          {
+            "type": "text",
+            "text": "2. If the data changes, stop the download and explain how to recover in the interface language."
+          },
+          {
+            "type": "text",
+            "text": "3. Keep direct calls to /export/ working. Calls without a revision still receive current data."
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Reproducing the issue locally",
+        "intro": "Unzip the lab and open a terminal beside before and after. This example uses Python 3.12.",
+        "body": [
+          {
+            "type": "code",
+            "text": "python -m venv .venv\nsource .venv/bin/activate\ncd before\npython -m pip install -r requirements.txt\npython manage.py migrate\npython manage.py runserver 127.0.0.1:8000",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "In PowerShell use .\\.venv\\Scripts\\Activate.ps1 for activation. Installing packages requires a connection."
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "A two-tab reproduction",
+        "intro": "Open http://127.0.0.1:8000/ in demo mode and use the sample CSV.",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. In A, choose Chinese, load the sample and run analysis. Apply the pace filter. Leave this tab open."
+          },
+          {
+            "type": "text",
+            "text": "2. Open B in the same browser. Select English, load the sample again and analyze. Leave A untouched."
+          },
+          {
+            "type": "text",
+            "text": "3. Download from A. The original file has en in column F. The fix returns 409. Go back and reload before retrying."
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "A baseline for comparison",
+        "intro": "Stop the server in before. Check git status for databases or private settings before committing.",
+        "body": [
+          {
+            "type": "code",
+            "text": "git init -b main\ngit add .gitignore config data feedback manage.py requirements.txt\ngit status --short\ngit commit -m \"Reproduce stale export in two tabs\"\ngit switch -c fix/export-revision\npython manage.py test feedback.test_revision",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "If needed, configure a local Git name and email as described in the lab guide."
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Planning in VS Code with GitHub Copilot",
+        "intro": "Open before in VS Code, sign in with Copilot access and open Chat.",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. Select Plan or type /plan. Use # to attach views.py, results.html and test_revision.py."
+          },
+          {
+            "type": "text",
+            "text": "2. Ask which functions supply the data and which would change. Check how the plan handles older links."
+          },
+          {
+            "type": "text",
+            "text": "3. Review the plan before implementation. Inspect enabled tools and read each proposed command."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Investigating with Claude Code",
+        "intro": "With Claude Code installed and signed in, launch plan mode from before.",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit grep -n \"revision\" -- feedback\ngit grep -n \"export_xlsx\" -- feedback\nclaude --permission-mode plan",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "Agent services may require an account or credits. The demo analyzer and tests run independently."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://code.claude.com/docs/en/permission-modes"
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "A read-only investigation prompt",
+        "intro": "Give the sequence of events and ask the agent to distinguish code evidence from hypotheses.",
+        "body": [
+          {
+            "type": "code",
+            "text": "Do not edit files. A analyzes in Chinese. B reruns in English. A’s old link returns English.\nTrace the page and export reads. Cite the files, functions and evidence.\nList untested assumptions and the smallest set of files you would change.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "If the agent suspects a cache, ask which line actually reads from it."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "Reading an agent’s tool log",
+        "intro": "This sample log shows what each action can establish.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Action",
+                "Evidence",
+                "Open question"
+              ],
+              [
+                "Search revision",
+                "Files that mention a revision",
+                "Does export compare revisions?"
+              ],
+              [
+                "Read views.py",
+                "Which functions query the data",
+                "Which URL did the user click?"
+              ],
+              [
+                "Read results.html",
+                "How the link is assembled",
+                "What link survives a partial update?"
+              ],
+              [
+                "Run tests",
+                "Outcomes for the cases executed",
+                "Did any case use another tab?"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Dataset and Feedback objects",
+        "intro": "Excerpt from models.py. A session has one Dataset containing many Feedback objects.",
+        "body": [
+          {
+            "type": "code",
+            "text": "class Dataset(models.Model):\n    owner = models.CharField(max_length=40, unique=True)\n    revision = models.PositiveIntegerField(default=0)\n\nclass Feedback(models.Model):\n    dataset = models.ForeignKey(\n        Dataset, on_delete=models.CASCADE, related_name=\"records\"\n    )\n    source_id = models.PositiveIntegerField()\n    result_language = models.CharField(max_length=2, blank=True)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "The revision belongs to the dataset. A source_id identifies a row within that dataset."
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "title": "How revision 1 becomes revision 2",
+        "intro": "analyze() already checks the previous revision when saving. Results and revision change together.",
+        "body": [
+          {
+            "type": "code",
+            "text": "with transaction.atomic():\n    updated = Dataset.objects.filter(\n        pk=dataset.pk, revision=expected_revision\n    ).update(revision=expected_revision + 1)\n    if not updated:\n        raise AnalysisError(\"conflict\")\n    dataset.records.all().delete()\n    Feedback.objects.bulk_create(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "If another request has updated the dataset, no row matches and this write stops."
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "title": "The old link starts a fresh query",
+        "intro": "Original export_xlsx() excerpt. Topic identifies a category, but carries no revision information.",
+        "body": [
+          {
+            "type": "code",
+            "text": "topic = request.GET.get(\"topic\", \"\")\nrecords = dataset_for(request).records.all()\nif topic:\n    records = records.filter(topic=topic)\noutput = workbook_bytes(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "When A clicks the link, records reads the current data for the shared session."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "title": "Three proposed fixes",
+        "intro": "Test each suggestion against a concrete counterexample.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Suggestion",
+                "Counterexample",
+                "Decision"
+              ],
+              [
+                "Force lang to zh",
+                "Both analyses could be Chinese",
+                "Language cannot identify a revision"
+              ],
+              [
+                "Compare row counts",
+                "Both runs have three matching rows",
+                "The count is ambiguous too"
+              ],
+              [
+                "Use revision",
+                "Each successful run increments it",
+                "Reuse the existing field"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "title": "A plan that can be reviewed",
+        "intro": "State the file scope, compatibility requirements and stop conditions in one request.",
+        "body": [
+          {
+            "type": "code",
+            "text": "Plan the smallest edits to views.py and results.html.\nExplain missing, malformed and stale rev values separately.\nIf you need a schema, dependency or test change, stop and explain why.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "A useful plan connects each proposed change to a test whose outcome should change."
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "title": "Download requests and responses",
+        "intro": "The current session has completed two analyses. Its revision is 2.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Query",
+                "Expected response",
+                "Reason"
+              ],
+              [
+                "topic=pace&rev=2",
+                "200 with an Excel file",
+                "Revision matches"
+              ],
+              [
+                "topic=pace&rev=1",
+                "409 with reload instructions",
+                "Valid revision, outdated results"
+              ],
+              [
+                "rev=abc or rev=01",
+                "400 with no download",
+                "Invalid decimal format for this app"
+              ],
+              [
+                "No rev parameter",
+                "200 with the latest results",
+                "Supports older callers"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "title": "One test client can model both tabs",
+        "intro": "setUp() in test_revision.py already ran the Chinese analysis. The requests share a session.",
+        "body": [
+          {
+            "type": "code",
+            "text": "def test_stale(self):\n    old = self.link()\n    self.analyze(\"en\")\n    response = self.client.get(old)\n    self.assertEqual(response.status_code, 409)\n    self.assertNotIn(\"Content-Disposition\", response)\n    self.assertContains(response, \"重新整理\", status_code=409)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "Keep the original URL. Fetching it again after analysis would test the new link instead."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/topics/testing/tools/"
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "title": "A focused reproduction",
+        "intro": "Run in before. The first command isolates the stale link. The second runs all new cases.",
+        "body": [
+          {
+            "type": "code",
+            "text": "python manage.py test feedback.test_revision.RevisionTests.test_stale\npython manage.py test feedback.test_revision",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "The method name selects one test. Read the final assertion, then trace its caller."
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "title": "Reading the failure 200 != 409",
+        "intro": "The original request completed, but its response violated the new requirement.",
+        "body": [
+          {
+            "type": "code",
+            "text": "FAIL: test_stale (feedback.test_revision.RevisionTests.test_stale)\n\n    self.assertEqual(response.status_code, 409)\nAssertionError: 200 != 409\n\nRan 45 tests\nFAILED (failures=6)",
+            "language": "text",
+            "label": "Test output"
+          },
+          {
+            "type": "text",
+            "text": "Ask why Django returned 200. Changing the expected value to 200 would leave the stale download in place."
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "title": "What do the nine new tests cover?",
+        "intro": "Three tests already pass before the fix. They protect existing behavior.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Scope",
+                "Test names without test_",
+                "Before the fix"
+              ],
+              [
+                "Pages and stale links",
+                "both_links, stale",
+                "2 failures"
+              ],
+              [
+                "Input and messages",
+                "invalid, conflict_language",
+                "2 failures"
+              ],
+              [
+                "Session and mid-export edit",
+                "other_session, change_during_export",
+                "2 failures"
+              ],
+              [
+                "Existing behavior",
+                "reload, ui_language_only, unversioned",
+                "3 passes"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "title": "Giving the agent a failing test",
+        "intro": "Supply the test name, actual result and expectation. Ask for the smallest diagnostic step.",
+        "body": [
+          {
+            "type": "code",
+            "text": "test_stale expects 409 but gets 200. Trace self.link() to identify the old URL parameters.\nCompare links in full and partial responses, then inspect export.\nKeep all assertions. Name a test that could disprove your first hypothesis.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "If both responses lack rev, inspect their shared template first."
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "title": "Authorizing a two-file edit",
+        "intro": "Review the plan in VS Code, then choose an editing agent. Enable only the tools needed.",
+        "body": [
+          {
+            "type": "code",
+            "text": "Edit only feedback/views.py and feedback/templates/feedback/results.html.\nInclude rev in the link. Return 400 for invalid input and 409 for stale data. Preserve topic and session scope.\nRun the new tests and report failures. Leave tests unchanged. Do not commit or push.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "The prompt states the scope. Tool permissions determine what the agent can actually do."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 26,
+        "title": "Passing the displayed revision to the template",
+        "intro": "context() supplies the revision of the dataset it reads. Only the relevant fields are shown.",
+        "body": [
+          {
+            "type": "code",
+            "text": "dataset = dataset_for(request)\nrecords = dataset.records.all()\ntopic = request.GET.get(\"topic\", \"\")\nselected = records.filter(topic=topic) if topic in TOPICS else records\n\ndata = {\n    \"revision\": str(dataset.revision),\n    \"rows\": list(selected),\n    \"topic\": topic,\n}",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "str() supplies plain decimal digits so that localized number formatting cannot add separators."
+          }
+        ]
+      },
+      {
+        "number": 27,
+        "title": "Keeping the link with the results",
+        "intro": "Put the link in results.html so an htmx update to #results replaces the link alongside the rows.",
+        "body": [
+          {
+            "type": "code",
+            "text": "{% url 'export' as export_url %}\n<a href=\"{{ export_url }}?lang={{ lang }}&amp;topic={{ topic|urlencode }}&amp;rev={{ revision }}\">\n  {{ t.export }}\n</a>\n\n<!-- /export/?lang=zh&topic=pace&rev=1 -->",
+            "language": "html",
+            "label": "HTML"
+          },
+          {
+            "type": "text",
+            "text": "The browser decodes &amp; as &. The revision is appended to the existing link."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://htmx.org/attributes/hx-target/"
+          }
+        ]
+      },
+      {
+        "number": 28,
+        "title": "Missing and empty parameters",
+        "intro": "With getlist(), a missing rev gives an empty list. An empty rev gives a list containing an empty string.",
+        "body": [
+          {
+            "type": "code",
+            "text": "def valid_revision(values):\n    if not values:\n        return True\n    rev = values[0]\n    if len(values) != 1 or not rev.isascii() or not rev.isdecimal():\n        return False\n    return len(rev) == 1 or not rev.startswith(\"0\")\n\nvalues = request.GET.getlist(\"rev\")",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "This policy rejects duplicates, negatives, blanks and leading zeros. A single 0 is the initial revision."
+          }
+        ]
+      },
+      {
+        "number": 29,
+        "title": "Checking the revision within the session",
+        "intro": "This simplified first pass assumes that topic and rev have already passed validation.",
+        "body": [
+          {
+            "type": "code",
+            "text": "def export_rows(request, topic, values, lang):\n    dataset = dataset_for(request)\n    if values and values[0] != str(dataset.revision):\n        return stale_export(lang)\n\n    records = dataset.records.all()\n    if topic:\n        records = records.filter(topic=topic)\n    return workbook_bytes(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "Two sessions can both be on revision 1. Looking up a dataset by revision alone is ambiguous."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 30,
+        "title": "A timing gap in the first fix",
+        "intro": "Django evaluates a QuerySet when its data is needed. Checking and reading occur at different times.",
+        "body": [
+          {
+            "type": "heading",
+            "text": "First check"
+          },
+          {
+            "type": "text",
+            "text": "Revision 1 matches"
+          },
+          {
+            "type": "text",
+            "text": "A passes the check. B then finishes another analysis and commits revision 2."
+          },
+          {
+            "type": "heading",
+            "text": "Later read"
+          },
+          {
+            "type": "text",
+            "text": "Revision 2 is read"
+          },
+          {
+            "type": "text",
+            "text": "workbook_bytes() reads the updated data. The initial check cannot catch this change."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+          }
+        ]
+      },
+      {
+        "number": 31,
+        "title": "A narrow follow-up prompt",
+        "intro": "Suppose the agent added a pre-export check but missed changes during file generation.",
+        "body": [
+          {
+            "type": "code",
+            "text": "Rerun test_change_during_export. Explain where the test changes the revision.\nFind a point after file generation and before the response to reread the database revision.\nKeep filtering and messages intact. Add no dependencies.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "Include the failing test and the observed behavior to keep the next edit focused."
+          }
+        ]
+      },
+      {
+        "number": 32,
+        "title": "Simulating a change at a precise moment",
+        "intro": "patch temporarily replaces the function used in views.py. The test changes the revision after writing a real workbook.",
+        "body": [
+          {
+            "type": "code",
+            "text": "def test_change_during_export(self):\n    def changed(queryset):\n        data = workbook_bytes(queryset)\n        Dataset.objects.update(revision=2)\n        return data\n\n    with patch(\"feedback.views.workbook_bytes\", side_effect=changed):\n        self.assertEqual(self.client.get(self.link()).status_code, 409)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "This update runs in the isolated test database. It simulates a revision change without running concurrent processes."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.python.org/3/library/unittest.mock.html#patch"
+          }
+        ]
+      },
+      {
+        "number": 33,
+        "title": "Rereading the revision before returning",
+        "intro": "The in-memory dataset may still hold the old value. refresh_from_db() reloads the specified field.",
+        "body": [
+          {
+            "type": "code",
+            "text": "def checked_export(dataset, records, values, lang):\n    output = workbook_bytes(records)\n    if values:\n        dataset.refresh_from_db(fields=[\"revision\"])\n        if values[0] != str(dataset.revision):\n            return stale_export(lang)\n    return FileResponse(io.BytesIO(output), as_attachment=True,\n                        filename=\"course-feedback.xlsx\")",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "This assumes every result change increments the revision. The check neither restores history nor locks the database."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/instances/"
+          }
+        ]
+      },
+      {
+        "number": 34,
+        "title": "Checking columns A and F in Excel",
+        "intro": "Skip the header. Index 0 contains the source ID and index 5 contains the analysis language.",
+        "body": [
+          {
+            "type": "code",
+            "text": "def rows(self, url):\n    response = self.client.get(url)\n    self.assertEqual(response.status_code, 200)\n    book = load_workbook(BytesIO(b\"\".join(response.streaming_content)))\n    return [(r[0], r[5]) for r in\n            book.active.iter_rows(min_row=2, values_only=True)]",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "After reloading, expect [(4, \"en\"), (9, \"en\"), (14, \"en\")]. HTTP 200 alone cannot verify the data."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/topics/testing/tools/"
+          }
+        ]
+      },
+      {
+        "number": 35,
+        "title": "Comparing both projects",
+        "intro": "Start in an untouched before directory. Use the same active virtual environment for both projects.",
+        "body": [
+          {
+            "type": "code",
+            "text": "python manage.py test\ncd ../after\npython manage.py test feedback.test_revision\npython manage.py test",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "Both run the same tests. Django creates a test database. No model key is needed for demo tests."
+          }
+        ]
+      },
+      {
+        "number": 36,
+        "title": "Results of all 45 tests",
+        "intro": "These results come from the demo projects. Both include 36 existing tests and 9 new tests.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Suite",
+                "before",
+                "after"
+              ],
+              [
+                "36 existing tests",
+                "36 passed",
+                "36 passed"
+              ],
+              [
+                "9 new tests",
+                "3 passed, 6 failed",
+                "9 passed"
+              ],
+              [
+                "45 total",
+                "39 passed, 6 failed",
+                "45 passed, 0 failed"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 37,
+        "title": "Final checks in the browser and Excel",
+        "intro": "In the fixed app, A displays Chinese results. B reruns the same file in English.",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Action",
+                "Where to look",
+                "Expected result"
+              ],
+              [
+                "Use the old link",
+                "Browser Network panel",
+                "409 with no download"
+              ],
+              [
+                "Go back and reload A",
+                "Link in the results area",
+                "topic=pace with the new revision"
+              ],
+              [
+                "Download again",
+                "Columns A and F in Excel",
+                "4, 9 and 14, all marked en"
+              ],
+              [
+                "Switch menus to Japanese",
+                "Reapply pace and download",
+                "Results are still marked en"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 38,
+        "title": "An independent review by a second agent",
+        "intro": "Open a fresh conversation with the requirement and diff. Let the reviewer derive the expected behavior.",
+        "body": [
+          {
+            "type": "code",
+            "text": "Review the current git diff without editing files.\nFind the smallest case that could return incorrect data. Cite the file, trigger and impact.\nCheck whether assertions were weakened. Separate executed tests from proposed tests.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "A claim of verification should include commands, working directory and the test summary."
+          }
+        ]
+      },
+      {
+        "number": 39,
+        "title": "Reviewing exactly what will be committed",
+        "intro": "Return to the working branch in before where the agent edited files. The supplied after folder is a separate reference.",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit diff --stat\ngit diff -- feedback/views.py feedback/templates/feedback/results.html\npython manage.py test\ngit add feedback/views.py feedback/templates/feedback/results.html\ngit diff --cached --check\ngit diff --cached",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "git diff omits untracked files. Check status first, then inspect the staged diff."
+          }
+        ]
+      },
+      {
+        "number": 40,
+        "title": "Recovering from an edit to the wrong file",
+        "intro": "If the agent touched unrelated files, save the work and inspect it. Run this on a branch with uncommitted edits.",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit stash push -u -m \"Inspect agent export edits\"\ngit stash list\ngit stash show -p --include-untracked \"stash@{0}\"\ngit status --short\ngit stash apply --index \"stash@{0}\"",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "Check that the new stash is first. apply keeps the backup. If conflicts appear, inspect status before continuing."
+          },
+          {
+            "type": "heading",
+            "text": "Further reading"
+          },
+          {
+            "type": "text",
+            "text": "https://git-scm.com/docs/git-restore"
+          },
+          {
+            "type": "text",
+            "text": "https://git-scm.com/docs/git-stash"
+          }
+        ]
+      },
+      {
+        "number": 41,
+        "title": "A verifiable change summary",
+        "intro": "Sample review for the supplied projects. Rerun tests on the actual branch before merging.",
+        "body": [
+          {
+            "type": "code",
+            "text": "The old link remembered the topic but returned newer results after reanalysis.\nThe export now compares revisions before and after file generation. A stale link returns 409.\nOf 45 tests, six failed before the fix and all passed afterward.\nLegacy URLs without rev still return current results.",
+            "language": "text",
+            "label": "Prompt"
+          },
+          {
+            "type": "text",
+            "text": "After reviewing git diff --cached, save the change with git commit -m \"Reject stale exports\"."
+          }
+        ]
+      },
+      {
+        "number": 42,
+        "title": "What does the fix guarantee?",
+        "intro": "A review should identify the conditions under which a claim holds.",
+        "body": [
+          {
+            "type": "heading",
+            "text": "Scope of the check"
+          },
+          {
+            "type": "text",
+            "text": "Versioned session downloads"
+          },
+          {
+            "type": "text",
+            "text": "The page supplies a revision. The server checks for changes. Existing tests also protect topic filtering."
+          },
+          {
+            "type": "heading",
+            "text": "Separate requirements"
+          },
+          {
+            "type": "text",
+            "text": "History and concurrency"
+          },
+          {
+            "type": "text",
+            "text": "Only the latest results are stored. Retrieving earlier reports requires saved versions and access controls."
+          }
+        ]
+      }
+    ]
+  },
+  "ja": {
+    "source": "week-16-ja.pptx",
+    "sourceLanguage": "ja",
+    "download": "week-16-ja.pptx",
+    "examples": "week-16-agent-lab.zip",
+    "slides": [
+      {
+        "number": 1,
+        "title": "AIプログラミングツール② エージェントでDjangoの出力処理を修正する",
+        "intro": "別のタブで分析結果を更新すると、元のタブからどのデータがダウンロードされるのか。",
+        "body": [
+          {
+            "type": "text",
+            "text": "第16週 · 授業アンケート分析ツール · 2つのタブでの動作"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "同じIDでも分析結果が違う",
+        "intro": "同じブラウザーの2つのタブでセッションを共有している。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "タブA"
+          },
+          {
+            "type": "text",
+            "text": "4、9、14 は中国語"
+          },
+          {
+            "type": "text",
+            "text": "pace で絞り込んだ画面に、最初の分析結果が残っている。"
+          },
+          {
+            "type": "heading",
+            "text": "タブB"
+          },
+          {
+            "type": "text",
+            "text": "4、9、14 は英語"
+          },
+          {
+            "type": "text",
+            "text": "同じCSVを英語で再分析すると、保存されている結果が第2版に変わる。"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "古いリンクで英語の結果が出る理由",
+        "intro": "タブAには前の画面が残る。Djangoがデータを読むのはダウンロードの時点だ。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "操作",
+                "タブAの表示",
+                "保存された結果"
+              ],
+              [
+                "Aで分析",
+                "中国語、第1版",
+                "中国語、第1版"
+              ],
+              [
+                "Bで再分析",
+                "中国語、第1版のまま",
+                "英語、第2版"
+              ],
+              [
+                "Aでリンクを開く",
+                "表示は変わらない",
+                "修正前は第2版を出力"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "画面の言語と分析結果の言語",
+        "intro": "メニューだけを日本語に変えても、保存済みの中国語の要約は変わらない。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "lang"
+          },
+          {
+            "type": "text",
+            "text": "画面の言語"
+          },
+          {
+            "type": "text",
+            "text": "ボタンやメッセージの表示に使う。再分析時には出力言語の指定にも使う。"
+          },
+          {
+            "type": "heading",
+            "text": "result_language"
+          },
+          {
+            "type": "text",
+            "text": "保存した結果の言語"
+          },
+          {
+            "type": "text",
+            "text": "Feedback オブジェクトごとに記録し、ExcelのF列に書き出す。"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "古い画面から何を取得できるか",
+        "intro": "このアプリが保存するのは最新の結果だけだ。古い画面は再読み込みする。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "方針",
+                "古いリンクの動作",
+                "必要な設計"
+              ],
+              [
+                "常に最新版",
+                "未確認の結果を取得する場合がある",
+                "最新版の出力だと明記する"
+              ],
+              [
+                "古いリンクを拒否",
+                "409で再読み込みを促す",
+                "この例では版番号を比較する"
+              ],
+              [
+                "履歴を保存",
+                "表示していた版を取得できる",
+                "履歴の保存とアクセス管理が必要"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "エージェントに渡す作業範囲",
+        "intro": "「出力がおかしい」という報告を、再現と検証ができる仕様に書き換える。",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. 絞り込みとセッションごとの分離を維持し、画面の版番号をリンクに含める。"
+          },
+          {
+            "type": "text",
+            "text": "2. 結果が更新されたら出力を止め、画面の言語で次の操作を案内する。"
+          },
+          {
+            "type": "text",
+            "text": "3. 既存の /export/ 呼び出しとの互換性を保つ。版番号がなければ最新の結果を返す。"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "ローカルでの再現手順",
+        "intro": "展開後、before と after があるディレクトリで端末を開く。ここでは Python 3.12 を使う。",
+        "body": [
+          {
+            "type": "code",
+            "text": "python -m venv .venv\nsource .venv/bin/activate\ncd before\npython -m pip install -r requirements.txt\npython manage.py migrate\npython manage.py runserver 127.0.0.1:8000",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "PowerShell の有効化コマンドは .\\.venv\\Scripts\\Activate.ps1。パッケージの取得には通信が必要。"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "2つのタブで問題を再現する",
+        "intro": "http://127.0.0.1:8000/ を開き、標準の demo モードでサンプルCSVを使う。",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. Aで中国語を選び、サンプルを読み込んで分析する。進度で絞り込み、そのままにする。"
+          },
+          {
+            "type": "text",
+            "text": "2. 同じブラウザーのBで英語を選ぶ。サンプルを読み込み直して分析する。Aは更新しない。"
+          },
+          {
+            "type": "text",
+            "text": "3. Aから出力する。修正前はF列が en。修正後は409が返るので、戻って再読み込みする。"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "比較用の最初のコミット",
+        "intro": "before でサーバーを停止する。git status でデータベースや秘密情報が含まれないことを確認する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git init -b main\ngit add .gitignore config data feedback manage.py requirements.txt\ngit status --short\ngit commit -m \"Reproduce stale export in two tabs\"\ngit switch -c fix/export-revision\npython manage.py test feedback.test_revision",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "Gitの名前とメールアドレスが未設定なら、同梱の説明に従って設定する。"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "VS Code と GitHub Copilot の計画モード",
+        "intro": "VS Code で before を開き、Copilot が使えるアカウントでサインインして Chat を開く。",
+        "body": [
+          {
+            "type": "text",
+            "text": "1. Plan を選ぶか /plan を入力し、# で views.py、results.html、test_revision.py を添付する。"
+          },
+          {
+            "type": "text",
+            "text": "2. データの取得元と変更する関数を挙げてもらい、既存リンクの扱いを確認する。"
+          },
+          {
+            "type": "text",
+            "text": "3. 計画を確認してから実装に進む。有効なツールと実行予定のコマンドを確認する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Claude Code で調査する",
+        "intro": "Claude Code のインストールとサインインが済んだら、before で計画モードを起動する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit grep -n \"revision\" -- feedback\ngit grep -n \"export_xlsx\" -- feedback\nclaude --permission-mode plan",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "エージェントの利用にアカウントや利用枠が必要な場合がある。デモとテストは単独で動く。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://code.claude.com/docs/en/permission-modes"
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "最初の依頼は調査に限定する",
+        "intro": "操作の順番を示し、コードから分かる事実と未検証の仮説を区別してもらう。",
+        "body": [
+          {
+            "type": "code",
+            "text": "まだファイルを変更しないでください。Aで中国語の分析後、Bで英語に更新すると、Aの古いリンクから英語の結果が出ます。\n表示と出力の取得元をファイル名、関数名、根拠とともに示してください。\n未検証の仮説と、変更が必要なファイルを挙げてください。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "キャッシュが原因だという回答なら、どの行がキャッシュを読んでいるかを確認する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "操作ログから分かること",
+        "intro": "以下は操作ログの例。各操作で確認できる範囲が異なる。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "操作",
+                "確認できること",
+                "追加で確認すること"
+              ],
+              [
+                "revision を検索",
+                "版番号に触れるファイル",
+                "出力時に版を比べているか"
+              ],
+              [
+                "views.py を読む",
+                "データを取得する関数",
+                "実際に開くURLはどれか"
+              ],
+              [
+                "results.html を読む",
+                "リンクの組み立て方",
+                "部分更新後のリンクは何か"
+              ],
+              [
+                "テストを実行",
+                "実行したケースの結果",
+                "別タブの操作も含むか"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Dataset と Feedback の役割",
+        "intro": "models.py の抜粋。1つのセッションの Dataset に複数の Feedback が属する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "class Dataset(models.Model):\n    owner = models.CharField(max_length=40, unique=True)\n    revision = models.PositiveIntegerField(default=0)\n\nclass Feedback(models.Model):\n    dataset = models.ForeignKey(\n        Dataset, on_delete=models.CASCADE, related_name=\"records\"\n    )\n    source_id = models.PositiveIntegerField()\n    result_language = models.CharField(max_length=2, blank=True)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "revision はデータ全体の版を示す。source_id はそのデータ内の行を識別する。"
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "title": "第1版から第2版への更新",
+        "intro": "analyze() は保存時に旧版を確認する。成功すると版番号と分析結果が一緒に変わる。",
+        "body": [
+          {
+            "type": "code",
+            "text": "with transaction.atomic():\n    updated = Dataset.objects.filter(\n        pk=dataset.pk, revision=expected_revision\n    ).update(revision=expected_revision + 1)\n    if not updated:\n        raise AnalysisError(\"conflict\")\n    dataset.records.all().delete()\n    Feedback.objects.bulk_create(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "別の更新が先に完了すると一致する行は0件になり、この書き込みは中止される。"
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "title": "古い画面からも新しい検索が走る",
+        "intro": "修正前の export_xlsx() の抜粋。topic で主題は分かるが、分析した版は分からない。",
+        "body": [
+          {
+            "type": "code",
+            "text": "topic = request.GET.get(\"topic\", \"\")\nrecords = dataset_for(request).records.all()\nif topic:\n    records = records.filter(topic=topic)\noutput = workbook_bytes(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "Aから開いた時点で、同じセッションの最新データを取得する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "title": "エージェントの修正案を比較する",
+        "intro": "もっともらしい案を具体的な反例で検討する。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "提案",
+                "見落としやすい点",
+                "判断"
+              ],
+              [
+                "lang を zh に固定",
+                "中国語のまま再分析できる",
+                "言語で版を特定できない"
+              ],
+              [
+                "行数だけを比較",
+                "どちらの結果も3件になる",
+                "件数でも区別できない"
+              ],
+              [
+                "revision を利用",
+                "分析が成功するたびに増える",
+                "既存の列をそのまま使える"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "title": "変更計画の依頼文",
+        "intro": "変更可能なファイル、互換性、作業を止める条件をまとめて伝える。",
+        "body": [
+          {
+            "type": "code",
+            "text": "views.py と results.html の最小限の変更を計画してください。\nrev の省略、不正な値、古い版を区別して説明してください。\nテーブル、依存関係、テストの変更が必要なら、作業を止めて理由を示してください。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "各変更によって、どのテスト結果が変わるかを説明できる計画が望ましい。"
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "title": "ダウンロードの入力と応答",
+        "intro": "現在のセッションでは分析が2回完了し、最新の版番号は2とする。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "クエリ",
+                "期待する応答",
+                "理由"
+              ],
+              [
+                "topic=pace&rev=2",
+                "200でExcelを返す",
+                "現在の版に一致する"
+              ],
+              [
+                "topic=pace&rev=1",
+                "409で再読み込みを案内",
+                "形式は正しいが結果が古い"
+              ],
+              [
+                "rev=abc または rev=01",
+                "400で拒否",
+                "このアプリの整数表記に合わない"
+              ],
+              [
+                "rev を省略",
+                "200で最新の結果を返す",
+                "以前の呼び出しに対応する"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "title": "1つのクライアントで2つのタブを再現",
+        "intro": "test_revision.py の setUp() で中国語の分析が完了している。各リクエストは同じセッションを使う。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def test_stale(self):\n    old = self.link()\n    self.analyze(\"en\")\n    response = self.client.get(old)\n    self.assertEqual(response.status_code, 409)\n    self.assertNotIn(\"Content-Disposition\", response)\n    self.assertContains(response, \"重新整理\", status_code=409)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "再分析の前に old を保存する。後でリンクを取得し直すと新版のテストになる。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/topics/testing/tools/"
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "title": "失敗を1件に絞って実行する",
+        "intro": "before で実行する。最初のコマンドで古いリンクだけを確認し、次に新規テスト全体を実行する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "python manage.py test feedback.test_revision.RevisionTests.test_stale\npython manage.py test feedback.test_revision",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "メソッド名でテストを指定できる。最後のアサーションから呼び出し元へとたどる。"
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "title": "200 != 409 の読み方",
+        "intro": "修正前のテストの抜粋。リクエストは処理されたが、応答が新しい仕様に合っていない。",
+        "body": [
+          {
+            "type": "code",
+            "text": "FAIL: test_stale (feedback.test_revision.RevisionTests.test_stale)\n\n    self.assertEqual(response.status_code, 409)\nAssertionError: 200 != 409\n\nRan 45 tests\nFAILED (failures=6)",
+            "language": "text",
+            "label": "テスト出力"
+          },
+          {
+            "type": "text",
+            "text": "200が返った理由を調べる。期待値を200に変えても古いリンクから出力できてしまう。"
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "title": "新しい9件のテストの内訳",
+        "intro": "修正前にも3件は成功する。これらは既存の動作を守るためのテストだ。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "確認対象",
+                "test_ を除いたメソッド名",
+                "修正前"
+              ],
+              [
+                "画面と古いリンク",
+                "both_links、stale",
+                "2件失敗"
+              ],
+              [
+                "入力とメッセージ",
+                "invalid、conflict_language",
+                "2件失敗"
+              ],
+              [
+                "セッションと生成中の変更",
+                "other_session、change_during_export",
+                "2件失敗"
+              ],
+              [
+                "既存の動作",
+                "reload、ui_language_only、unversioned",
+                "3件成功"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "title": "失敗の情報をエージェントに渡す",
+        "intro": "テスト名、実際の値、期待値を渡し、最小限の調査手順を依頼する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "test_stale は409を期待していますが200が返ります。self.link() から古いURLの引数を調べてください。\n通常の画面と部分応答のリンクを比べ、次に出力処理を確認してください。\nアサーションは維持し、最初の仮説を否定できるテストを挙げてください。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "両方で rev が欠けるなら、共通テンプレートを先に確認する。"
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "title": "2ファイルの変更を許可する",
+        "intro": "VS Code で計画を確認してから編集可能なエージェントを選び、必要なツールだけを有効にする。",
+        "body": [
+          {
+            "type": "code",
+            "text": "変更は feedback/views.py と feedback/templates/feedback/results.html に限定してください。\nリンクに rev を含め、形式不正は400、古い版は409とし、主題とセッションの条件を維持してください。\n新規テストを実行して失敗を報告してください。テストの変更、コミット、プッシュは禁止です。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "依頼文で範囲を伝え、実際に許す操作はツールの権限で設定する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/planning"
+          },
+          {
+            "type": "text",
+            "text": "https://code.visualstudio.com/docs/agents/run/tools"
+          }
+        ]
+      },
+      {
+        "number": 26,
+        "title": "画面の版番号をテンプレートに渡す",
+        "intro": "context() で表示用のデータと一緒に Dataset の版番号を渡す。関連項目のみ抜粋した。",
+        "body": [
+          {
+            "type": "code",
+            "text": "dataset = dataset_for(request)\nrecords = dataset.records.all()\ntopic = request.GET.get(\"topic\", \"\")\nselected = records.filter(topic=topic) if topic in TOPICS else records\n\ndata = {\n    \"revision\": str(dataset.revision),\n    \"rows\": list(selected),\n    \"topic\": topic,\n}",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "str() で文字列にすると、数値のローカライズで桁区切りが入るのを防げる。"
+          }
+        ]
+      },
+      {
+        "number": 27,
+        "title": "リンクを結果と一緒に更新する",
+        "intro": "results.html にリンクを置くと、htmx が #results の内容を置き換える際に表とリンクが同時に更新される。",
+        "body": [
+          {
+            "type": "code",
+            "text": "{% url 'export' as export_url %}\n<a href=\"{{ export_url }}?lang={{ lang }}&amp;topic={{ topic|urlencode }}&amp;rev={{ revision }}\">\n  {{ t.export }}\n</a>\n\n<!-- /export/?lang=zh&topic=pace&rev=1 -->",
+            "language": "html",
+            "label": "HTML"
+          },
+          {
+            "type": "text",
+            "text": "ブラウザーは &amp; を & として扱う。既存のリンクに rev を追加する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://htmx.org/attributes/hx-target/"
+          }
+        ]
+      },
+      {
+        "number": 28,
+        "title": "省略と空文字を区別する",
+        "intro": "getlist() は重複を保持する。rev の省略なら空リスト、rev= なら空文字を1つ含むリストになる。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def valid_revision(values):\n    if not values:\n        return True\n    rev = values[0]\n    if len(values) != 1 or not rev.isascii() or not rev.isdecimal():\n        return False\n    return len(rev) == 1 or not rev.startswith(\"0\")\n\nvalues = request.GET.getlist(\"rev\")",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "重複、負数、空文字、余分な先頭の0は拒否する。0だけなら初期版を示す。"
+          }
+        ]
+      },
+      {
+        "number": 29,
+        "title": "セッションを特定してから版を確認する",
+        "intro": "topic と rev の形式を検証した後の最初の処理を簡略化した。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def export_rows(request, topic, values, lang):\n    dataset = dataset_for(request)\n    if values and values[0] != str(dataset.revision):\n        return stale_export(lang)\n\n    records = dataset.records.all()\n    if topic:\n        records = records.filter(topic=topic)\n    return workbook_bytes(records)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "別のセッションにも第1版は存在する。rev だけで Dataset を特定することはできない。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+          }
+        ]
+      },
+      {
+        "number": 30,
+        "title": "最初の修正に残る時間差",
+        "intro": "QuerySet が実際にデータを読むのは評価時だ。版の確認とデータの取得には時間差がある。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "最初の確認"
+          },
+          {
+            "type": "text",
+            "text": "第1版が一致"
+          },
+          {
+            "type": "text",
+            "text": "Aが確認を終えた直後に、Bが再分析を完了して第2版を保存する。"
+          },
+          {
+            "type": "heading",
+            "text": "その後の読み取り"
+          },
+          {
+            "type": "text",
+            "text": "第2版を取得"
+          },
+          {
+            "type": "text",
+            "text": "workbook_bytes() は更新後のデータを読む。最初の確認だけではこの変更を検出できない。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+          }
+        ]
+      },
+      {
+        "number": 31,
+        "title": "残った失敗に絞った再依頼",
+        "intro": "生成前の確認だけを実装し、生成中の変更を見落とした場合を考える。",
+        "body": [
+          {
+            "type": "code",
+            "text": "test_change_during_export を再実行し、テストのどこで版が変わるか説明してください。\nファイル生成後、応答を返す前に版を再取得できる場所を探してください。\n絞り込みとメッセージを維持し、依存関係を増やさないでください。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "失敗したテスト名と実際の動作を伝え、修正範囲を絞る。"
+          }
+        ]
+      },
+      {
+        "number": 32,
+        "title": "変更のタイミングをテストで再現する",
+        "intro": "patch で views.py が使う関数を一時的に差し替える。実際のExcelを作ってから版を変える。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def test_change_during_export(self):\n    def changed(queryset):\n        data = workbook_bytes(queryset)\n        Dataset.objects.update(revision=2)\n        return data\n\n    with patch(\"feedback.views.workbook_bytes\", side_effect=changed):\n        self.assertEqual(self.client.get(self.link()).status_code, 409)",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "更新はテスト用のデータベース内に限る。並列プロセスを使わずに版の変化を再現する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.python.org/3/library/unittest.mock.html#patch"
+          }
+        ]
+      },
+      {
+        "number": 33,
+        "title": "応答前にデータベースの版を再取得する",
+        "intro": "メモリー上の値は古いままの可能性がある。refresh_from_db() で対象の列を読み直す。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def checked_export(dataset, records, values, lang):\n    output = workbook_bytes(records)\n    if values:\n        dataset.refresh_from_db(fields=[\"revision\"])\n        if values[0] != str(dataset.revision):\n            return stale_export(lang)\n    return FileResponse(io.BytesIO(output), as_attachment=True,\n                        filename=\"course-feedback.xlsx\")",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "結果の更新ごとに版が増えることが前提だ。履歴の復元やデータベースのロックは行わない。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/ref/models/instances/"
+          }
+        ]
+      },
+      {
+        "number": 34,
+        "title": "ExcelのA列とF列を検証する",
+        "intro": "見出しを飛ばして2行目から読む。添字0がID、添字5が分析言語を示す。",
+        "body": [
+          {
+            "type": "code",
+            "text": "def rows(self, url):\n    response = self.client.get(url)\n    self.assertEqual(response.status_code, 200)\n    book = load_workbook(BytesIO(b\"\".join(response.streaming_content)))\n    return [(r[0], r[5]) for r in\n            book.active.iter_rows(min_row=2, values_only=True)]",
+            "language": "python",
+            "label": "Python"
+          },
+          {
+            "type": "text",
+            "text": "再読み込み後の期待値は [(4, \"en\"), (9, \"en\"), (14, \"en\")]。HTTP 200だけでは内容を検証できない。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://docs.djangoproject.com/en/5.2/topics/testing/tools/"
+          }
+        ]
+      },
+      {
+        "number": 35,
+        "title": "2つのプロジェクトを比較する",
+        "intro": "未変更の before で開始し、同じ仮想環境を有効にしたまま実行する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "python manage.py test\ncd ../after\npython manage.py test feedback.test_revision\npython manage.py test",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "双方で同じテストを実行する。DjangoがテストDBを作成する。デモ用テストにはAPIキーは不要。"
+          }
+        ]
+      },
+      {
+        "number": 36,
+        "title": "全45件のテスト結果",
+        "intro": "デモ用プロジェクトの実行結果。両方に既存の36件と新規の9件が含まれる。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "テスト",
+                "before",
+                "after"
+              ],
+              [
+                "既存36件",
+                "36件成功",
+                "36件成功"
+              ],
+              [
+                "新規9件",
+                "3件成功、6件失敗",
+                "9件成功"
+              ],
+              [
+                "合計45件",
+                "39件成功、6件失敗",
+                "45件成功、失敗なし"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 37,
+        "title": "ブラウザーとExcelでの最終確認",
+        "intro": "修正版のAで中国語の結果を表示し、Bで同じファイルを英語で再分析する。",
+        "body": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "操作",
+                "確認箇所",
+                "期待する結果"
+              ],
+              [
+                "Aの古いリンクを開く",
+                "ブラウザーのネットワーク欄",
+                "409が返り、ファイルは届かない"
+              ],
+              [
+                "戻ってAを再読み込み",
+                "結果内のリンク",
+                "topic=pace と新しい版番号"
+              ],
+              [
+                "もう一度出力",
+                "ExcelのA列とF列",
+                "4、9、14のすべてが en"
+              ],
+              [
+                "画面を日本語に変更",
+                "pace で再度絞り込んで出力",
+                "分析言語は en のまま"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "number": 38,
+        "title": "別のエージェントによる独立レビュー",
+        "intro": "新しい会話に要件と差分を渡し、期待する動作を独立に判断してもらう。",
+        "body": [
+          {
+            "type": "code",
+            "text": "現在の git diff を読み、ファイルを変更せずにレビューしてください。\n誤った出力が通る最小の例を探し、ファイル名、発生条件、影響を示してください。\n検証条件が緩くなっていないか確認し、実行済みと未実行のテストを分けてください。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "検証済みという報告には、実行コマンド、実行場所、結果の要約が必要だ。"
+          }
+        ]
+      },
+      {
+        "number": 39,
+        "title": "コミット対象を確認する",
+        "intro": "エージェントが編集した before の作業ブランチに戻る。after は独立した参照用の実装だ。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit diff --stat\ngit diff -- feedback/views.py feedback/templates/feedback/results.html\npython manage.py test\ngit add feedback/views.py feedback/templates/feedback/results.html\ngit diff --cached --check\ngit diff --cached",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "git diff は未追跡ファイルを含まない。status とステージ済みの差分を確認する。"
+          }
+        ]
+      },
+      {
+        "number": 40,
+        "title": "対象外のファイルを変更したときの復元",
+        "intro": "余分な変更があれば作業を一時保存して差分を調べる。未コミットの変更がある作業ブランチで実行する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "git status --short\ngit stash push -u -m \"Inspect agent export edits\"\ngit stash list\ngit stash show -p --include-untracked \"stash@{0}\"\ngit status --short\ngit stash apply --index \"stash@{0}\"",
+            "language": "bash",
+            "label": "Shell"
+          },
+          {
+            "type": "text",
+            "text": "先頭が今回の退避であることを確認する。apply 後も退避は残る。競合時は status を確認する。"
+          },
+          {
+            "type": "heading",
+            "text": "参考資料"
+          },
+          {
+            "type": "text",
+            "text": "https://git-scm.com/docs/git-restore"
+          },
+          {
+            "type": "text",
+            "text": "https://git-scm.com/docs/git-stash"
+          }
+        ]
+      },
+      {
+        "number": 41,
+        "title": "検証可能な変更の要約",
+        "intro": "同梱プロジェクトのレビュー例。統合前には実際のブランチでもテストを実行する。",
+        "body": [
+          {
+            "type": "code",
+            "text": "旧リンクは主題だけを保持し、再分析後は新しい結果を返していました。\n修正後は生成の前後で版を比較し、古ければ409を返します。\n同じ45件のテストで、修正前は6件失敗し、修正後は全件成功しました。\nrev のない既存URLは引き続き最新の結果を返します。",
+            "language": "text",
+            "label": "プロンプト"
+          },
+          {
+            "type": "text",
+            "text": "git diff --cached の確認後、git commit -m \"Reject stale exports\" で保存できる。"
+          }
+        ]
+      },
+      {
+        "number": 42,
+        "title": "この修正で保証できる範囲",
+        "intro": "AIが作成したコードをレビューするときは、保証が成立する条件を明確にする。",
+        "body": [
+          {
+            "type": "heading",
+            "text": "版の照合範囲"
+          },
+          {
+            "type": "text",
+            "text": "同じセッション内の出力"
+          },
+          {
+            "type": "text",
+            "text": "画面が版を渡し、サーバーが更新を確認する。既存テストで絞り込みも確認する。"
+          },
+          {
+            "type": "heading",
+            "text": "追加設計が必要な機能"
+          },
+          {
+            "type": "text",
+            "text": "履歴と厳密な同時実行制御"
+          },
+          {
+            "type": "text",
+            "text": "保存するのは最新版のみ。過去の帳票を取り出すには版ごとの保存とアクセス管理が必要だ。"
+          }
+        ]
+      }
+    ]
+  }
+}
