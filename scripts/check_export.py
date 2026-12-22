@@ -50,11 +50,34 @@ week15_lessons=json.loads((ROOT/"content/week15-lessons.json").read_text(encodin
 lessons.update({f"{lang}-15": lesson for lang,lesson in week15_lessons.items()})
 week16_lessons=json.loads((ROOT/"content/week16-lessons.json").read_text(encoding="utf-8"))
 lessons.update({f"{lang}-16": lesson for lang,lesson in week16_lessons.items()})
-units=["pi-agent",1,2,3,4,5,6,7,8,12,13,14,15,16,"testing","gui","django","pygame","memory","pypi","django-case","databases","ubuntu-deploy"]
+orca_lessons=json.loads((ROOT/"content/orca-lessons.json").read_text(encoding="utf-8"))
+lessons.update({f"{lang}-orca": lesson for lang,lesson in orca_lessons.items()})
+units=["orca","pi-agent",1,2,3,4,5,6,7,8,12,13,14,15,16,"testing","gui","django","pygame","memory","pypi","django-case","databases","ubuntu-deploy"]
 for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/ja','ja')]:
     home=pages[prefix+'/']
     assert home.lang == html_lang
     assert home.headings == 1
+    assert BASE+prefix+'/orca/' in home.links
+    orca=pages[prefix+'/orca/']
+    assert all(BASE+p+'/orca/' in orca.links for p in ['', '/en', '/ja'])
+    assert {f'chapter-{n}' for n in range(1,12)} <= orca.ids
+    slides=orca_lessons[locale]['slides']
+    assert [s['number'] for s in slides]==list(range(1,118))
+    images={BASE+s['image'] for s in slides if s.get('image')}
+    assert len(images)==24 and images <= set(orca.assets)
+    for name in (f'orca-{locale}.pptx', f'orca-{locale}.pdf', f'orca-guide-{locale}.pdf', f'orca-shop-{locale}.zip'):
+        assert BASE+'/materials/'+name in orca.links
+        file=OUT/'materials'/name
+        if name.endswith('.pdf'):
+            assert file.read_bytes().startswith(b'%PDF-')
+        else:
+            with zipfile.ZipFile(file) as z:
+                assert z.testzip() is None
+                if name.endswith('.pptx'):
+                    assert sum(bool(re.fullmatch(r'ppt/slides/slide\d+\.xml',p)) for p in z.namelist())==117
+                else:
+                    assert any(p.endswith('island-shop.bundle') for p in z.namelist())
+                    assert any(p.endswith('/island-shop/server.py') for p in z.namelist())
     for week in units:
         route=f'{prefix}/{week}/' if isinstance(week,str) else f'{prefix}/week/{week}/'
         page=pages[route]

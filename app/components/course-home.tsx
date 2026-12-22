@@ -1,5 +1,6 @@
 "use client";
 
+import {orcaInfo,orcaRanges} from "../orca-data";
 import {piInfo,piRanges} from "../pi-agent-data";
 import {ubuntuInfo,ubuntuRanges} from "../ubuntu-data";
 import {databaseInfo,databaseRanges} from "../database-data";
@@ -16,7 +17,7 @@ export default function CourseHome({lang}:{lang:Language}) {
   useEffect(()=>{
     try {
       const raw=JSON.parse(localStorage.getItem("oo2026-last-read")||"null");
-      if(raw&&(raw.week==="pi-agent"||raw.week==="testing"||raw.week==="ubuntu-deploy"||raw.week==="databases"||raw.week==="gui"||raw.week==="django"||raw.week==="pygame"||raw.week==="memory"||raw.week==="pypi"||raw.week==="django-case"||(Number.isInteger(raw.week)&&modernWeeks.includes(raw.week)))&&Number.isInteger(raw.chapter)&&raw.chapter>=1&&raw.chapter<=unitRanges(raw.week).length) {
+      if(raw&&(raw.week==="orca"||raw.week==="pi-agent"||raw.week==="testing"||raw.week==="ubuntu-deploy"||raw.week==="databases"||raw.week==="gui"||raw.week==="django"||raw.week==="pygame"||raw.week==="memory"||raw.week==="pypi"||raw.week==="django-case"||(Number.isInteger(raw.week)&&modernWeeks.includes(raw.week)))&&Number.isInteger(raw.chapter)&&raw.chapter>=1&&raw.chapter<=unitRanges(raw.week).length) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setResume(raw);
       }
@@ -41,6 +42,7 @@ export default function CourseHome({lang}:{lang:Language}) {
     <section className="gui-feature"><div><h2>{databaseInfo[lang].title}</h2><p>{databaseInfo[lang].summary}</p></div><div><span>{databaseRanges.length} {t.chapters} · 58 {t.slides}</span><Link className="action-primary" href={coursePath(lang,"databases")}>{t.read} ↗</Link><a className="text-action" download href={`${basePath}/materials/databases-${lang}.pptx`}>↓ {t.download}</a></div></section>
     <section className="gui-feature django-feature"><div><h2>{ubuntuInfo[lang].title}</h2><p>{ubuntuInfo[lang].summary}</p></div><div><span>{ubuntuRanges.length} {t.chapters} · 13 {t.topics}</span><Link className="action-primary" href={coursePath(lang,"ubuntu-deploy")}>{t.read} ↗</Link></div></section>
     <section className="gui-feature django-feature"><div><p className="kicker">PI AGENT · FREE LLM APIs</p><h2>{piInfo[lang].title}</h2><p>{piInfo[lang].summary}</p></div><div><span>{piRanges.length} {t.chapters} · 64 {t.slides}</span><Link className="action-primary" href={coursePath(lang,"pi-agent")}>{t.read} ↗</Link><a className="text-action" download href={`${basePath}/materials/pi-agent-${lang}.pptx`}>↓ {t.download}</a></div></section>
+    <section className="gui-feature django-feature"><div><p className="kicker">ORCA · MULTI-AGENT DEVELOPMENT</p><h2>{orcaInfo[lang].title}</h2><p>{orcaInfo[lang].summary}</p></div><div><span>{orcaRanges.length} {t.chapters} · 117 {t.slides}</span><Link className="action-primary" href={coursePath(lang,"orca")}>{t.read} ↗</Link><a className="text-action" download href={`${basePath}/materials/orca-${lang}.pptx`}>↓ {t.download}</a></div></section>
     <section className="project-overview"><div><p className="kicker">FROM CONCEPT TO PRACTICE</p><h2>{t.individual}</h2><p>{t.individualNote}</p></div><div className="assessment-panel"><h3>{t.assessment}</h3>{[["30%",t.attendance],["30%",t.midterm],["40%",t.project]].map(([percent,label])=><div key={label}><span>{label}</span><strong>{percent}</strong></div>)}</div></section>
     <section id="full-outline" className="outline-section"><div className="section-heading-row"><div><p className="kicker">COURSE ROADMAP</p><h2>{t.outline}</h2></div></div><p className="muted">{t.laterNote}</p><div className="outline-list">{laterWeeks[lang].slice(2).map((title,index)=><Link key={title} href={modernWeeks.includes(index+7)?coursePath(lang,index+7):`/week/${index+7}/`}><span className="outline-number">{String(index+7).padStart(2,"0")}</span><b>{title}</b><small>{modernWeeks.includes(index+7)?t.translation:t.original}</small><span aria-hidden="true">↗</span></Link>)}</div></section>
   </main></CourseShell>;

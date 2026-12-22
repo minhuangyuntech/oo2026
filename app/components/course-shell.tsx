@@ -1,5 +1,6 @@
 "use client";
 
+import {orcaInfo} from "../orca-data";
 import {piInfo} from "../pi-agent-data";
 import {ubuntuInfo} from "../ubuntu-data";
 import {databaseInfo} from "../database-data";
@@ -35,6 +36,7 @@ export default function CourseShell({lang,week,children}:{lang:Language;week?:Un
         <Link className={`nav-week ${week==="databases"?"active":""}`} href={coursePath(lang,"databases")} aria-current={week==="databases"?"page":undefined}><span className="nav-number">SQL</span><span><small>{databaseInfo[lang].tag}</small><b>{databaseInfo[lang].title}</b></span></Link>
         <Link className={`nav-week ${week==="ubuntu-deploy"?"active":""}`} href={coursePath(lang,"ubuntu-deploy")} aria-current={week==="ubuntu-deploy"?"page":undefined}><span className="nav-number">SSH</span><span><small>{ubuntuInfo[lang].tag}</small><b>{ubuntuInfo[lang].title}</b></span></Link>
         <Link className={`nav-week ${week==="pi-agent"?"active":""}`} href={coursePath(lang,"pi-agent")} aria-current={week==="pi-agent"?"page":undefined}><span className="nav-number">Pi</span><span><small>{piInfo[lang].tag}</small><b>{piInfo[lang].title}</b></span></Link>
+        <Link className={`nav-week ${week==="orca"?"active":""}`} href={coursePath(lang,"orca")} aria-current={week==="orca"?"page":undefined}><span className="nav-number">Orca</span><span><small>{orcaInfo[lang].tag}</small><b>{orcaInfo[lang].title}</b></span></Link>
         <Link className="later-link" href={`${coursePath(lang)}#full-outline`}>{t.allWeeks}<span aria-hidden="true">↗</span></Link>
       </nav>
       <div className="sidebar-bottom"><span className="semester-dot"/>{t.term}<p>{t.school}<br/>{t.instructor}</p><a href="https://eclass.yuntech.edu.tw/" target="_blank" rel="noreferrer">eClass <span aria-hidden="true">↗</span></a></div>
