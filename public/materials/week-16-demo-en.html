@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which version does the button export?</title>
+<style>*{box-sizing:border-box}body{background:#f2f6f4;color:#153935;margin:0;font:17px/1.55 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:1050px;margin:auto;padding:23px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,33px);line-height:1.3}h2{font-size:20px}small{font-size:15px;color:#41635c}strong{color:#146b5d}button,textarea{font:inherit}button{padding:9px 15px;border:1px solid #246f65;border-radius:7px;color:#135b52;background:white;cursor:pointer}button[aria-pressed=true],.main{background:#125e53;color:white}button:hover{box-shadow:0 0 0 2px #73bcaa}button:focus-visible{outline:3px solid #cf8c21;outline-offset:3px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{margin:14px auto}.bar button:last-child{margin-left:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,section{padding:19px 21px;background:white;border:1px solid #cddfd8;border-radius:12px}article{display:flex;flex-direction:column;gap:10px}article b{font-size:23px}article .row{margin-top:auto}section{margin-top:15px}#answer{border-left:6px solid #178474}#answer[data-kind=warn]{background:#fff6e2;border-left-color:#d18e23}#sheet{width:100%;text-align:left;border-collapse:collapse;margin-top:10px}th,td{border-top:1px solid #c7ded5;padding:4px 9px}textarea{margin:10px 0;width:100%;height:154px;padding:12px;border:1px solid #9cb5b0;resize:vertical}#desc{margin-top:5px}ol{max-height:12em;overflow:auto}summary{cursor:pointer}@media(max-width:750px){main{padding:14px}.grid{grid-template-columns:1fr}article,section{padding:14px}button{padding:8px 10px;font-size:16px}.bar button:last-child{margin:0}article b{font-size:20px}}</style>
+<main><strong>16　 /　Two-tab simulation</strong><h1>Which version does the button export?</h1><small>Offline simulation with an Excel preview. No model calls or actual file downloads.</small>
+<div class="row bar"><button id="original">Original</button><button id="fixed">Fixed</button><button id="reset">Reset</button></div>
+<div class="grid"><article><h2>Tab A　·　Result on screen</h2><b id="a"></b><div>Course pace　 4, 9, 14</div><div class="row"><button id="export" class="main">Try export in A</button><button id="refresh">Refresh A</button></div></article>
+<article><h2>Tab B　·　Latest shared result</h2><b id="b"></b><div>Course pace　 4, 9, 14</div><div class="row"><button id="en" class="main">Analyze in English in B</button><button id="zh">Analyze in Chinese again in B</button></div></article></div>
+<section id="answer" aria-live="polite"><h2 id="status"></h2><p id="desc"></p><table id="sheet" hidden><thead><tr><th>Column A · ID</th><th>Column F · Language</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section><h2>Observations for your agent</h2><small>Both modes use the same two simulated tabs.</small><textarea id="prompt" aria-label="Observations for your agent" readonly></textarea><div class="row"><button id="copy" class="main">Copy investigation prompt</button><output id="out"></output></div><details><summary>Activity log</summary><ol id="history"></ol></details></section></main>
+<script>
+const t=["Which version does the button export?", "Two-tab simulation", "Offline simulation with an Excel preview. No model calls or actual file downloads.", "Original", "Fixed", "Reset", "Result on screen", "Latest shared result", "Chinese analysis", "English analysis", "Analyze in English in B", "Analyze in Chinese again in B", "Try export in A", "Refresh A", "Revision @", "Course pace", "Reanalyze in B, then try the original link in A. Switch to Fixed to compare the same action.", "Results changed. Refresh before downloading.", "The old link was blocked. No file was produced.", "Screen and file revisions differ", "Screen and file revisions match", "Column A · ID", "Column F · Language", "Copy investigation prompt", "Copied", "Select the text to copy", "Observations for your agent", "Investigate without editing. This is a simulation. Separate observations from hypotheses and propose a check.", "Export not tried yet", "Tab", "Activity log", "A new result in the same language can still be a different revision.", "Both modes use the same two simulated tabs."],get=id=>document.getElementById(id)
+let a,b,fixed,log
+const show=x=>t[14].replace('@',x.v)+' · '+t[x.lang==='zh'?8:9]
+function render(action,download=false){
+ const stale=a.v!==b.v, blocked=download&&fixed&&stale
+ const status=!download?t[28]:blocked?t[17]:stale?t[19]:t[20]
+ get('a').textContent=show(a);get('b').textContent=show(b)
+ get('original').setAttribute('aria-pressed',!fixed);get('fixed').setAttribute('aria-pressed',fixed)
+ get('status').textContent=status
+ get('answer').dataset.kind=download&&stale?'warn':'ok'
+ get('desc').textContent=!download?t[16]:blocked?t[18]:stale&&a.lang===b.lang?t[31]:show(b)
+ get('sheet').hidden=!download||blocked
+ get('rows').innerHTML=get('sheet').hidden?'':[4,9,14].map(n=>'<tr><td>'+n+'</td><td>'+b.lang+'</td></tr>').join('')
+ log.push(action+' · A '+show(a)+' / B '+show(b)+(download?' · '+status:''))
+ const item=document.createElement('li'); item.textContent=log.at(-1);get('history').append(item)
+ get('prompt').value=[t[27],t[fixed?4:3]+' · '+t[15]+' 4, 9, 14',...log.slice(-4),status,...(get('sheet').hidden?[]:[t[22]+' = '+b.lang])].join('\n')
+ get('out').textContent=''
+}
+function reset(){a=b={v:1,lang:'zh'};fixed=false;log=[];get('history').replaceChildren();render(t[5])}
+get('reset').onclick=reset
+for(const id of ['en','zh'])get(id).onclick=()=>{b={v:b.v+1,lang:id};render(t[id==='en'?10:11])}
+for(const id of ['fixed','original'])get(id).onclick=()=>{fixed=id==='fixed';render(t[fixed?4:3])}
+get('refresh').onclick=()=>{a=b;render(t[13])}
+get('export').onclick=()=>render(t[12],true)
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(get('prompt').value);get('out').textContent=t[24]}catch{get('prompt').select();get('out').textContent=t[25]}}
+reset()
+</script></html>

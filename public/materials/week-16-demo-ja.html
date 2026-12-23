@@ -1,0 +1,36 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>どの版がダウンロードされる？</title>
+<style>*{box-sizing:border-box}body{background:#f2f6f4;color:#153935;margin:0;font:17px/1.55 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:1050px;margin:auto;padding:23px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,33px);line-height:1.3}h2{font-size:20px}small{font-size:15px;color:#41635c}strong{color:#146b5d}button,textarea{font:inherit}button{padding:9px 15px;border:1px solid #246f65;border-radius:7px;color:#135b52;background:white;cursor:pointer}button[aria-pressed=true],.main{background:#125e53;color:white}button:hover{box-shadow:0 0 0 2px #73bcaa}button:focus-visible{outline:3px solid #cf8c21;outline-offset:3px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{margin:14px auto}.bar button:last-child{margin-left:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,section{padding:19px 21px;background:white;border:1px solid #cddfd8;border-radius:12px}article{display:flex;flex-direction:column;gap:10px}article b{font-size:23px}article .row{margin-top:auto}section{margin-top:15px}#answer{border-left:6px solid #178474}#answer[data-kind=warn]{background:#fff6e2;border-left-color:#d18e23}#sheet{width:100%;text-align:left;border-collapse:collapse;margin-top:10px}th,td{border-top:1px solid #c7ded5;padding:4px 9px}textarea{margin:10px 0;width:100%;height:154px;padding:12px;border:1px solid #9cb5b0;resize:vertical}#desc{margin-top:5px}ol{max-height:12em;overflow:auto}summary{cursor:pointer}@media(max-width:750px){main{padding:14px}.grid{grid-template-columns:1fr}article,section{padding:14px}button{padding:8px 10px;font-size:16px}.bar button:last-child{margin:0}article b{font-size:20px}}</style>
+<main><strong>16　 /　2タブのシミュレーション</strong><h1>どの版がダウンロードされる？</h1><small>オフラインの模擬画面です。Excelの内容をプレビューします。AIへの接続やファイルのダウンロードは行いません。</small>
+<div class="row bar"><button id="original">修正前</button><button id="fixed">修正後</button><button id="reset">最初に戻す</button></div>
+<div class="grid"><article><h2>タブ A　·　画面の結果</h2><b id="a"></b><div>授業の進度　 4, 9, 14</div><div class="row"><button id="export" class="main">Aで出力を試す</button><button id="refresh">Aを更新</button></div></article>
+<article><h2>タブ B　·　共有データの最新版</h2><b id="b"></b><div>授業の進度　 4, 9, 14</div><div class="row"><button id="en" class="main">Bで英語に再分析</button><button id="zh">Bで中国語のまま再分析</button></div></article></div>
+<section id="answer" aria-live="polite"><h2 id="status"></h2><p id="desc"></p><table id="sheet" hidden><thead><tr><th>A列　回答番号</th><th>F列　分析言語</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section><h2>担当に渡す観察記録</h2><small>両モードで同じ2つのタブを使います。</small><textarea id="prompt" aria-label="担当に渡す観察記録" readonly></textarea><div class="row"><button id="copy" class="main">調査の依頼文をコピー</button><output id="out"></output></div><details><summary>操作記録</summary><ol id="history"></ol></details></section></main>
+<script>
+const t=["どの版がダウンロードされる？", "2タブのシミュレーション", "オフラインの模擬画面です。Excelの内容をプレビューします。AIへの接続やファイルのダウンロードは行いません。", "修正前", "修正後", "最初に戻す", "画面の結果", "共有データの最新版", "中国語で分析", "英語で分析", "Bで英語に再分析", "Bで中国語のまま再分析", "Aで出力を試す", "Aを更新", "第@版", "授業の進度", "Bで再分析し、Aの古いリンクを試します。「修正後」に切り替えて比較できます。", "結果が更新されました。再読み込みしてからダウンロードしてください。", "古いリンクが無効になり、ファイルは作成されませんでした。", "画面とファイルの版が異なります", "画面とファイルの版が一致します", "A列　回答番号", "F列　分析言語", "調査の依頼文をコピー", "コピーしました", "選択してコピー", "担当に渡す観察記録", "読み取り専用で調査してください。これは模擬結果です。事実と仮説を分け、検証方法を提案してください。", "出力は未確認", "タブ", "操作記録", "同じ言語の再分析でも別の版になります。", "両モードで同じ2つのタブを使います。"],get=id=>document.getElementById(id)
+let a,b,fixed,log
+const show=x=>t[14].replace('@',x.v)+' · '+t[x.lang==='zh'?8:9]
+function render(action,download=false){
+ const stale=a.v!==b.v, blocked=download&&fixed&&stale
+ const status=!download?t[28]:blocked?t[17]:stale?t[19]:t[20]
+ get('a').textContent=show(a);get('b').textContent=show(b)
+ get('original').setAttribute('aria-pressed',!fixed);get('fixed').setAttribute('aria-pressed',fixed)
+ get('status').textContent=status
+ get('answer').dataset.kind=download&&stale?'warn':'ok'
+ get('desc').textContent=!download?t[16]:blocked?t[18]:stale&&a.lang===b.lang?t[31]:show(b)
+ get('sheet').hidden=!download||blocked
+ get('rows').innerHTML=get('sheet').hidden?'':[4,9,14].map(n=>'<tr><td>'+n+'</td><td>'+b.lang+'</td></tr>').join('')
+ log.push(action+' · A '+show(a)+' / B '+show(b)+(download?' · '+status:''))
+ const item=document.createElement('li'); item.textContent=log.at(-1);get('history').append(item)
+ get('prompt').value=[t[27],t[fixed?4:3]+' · '+t[15]+' 4, 9, 14',...log.slice(-4),status,...(get('sheet').hidden?[]:[t[22]+' = '+b.lang])].join('\n')
+ get('out').textContent=''
+}
+function reset(){a=b={v:1,lang:'zh'};fixed=false;log=[];get('history').replaceChildren();render(t[5])}
+get('reset').onclick=reset
+for(const id of ['en','zh'])get(id).onclick=()=>{b={v:b.v+1,lang:id};render(t[id==='en'?10:11])}
+for(const id of ['fixed','original'])get(id).onclick=()=>{fixed=id==='fixed';render(t[fixed?4:3])}
+get('refresh').onclick=()=>{a=b;render(t[13])}
+get('export').onclick=()=>render(t[12],true)
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(get('prompt').value);get('out').textContent=t[24]}catch{get('prompt').select();get('out').textContent=t[25]}}
+reset()
+</script></html>

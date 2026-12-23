@@ -428,6 +428,15 @@ for lang,prefix in [('zh',''),('en','/en'),('ja','/ja')]:
     for name in [lesson['download'],f'week-16-{lang}.pdf',lesson['examples']]:
         assert BASE+'/materials/'+name in page.links
         assert (OUT/'materials'/name).read_bytes()==(ROOT/'public/materials'/name).read_bytes()
+    prompts=[b for slide in lesson['slides'] for b in slide['body'] if b['type']=='code']
+    assert len(prompts)==18 and all(b.get('language')=='agent-prompt' for b in prompts)
+    with zipfile.ZipFile(OUT/'materials'/lesson['examples']) as z:
+        for name in [f'week-16-demo-{lang}.html', f'week-16-prompts-{lang}.txt']:
+            assert BASE+'/materials/'+name in page.links
+            assert z.read(name)==(OUT/'materials'/name).read_bytes()
+        text=z.read(f'week-16-prompts-{lang}.txt').decode('utf-8-sig')
+        assert all(b['text'] in text for b in prompts)
+    assert all(BASE+s['image'] in page.assets for s in lesson['slides'] if s.get('image'))
     for slide in lesson['slides']:
         for block in slide['body']:
             if block.get('language')=='python':ast.parse(block['text']);codes+=1

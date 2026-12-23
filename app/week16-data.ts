@@ -1,12 +1,96 @@
 export const week16Info = {
- zh:{title:"AI 程式設計工具（二）",summary:"兩個分頁顯示相同的三筆回饋，下載的分析語言卻不同。用 AI 代理追查 Django 匯出流程，審查修改並驗證舊連結。",tag:"AI 代理 · Django · 測試",outcomes:["用工具紀錄核對代理的推論","用版本號判斷匯出連結是否過期","驗證 Excel 內容並審查程式差異"]},
- en:{title:"AI Coding Tools II",summary:"Two browser tabs show the same IDs but export different languages. Trace a Django request with an agent, review its edits and test stale links.",tag:"Agents · Django · Tests",outcomes:["Check an agent’s reasoning against tool logs","Detect stale export links using revisions","Verify workbook contents and review the diff"]},
- ja:{title:"AIプログラミングツール②",summary:"2つのタブでIDは同じなのに出力言語が違う。エージェントとDjangoの処理を調査し、修正内容と古いリンクの動作を検証する。",tag:"エージェント · Django · テスト",outcomes:["操作ログを根拠に推論を検討する","版番号を使って古いリンクを検出する","Excelの内容とコードの差分を確認する"]}
+ "zh": {
+  "title": "AI 程式設計工具（二）",
+  "summary": "兩個分頁，為什麼下載到不同版本？用互動模擬蒐集證據，練習寫提示詞，讓多位代理分工調查、修正與驗收。",
+  "tag": "AI 工具 · 提示詞 · 多代理協作",
+  "outcomes": [
+   "依任務選擇規劃、修改或審查工具",
+   "寫出含證據、限制與驗收條件的提示詞",
+   "分派調查與驗收，確認代理真正做過哪些事"
+  ]
+ },
+ "en": {
+  "title": "AI Coding Tools II",
+  "summary": "Use a two-tab simulation to investigate an export mix-up. Write prompts and coordinate agents to investigate, edit and review.",
+  "tag": "AI tools · Prompts · Teamwork",
+  "outcomes": [
+   "Select tools for planning, editing and review",
+   "Write requests with evidence, boundaries and acceptance criteria",
+   "Assign tasks and verify what each agent actually did"
+  ]
+ },
+ "ja": {
+  "title": "AIプログラミングツール②",
+  "summary": "2つのタブを使って出力のずれを再現します。依頼文を作り、複数のエージェントで調査、修正、検証を分担します。",
+  "tag": "AIツール・依頼文・分担",
+  "outcomes": [
+   "計画、編集、確認に合うツールを選ぶ",
+   "根拠、制約、合格条件を依頼に含める",
+   "担当を決め、実施した作業を確認する"
+  ]
+ }
 };
 export const week16ResourceNote = {
- zh:"範例包含修正前後的 Django 專案、相同的 45 項測試、程式差異和三語說明。使用 Python 3.12，首次安裝套件需要網路。demo 模式不需要 API 金鑰。",
- en:"The ZIP includes both Django projects, 45 identical tests, the patch and guides in three languages. Use Python 3.12. Package installation needs a connection. Demo mode needs no API key.",
- ja:"修正前後のDjangoプロジェクト、共通のテスト45件、差分、3言語の手順を収録。Python 3.12を使用。初回のインストールには通信が必要です。デモはAPIキーなしで動作します。"
+ "zh": "先開啟雙分頁模擬，不必安裝 Python。另附 18 段提示詞。進階 ZIP 保留修正前後的 Django 專案及 45 項測試，操作說明收在 README。",
+ "en": "Start with the browser simulation. No Python installation is needed. The 18 prompts are available as text. The optional ZIP retains both Django projects, 45 tests and setup guides.",
+ "ja": "ブラウザーの模擬画面はインストール不要です。依頼文18例をテキストで配布します。発展版ZIPには修正前後のDjango、45件のテストと説明書が入っています。"
 };
-export const week16Ranges = [[1, 6], [7, 12], [13, 18], [19, 24], [25, 30], [31, 36], [37, 42]];
-export const week16Chapters = {"zh": ["兩個分頁與同一份資料", "開發環境與代理工具", "代理如何追蹤程式", "測試失敗與驗收規格", "代理修改與物件責任", "第二輪除錯與驗證", "審查、復原與交付"], "en": ["Two tabs and one dataset", "Project setup and agent tools", "Tracing code with an agent", "Failing tests and acceptance criteria", "Agent edits and object responsibilities", "A second debugging pass", "Review, recovery and handoff"], "ja": ["2つのタブと1つのデータセット", "開発環境とエージェント", "エージェントによるコード調査", "失敗するテストと受け入れ条件", "エージェントによる変更と責務", "再調査と検証", "レビュー、復元、引き継ぎ"]};
+export const week16Ranges = [
+ [
+  1,
+  6
+ ],
+ [
+  7,
+  12
+ ],
+ [
+  13,
+  18
+ ],
+ [
+  19,
+  24
+ ],
+ [
+  25,
+  30
+ ],
+ [
+  31,
+  36
+ ],
+ [
+  37,
+  42
+ ]
+];
+export const week16Chapters = {
+ "zh": [
+  "先看使用者遇到的問題",
+  "根據工作選工具",
+  "把模糊要求改成可驗收的提示詞",
+  "多代理分工與進度追蹤",
+  "讓代理協作，讓人決定範圍",
+  "用證據驗收代理成果",
+  "審查、交接與其他應用"
+ ],
+ "en": [
+  "Start with the user’s experience",
+  "Choose a tool for the task",
+  "Write prompts with a clear finish line",
+  "Coordinate several agents",
+  "Coordinate edits and keep control",
+  "Verify the results",
+  "Review, handoff and reuse"
+ ],
+ "ja": [
+  "利用者の体験から考える",
+  "作業に合うツールを選ぶ",
+  "確認できる依頼文に直す",
+  "複数の担当と進捗管理",
+  "変更の範囲を決めて協力する",
+  "根拠を集めて確認する",
+  "レビューと引き継ぎ"
+ ]
+};

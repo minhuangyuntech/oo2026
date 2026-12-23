@@ -58,7 +58,7 @@ function CodeBlock({code,output,lang,codeLanguage,label}:{code:string;output?:st
     timer.current=setTimeout(()=>setStatus("idle"),3500);
   }
   const t=ui[lang];
-  return <div className={codeLanguage==="orca-chat"?"lesson-code orca-chat":"lesson-code"}><div className="lesson-code-bar"><span>{label||({sql:"SQL · SQLite",shell:{zh:"終端機 · Windows / macOS / Linux",en:"Terminal · Windows / macOS / Linux",ja:"ターミナル · Windows / macOS / Linux"}[lang],powershell:"PowerShell · Windows",bash:"Terminal · macOS / Linux",html:"HTML · Django Template",css:"CSS",text:{zh:"文字／目錄",en:"Text / directory",ja:"テキスト／ディレクトリ"}[lang]} as Record<string,string>)[codeLanguage||""]||t.code}</span><button onClick={copy} aria-live="polite">{status==="copied"?`✓ ${t.copied}`:status==="failed"?t.copyFailed:t.copy}</button></div><pre tabIndex={0}><code ref={codeRef}>{code}</code></pre>{status==="failed"&&<p className="copy-help" role="status">{t.selectText}</p>}{output&&<div className="lesson-output"><span>{t.output}</span><pre>{output}</pre></div>}</div>;
+  return <div className={(codeLanguage==="orca-chat"||codeLanguage==="agent-prompt")?"lesson-code orca-chat":"lesson-code"}><div className="lesson-code-bar"><span>{label||({sql:"SQL · SQLite",shell:{zh:"終端機 · Windows / macOS / Linux",en:"Terminal · Windows / macOS / Linux",ja:"ターミナル · Windows / macOS / Linux"}[lang],powershell:"PowerShell · Windows",bash:"Terminal · macOS / Linux",html:"HTML · Django Template",css:"CSS",text:{zh:"文字／目錄",en:"Text / directory",ja:"テキスト／ディレクトリ"}[lang]} as Record<string,string>)[codeLanguage||""]||t.code}</span><button onClick={copy} aria-live="polite">{status==="copied"?`✓ ${t.copied}`:status==="failed"?t.copyFailed:t.copy}</button></div><pre tabIndex={0}><code ref={codeRef}>{code}</code></pre>{status==="failed"&&<p className="copy-help" role="status">{t.selectText}</p>}{output&&<div className="lesson-output"><span>{t.output}</span><pre>{output}</pre></div>}</div>;
 }
 
 export default function WeekLesson({lang,week,lesson}:{lang:Language;week:UnitId;lesson:Lesson}){
@@ -108,8 +108,19 @@ export default function WeekLesson({lang,week,lesson}:{lang:Language;week:UnitId
     </div>
   );
   return <CourseShell lang={lang} week={week}><main id="main-content" className="week-content" tabIndex={-1}>
-    <header className="week-heading"><div className="week-heading-meta"><span className="week-badge">{weekLabel(lang,week)}</span><span>{info.tag}</span></div><h1>{info.title}</h1><p>{info.summary}</p><div className="week-heading-bottom"><span>{ranges.length} {t.chapters}<i/> {lesson.slides.length} {week==="ubuntu-deploy"?t.topics:t.slides}<i/> {week==="orca"?"Orca Chat":"Python 3.12+"}</span><button className="print-button" onClick={()=>window.print()}>{t.print} ↗</button></div></header>
+    <header className="week-heading"><div className="week-heading-meta"><span className="week-badge">{weekLabel(lang,week)}</span><span>{info.tag}</span></div><h1>{info.title}</h1><p>{info.summary}</p><div className="week-heading-bottom"><span>{ranges.length} {t.chapters}<i/> {lesson.slides.length} {week==="ubuntu-deploy"?t.topics:t.slides}<i/> {week===16?{zh:"多代理協作",en:"Agent teamwork",ja:"共同作業"}[lang]:week==="orca"?"Orca Chat":"Python 3.12+"}</span><button className="print-button" onClick={()=>window.print()}>{t.print} ↗</button></div></header>
     <div className="week-reading-layout"><div className="reading-main">
+      {week===16&&<section className="lesson-resources">
+        <h2>{t.resources}</h2><p>{week16ResourceNote[lang]}</p>
+        <div className="resource-links">
+          <a className="action-primary" href={`${basePath}/materials/week-16-demo-${lang}.html`} target="_blank" rel="noopener noreferrer">{{zh:"開啟雙分頁模擬",en:"Try the two-tab simulation",ja:"2タブの模擬画面を開く"}[lang]} ↗</a>
+          <a className="action-secondary" href="#chapter-4">{{zh:"多代理分工",en:"Team assignments",ja:"担当の分け方"}[lang]} ↓</a>
+          <a className="action-secondary" download href={`${basePath}/materials/week-16-prompts-${lang}.txt`}>↓ {{zh:"18 段提示詞",en:"18 prompts",ja:"依頼文18例"}[lang]}</a>
+          <a className="action-secondary" download href={`${basePath}/materials/week-16-${lang}.pptx`}>↓ PPTX</a>
+          <a className="action-secondary" download href={`${basePath}/materials/week-16-${lang}.pdf`}>↓ PDF</a>
+          <a className="action-secondary" download href={`${basePath}/materials/week-16-agent-lab.zip`}>↓ {{zh:"範例包",en:"Examples",ja:"サンプル"}[lang]} ZIP</a>
+        </div>
+      </section>}
       {week==="orca"&&<section className="lesson-resources"><h2>{t.resources}</h2><p>{orcaResourceNote[lang]}</p>{orcaDownloads}</section>}
       <section className="outcomes"><h2>{t.key}</h2><ol>{info.outcomes.map((outcome,i)=><li key={outcome}><span>0{i+1}</span>{outcome}</li>)}</ol></section>
       {(week==="pygame"||week===7||week===8)&&<section className="pygame-play-entry"><div><h2>{playText[lang].subtitle}</h2><p>{playText[lang].description}</p></div><Link className="action-primary" href={playPath(lang)}>▶ {playText[lang].launch}</Link></section>}

@@ -3,3 +3,5 @@ public/materials/mblog-guide-*.html text eol=lf
 public/materials/orca-demo-*.html text eol=lf
 public/materials/orca-team-*.html text eol=lf
 *.pdf binary
+public/materials/week-16-demo-*.html text eol=lf
+public/materials/week-16-prompts-*.txt text eol=lf
