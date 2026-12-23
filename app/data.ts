@@ -14,7 +14,7 @@ import {week12Info,week12Ranges,week12Chapters} from "./week12-data";
 import {testingInfo,testingRanges,testingChapters} from "./testing-data";
 export {testingInfo,testingRanges,testingChapters};
 export const modernWeeks = [1,2,3,4,5,6,7,8,12,13,14,15,16];
-export const weekSlideCounts:Record<number,number> = {1:23,2:67,3:40,4:56,5:11,6:19,7:24,8:32,12:89,13:88,14:67,15:84,16:42};
+export const weekSlideCounts:Record<number,number> = {1:23,2:67,3:40,4:56,5:11,6:19,7:24,8:32,12:89,13:88,14:67,15:84,16:52};
 import {djangoInfo,djangoRanges,djangoChapters} from "./django-data";
 export {djangoInfo,djangoRanges,djangoChapters};
 import {extraInfo,extraRanges,extraChapters,guiInfo,guiRanges,guiChapters} from "./additional-data";

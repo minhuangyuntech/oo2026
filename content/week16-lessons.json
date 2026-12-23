@@ -7,40 +7,331 @@
   "slides": [
    {
     "number": 1,
-    "title": "AI 程式設計工具（二）　用提示詞帶領多位代理協作",
-    "intro": "兩個分頁、同一組回饋。怎麼讓代理一起找出 Excel 下載錯誤？",
+    "title": "AI 程式設計工具（二）　老師的中文報告怎麼變成英文了？",
+    "intro": "從一封問題回報開始，學習用提示詞帶領多位 AI 代理調查、修正與驗收。",
     "body": [
      {
       "type": "text",
-      "text": "第 16 週 · AI 課程回饋分析器 · 工具選擇與分工"
+      "text": "第 16 週 · 課程回饋分析器 · 多代理協作"
      }
     ]
    },
    {
     "number": 2,
-    "title": "兩份 Excel 的編號都對，內容卻不同",
-    "intro": "同一個瀏覽器開啟兩個分頁，使用同一個工作階段。",
+    "title": "期末會議前，林老師需要兩份報告",
+    "intro": "林老師和一位外籍教師合開一門課。下週要一起討論，哪些單元的進度需要放慢。",
     "body": [
      {
-      "type": "heading",
-      "text": "分頁 A"
+      "type": "text",
+      "text": "期末問卷收回了許多意見，有人談上課速度，有人想增加實作。"
      },
      {
       "type": "text",
-      "text": "4、9、14　中文 套用 pace 篩選後，畫面停留在第一次分析的結果。"
-     },
-     {
-      "type": "heading",
-      "text": "分頁 B"
+      "text": "林老師想先找出提到「課程進度」的回饋，整理成中文報告給系上。"
      },
      {
       "type": "text",
-      "text": "4、9、14　英文 將同一份 CSV 改用英文重新分析。資料庫已換成第二版。"
+      "text": "外籍教師也要看同一批意見。林老師再準備一份英文分析，好讓兩人逐筆對照。"
      }
     ]
    },
    {
     "number": 3,
+    "title": "哪些學生在談上課速度？",
+    "intro": "從問卷匯出的 CSV 是一份文字表格。每則回饋都有編號，方便追查原文。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "回饋編號",
+        "學生原文",
+        "跟進度有關嗎？"
+       ],
+       [
+        "2",
+        "希望投影片能附上完整可複製的程式碼。",
+        "談的是教材，先保留在其他分類。"
+       ],
+       [
+        "4",
+        "最後半小時的課程進度有一點快。",
+        "有，指出了上課時段。"
+       ],
+       [
+        "9",
+        "The pace is too fast when new libraries are introduced.",
+        "有，介紹新套件時太快。"
+       ],
+       [
+        "14",
+        "後半のペースを少しゆっくりにしてほしいです。",
+        "有，希望後半段放慢。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "number": 4,
+    "title": "林老師把問卷交給課程回饋分析器",
+    "intro": "這個網站把回饋依主題分類，並將原文、摘要與改善建議整理成 Excel 報表。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "先選擇語言"
+     },
+     {
+      "type": "text",
+      "text": "林老師先選繁體中文，準備系上需要的報告。"
+     },
+     {
+      "type": "heading",
+      "text": "載入回饋"
+     },
+     {
+      "type": "text",
+      "text": "按「載入合成範例」，用 15 筆練習資料代替真實問卷。"
+     },
+     {
+      "type": "heading",
+      "text": "預覽後再分析"
+     },
+     {
+      "type": "text",
+      "text": "確認內容後按「分析所有資料」。示範模式用固定規則，不呼叫模型。"
+     }
+    ],
+    "image": "/materials/week16/home-zh.png",
+    "imageAlt": "林老師把問卷交給課程回饋分析器",
+    "imageWidth": 1230,
+    "imageHeight": 420,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 5,
+    "title": "第一份報告只看「課程進度」",
+    "intro": "林老師在分析結果選擇「課程進度」，按下「篩選」。15 筆回饋剩下 3 筆。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "先看編號"
+     },
+     {
+      "type": "text",
+      "text": "4、9、14 正是剛才找出的三則回饋。"
+     },
+     {
+      "type": "heading",
+      "text": "再看結果語言"
+     },
+     {
+      "type": "text",
+      "text": "zh 代表中文分析。學生寫的原文仍保留原來的語言。"
+     },
+     {
+      "type": "heading",
+      "text": "暫時不下載"
+     },
+     {
+      "type": "text",
+      "text": "林老師想先比對英文版，所以把這個畫面留著。"
+     }
+    ],
+    "image": "/materials/week16/first-zh.png",
+    "imageAlt": "第一份報告只看「課程進度」",
+    "imageWidth": 1230,
+    "imageHeight": 705,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 6,
+    "title": "為什麼要開兩個瀏覽器分頁？",
+    "intro": "林老師想在兩份報告之間來回切換，看看同一筆回饋在兩種語言下如何呈現。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "分頁 A　留給系上"
+     },
+     {
+      "type": "text",
+      "text": "保留剛才的中文畫面 林老師希望稍後回到這裡，按「匯出 XLSX」就能下載中文版。"
+     },
+     {
+      "type": "heading",
+      "text": "分頁 B　給共同授課教師"
+     },
+     {
+      "type": "text",
+      "text": "另開同一個網站 在同一個瀏覽器再開一頁，用相同的問卷準備英文分析。"
+     }
+    ]
+   },
+   {
+    "number": 7,
+    "title": "畫面像白板的照片，伺服器像白板",
+    "intro": "想像教室只有一塊白板。老師拍下中文內容後，再把白板改寫成英文。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "瀏覽器的分頁"
+     },
+     {
+      "type": "text",
+      "text": "手上的照片還是中文 分頁顯示上次收到的內容。這個網站不會自動更新另一個分頁。"
+     },
+     {
+      "type": "heading",
+      "text": "網站的伺服器"
+     },
+     {
+      "type": "text",
+      "text": "白板上只剩最新內容 伺服器負責保存結果、製作報表。這個範例只替同一次使用保留最新一份分析。"
+     }
+    ]
+   },
+   {
+    "number": 8,
+    "title": "兩個分頁為什麼會共用同一份結果？",
+    "intro": "A、B 是同一位老師在同一個瀏覽器打開的兩個畫面。網站把它們視為同一次使用。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "瀏覽器",
+        "操作",
+        "伺服器"
+       ],
+       [
+        "分頁 B　重新分析",
+        "寫入英文 →",
+        "目前只保存第 2 版英文結果"
+       ],
+       [
+        "分頁 A　保留中文",
+        "要求下載 →",
+        "目前只保存第 2 版英文結果"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "A 按下下載時，原版網站會向伺服器索取現在的內容。畫面還是中文，並不表示已經存好一份中文檔。"
+     }
+    ]
+   },
+   {
+    "number": 9,
+    "title": "在 B 重新分析後，林老師回到 A 下載",
+    "intro": "B 切換成 English 後，重新載入同一份問卷並分析，再選 Pace。這一步才會產生英文結果。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "確認 B 已更新"
+     },
+     {
+      "type": "text",
+      "text": "相同的三個編號，結果語言變成 en。只切換介面不會重新分析。"
+     },
+     {
+      "type": "heading",
+      "text": "切回 A"
+     },
+     {
+      "type": "text",
+      "text": "A 仍顯示 zh。林老師在 A 按下「匯出 XLSX」。"
+     },
+     {
+      "type": "heading",
+      "text": "打開下載的檔案"
+     },
+     {
+      "type": "text",
+      "text": "F 欄三筆都是 en。林老師明明在中文頁下載，卻拿到英文分析。"
+     }
+    ],
+    "image": "/materials/week16/second-en.png",
+    "imageAlt": "在 B 重新分析後，林老師回到 A 下載",
+    "imageWidth": 1230,
+    "imageHeight": 865,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 10,
+    "title": "林老師怎麼向開發人員回報？",
+    "intro": "「我想分別下載中英文報告。從中文分頁匯出後，檔案裡卻是英文分析。」",
+    "body": [
+     {
+      "type": "text",
+      "text": "操作順序　我先在 A 做中文分析，保留畫面，再到 B 用同一份問卷做英文分析。"
+     },
+     {
+      "type": "text",
+      "text": "預期結果　我回到 A 時仍看到中文，以為下載的也會是中文。"
+     },
+     {
+      "type": "text",
+      "text": "實際結果　Excel 的編號仍是 4、9、14，F 欄卻都是 en。我附上畫面和去識別化的範例。"
+     }
+    ]
+   },
+   {
+    "number": 11,
+    "title": "把老師的回報交給 AI 開發代理",
+    "intro": "先附上回報和兩份示範報表。請代理先調查，再由人決定網站要如何處理。",
+    "body": [
+     {
+      "type": "code",
+      "language": "agent-prompt",
+      "text": "這是課程回饋分析網站。A 保留中文畫面，B 對同一份問卷做英文分析，A 的下載檔卻變成英文。請先整理已知事實、可能原因與要查的證據。提出三種處理方式，告訴我哪一種能保留舊報告、哪一種只能避免下載錯誤。先不要改檔。",
+      "label": "可複製的提示詞"
+     },
+     {
+      "type": "text",
+      "text": "「避免拿錯檔」和「隨時取回舊版」是兩個需求。這次先做到前者，後者需要另存歷史版本。"
+     }
+    ]
+   },
+   {
+    "number": 12,
+    "title": "把兩份 Excel 並排，先比對 A 欄與 F 欄",
+    "intro": "為了查證，我們在 B 重新分析前後，各用 A 的同一條連結下載一次。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "何時從 A 下載",
+        "A 欄　回饋編號",
+        "F 欄　結果語言"
+       ],
+       [
+        "B 重新分析前",
+        "4、9、14",
+        "三筆都是 zh（中文）"
+       ],
+       [
+        "B 重新分析後",
+        "4、9、14",
+        "三筆都是 en（英文）"
+       ],
+       [
+        "比對結果",
+        "同一批學生意見",
+        "伺服器產生了另一版分析"
+       ]
+      ]
+     },
+     {
+      "type": "reference",
+      "text": "https://minhuangyuntech.github.io/oo2026/materials/week-16-reports.zip",
+      "label": "下載兩份 Excel 比對檔"
+     }
+    ]
+   },
+   {
+    "number": 13,
     "title": "舊分頁下載了哪一版？",
     "intro": "在課程網站開啟「雙分頁模擬」，或雙擊範例包中的示範網頁。",
     "body": [
@@ -77,43 +368,28 @@
     "image": "/materials/week16/demo-0-zh.png",
     "imageAlt": "舊分頁下載了哪一版？",
     "imageWidth": 1080,
-    "imageHeight": 700,
+    "imageHeight": 868,
     "imageLayout": "wide"
    },
    {
-    "number": 4,
-    "title": "舊連結為什麼下載到英文？",
-    "intro": "分頁 A 保留了畫面，伺服器收到下載請求時才查詢資料。",
+    "number": 14,
+    "title": "按下下載時，網站才製作報表",
+    "intro": "原版網站根據當下保存的分析製作 Excel。",
     "body": [
      {
-      "type": "table",
-      "rows": [
-       [
-        "操作",
-        "分頁 A 看到的內容",
-        "伺服器儲存的結果"
-       ],
-       [
-        "A 完成分析",
-        "中文，第 1 版",
-        "中文，第 1 版"
-       ],
-       [
-        "B 重新分析",
-        "仍是中文，第 1 版",
-        "英文，第 2 版"
-       ],
-       [
-        "A 按舊連結",
-        "畫面沒有更新",
-        "原版匯出第 2 版"
-       ]
-      ]
+      "type": "text",
+      "text": "修正版在下載前先比對版號。若畫面停在第 1 版而伺服器已是第 2 版，就請使用者重新整理，再決定是否下載。"
      }
+    ],
+    "flow": [
+     "A 看到中文 · 第 1 版",
+     "B 改用英文 · 存成第 2 版",
+     "A 按下載 · 讀取最新版",
+     "Excel 的 F 欄 · 顯示 en"
     ]
    },
    {
-    "number": 5,
+    "number": 15,
     "title": "修正版如何提醒使用者？",
     "intro": "保留剛才的兩個分頁，切到「修正版」，再按「在 A 試下載」。",
     "body": [
@@ -150,13 +426,13 @@
     "image": "/materials/week16/demo-1-zh.png",
     "imageAlt": "修正版如何提醒使用者？",
     "imageWidth": 1080,
-    "imageHeight": 570,
+    "imageHeight": 738,
     "imageLayout": "wide"
    },
    {
-    "number": 6,
-    "title": "先把現象交給 AI，保留判斷權",
-    "intro": "第一輪先問使用者看見什麼，讓代理說明還缺哪些資訊。",
+    "number": 16,
+    "title": "把模擬紀錄補給調查代理",
+    "intro": "在同一個對話貼上模擬頁的操作紀錄，請代理指出還缺哪些證據。",
     "body": [
      {
       "type": "code",
@@ -171,7 +447,7 @@
     ]
    },
    {
-    "number": 7,
+    "number": 17,
     "title": "手邊有什麼資料，適合用哪種工具？",
     "intro": "只選能取得所需證據的工具。完成本案例不需要同時安裝所有產品。",
     "body": [
@@ -208,7 +484,7 @@
     ]
    },
    {
-    "number": 8,
+    "number": 18,
     "title": "在 VS Code 用 Copilot 先擬計畫",
     "intro": "打開範例的 before 資料夾，從 Chat 選擇支援規劃的 Copilot 工作階段。",
     "body": [
@@ -232,7 +508,7 @@
     ]
    },
    {
-    "number": 9,
+    "number": 19,
     "title": "在 Claude Desktop 看每一項修改",
     "intro": "進入 Code 分頁，選擇工作資料夾並開啟新的對話。",
     "body": [
@@ -256,7 +532,7 @@
     ]
    },
    {
-    "number": 10,
+    "number": 20,
     "title": "在 VS Code 把調查拆給子代理",
     "intro": "子代理會帶著分配到的任務獨立工作，主代理負責彙整結果。",
     "body": [
@@ -280,7 +556,7 @@
     ]
    },
    {
-    "number": 11,
+    "number": 21,
     "title": "在 Orca 用聊天分頁分開工作",
     "intro": "用同一個範例專案開兩個對話。分頁名稱可依任務命名。",
     "body": [
@@ -321,7 +597,7 @@
     "imageLayout": "wide"
    },
    {
-    "number": 12,
+    "number": 22,
     "title": "換工具時，把工作交接清楚",
     "intro": "從第一個對話取得摘要，在第二個對話附上同一份證據。",
     "body": [
@@ -338,7 +614,7 @@
     ]
    },
    {
-    "number": 13,
+    "number": 23,
     "title": "「幫我修好 Excel」還缺什麼？",
     "intro": "同一個問題，兩種說法會把代理帶往不同方向。",
     "body": [
@@ -361,7 +637,7 @@
     ]
    },
    {
-    "number": 14,
+    "number": 24,
     "title": "提示詞的四個關鍵問題",
     "intro": "把能讓對方做決定的資訊放進去。",
     "body": [
@@ -398,7 +674,7 @@
     ]
    },
    {
-    "number": 15,
+    "number": 25,
     "title": "先問清楚，再請代理動手",
     "intro": "功能需求有多種合理解讀時，讓代理把決策交回來。",
     "body": [
@@ -415,7 +691,7 @@
     ]
    },
    {
-    "number": 16,
+    "number": 26,
     "title": "用一個反例挑戰代理的答案",
     "intro": "代理提議「比較語言就好了」。用不切換語言的案例檢查。",
     "body": [
@@ -432,7 +708,7 @@
     ]
    },
    {
-    "number": 17,
+    "number": 27,
     "title": "審查代理提出的三種修法",
     "intro": "同一個問題可能有多個看似合理的修法。用反例逐一檢驗。",
     "body": [
@@ -464,7 +740,7 @@
     ]
    },
    {
-    "number": 18,
+    "number": 28,
     "title": "要求代理把計畫寫成你能審查的格式",
     "intro": "請它把改動和驗收方法放在同一列，先看完再批准。",
     "body": [
@@ -481,7 +757,7 @@
     ]
    },
    {
-    "number": 19,
+    "number": 29,
     "title": "誰可以同時開始？誰要等？",
     "intro": "瀏覽器分頁用 A、B 表示。代理以工作名稱區分。",
     "body": [
@@ -518,7 +794,7 @@
     ]
    },
    {
-    "number": 20,
+    "number": 30,
     "title": "第一輪派工，只讓兩位代理調查",
     "intro": "把模擬頁複製的紀錄附在這段話後。可用支援分工的代理工具。",
     "body": [
@@ -535,7 +811,7 @@
     ]
    },
    {
-    "number": 21,
+    "number": 31,
     "title": "給調查員的委託",
     "intro": "只有一般聊天功能時，把這段貼進第一個對話並附上操作紀錄。",
     "body": [
@@ -552,7 +828,7 @@
     ]
    },
    {
-    "number": 22,
+    "number": 32,
     "title": "給驗收員的委託",
     "intro": "第二個對話只給需求和條件，先不給調查員的結論。",
     "body": [
@@ -569,7 +845,7 @@
     ]
    },
    {
-    "number": 23,
+    "number": 33,
     "title": "用任務狀態決定下一句話",
     "intro": "Orca 的工作區可顯示代理活動。狀態圖示和文字會隨版本改變。",
     "body": [
@@ -610,7 +886,7 @@
     "imageLayout": "wide"
    },
    {
-    "number": 24,
+    "number": 34,
     "title": "把兩份回報合成下一步決定",
     "intro": "交給原本的協調者。手動分工時，把兩份回覆都附上。",
     "body": [
@@ -627,7 +903,7 @@
     ]
    },
    {
-    "number": 25,
+    "number": 35,
     "title": "分工案例一　把提醒寫得讓人知道下一步",
     "intro": "功能已決定要攔下舊連結，兩位代理可以從不同角度改善訊息。",
     "body": [
@@ -650,7 +926,7 @@
     ]
    },
    {
-    "number": 26,
+    "number": 36,
     "title": "把產生文案和審查文案分開",
     "intro": "第一位先寫，第二位拿到文案後再審查。",
     "body": [
@@ -667,7 +943,7 @@
     ]
    },
    {
-    "number": 27,
+    "number": 37,
     "title": "分工案例二　比較兩條修正路線",
     "intro": "同樣是避免拿錯檔案，兩個提案需要的工作不同。",
     "body": [
@@ -704,7 +980,7 @@
     ]
    },
    {
-    "number": 28,
+    "number": 38,
     "title": "批准一個修改者，其他代理保持唯讀",
     "intro": "要讓代理實際修改，請先複製 before 資料夾，在副本上工作。",
     "body": [
@@ -721,7 +997,7 @@
     ]
    },
    {
-    "number": 29,
+    "number": 39,
     "title": "兩位代理都修改了同一處，怎麼處理？",
     "intro": "先停止重疊的修改，把各自的成果保留下來。",
     "body": [
@@ -738,7 +1014,7 @@
     ]
    },
    {
-    "number": 30,
+    "number": 40,
     "title": "從工具的確認視窗做決定",
     "intro": "依照當前任務判斷權限要求。不要只看代理說「需要」。",
     "body": [
@@ -757,7 +1033,7 @@
     ]
    },
    {
-    "number": 31,
+    "number": 41,
     "title": "三種操作，一次看懂預期結果",
     "intro": "每一列從「重新開始」進入修正版。保留 A 的畫面，再進行指定操作。",
     "body": [
@@ -789,7 +1065,7 @@
     ]
    },
    {
-    "number": 32,
+    "number": 42,
     "title": "把驗收工作交給沒有參與修改的代理",
     "intro": "提供需求與待驗收版本，保留審查者獨立判斷的空間。",
     "body": [
@@ -806,7 +1082,7 @@
     ]
    },
    {
-    "number": 33,
+    "number": 43,
     "title": "第二輪追問，專門找容易漏掉的時間差",
     "intro": "交給負責測試的代理，先請它描述情境與證據。",
     "body": [
@@ -823,7 +1099,7 @@
     ]
    },
    {
-    "number": 34,
+    "number": 44,
     "title": "「測試通過」是哪一種證據？",
     "intro": "讓代理說出實際使用的工具和它看到了什麼。",
     "body": [
@@ -846,7 +1122,7 @@
     ]
    },
    {
-    "number": 35,
+    "number": 45,
     "title": "不用逐行讀輸出，也能請代理解釋測試",
     "intro": "進階專案包含修正前後兩份程式，可請能執行測試的代理代為比較。",
     "body": [
@@ -863,7 +1139,7 @@
     ]
    },
    {
-    "number": 36,
+    "number": 46,
     "title": "修正前後的 45 項測試結果",
     "intro": "這是隨附 Django 範例的參考紀錄。兩組測試相同，不能把參考數字當成自己的測試結果。",
     "body": [
@@ -895,7 +1171,7 @@
     ]
    },
    {
-    "number": 37,
+    "number": 47,
     "title": "把審查意見留在 GitHub",
     "intro": "若團隊已用 Pull Request 提出變更，就能針對這次修改討論。",
     "body": [
@@ -919,7 +1195,7 @@
     ]
    },
    {
-    "number": 38,
+    "number": 48,
     "title": "把「這裡怪怪的」改成可回覆的意見",
     "intro": "把觀察到的現象寫清楚，請代理協助起草。",
     "body": [
@@ -936,7 +1212,7 @@
     ]
    },
    {
-    "number": 39,
+    "number": 49,
     "title": "最後一則提示詞，整理可交接的結果",
     "intro": "讓下一位同學知道做到了哪一步。",
     "body": [
@@ -953,7 +1229,7 @@
     ]
    },
    {
-    "number": 40,
+    "number": 50,
     "title": "把同一套分工用在其他網站",
     "intro": "換一個使用情境，重新定義哪個結果不能出錯。",
     "body": [
@@ -985,7 +1261,7 @@
     ]
    },
    {
-    "number": 41,
+    "number": 51,
     "title": "再試一個分工案例，購物車與客服對帳",
     "intro": "在島日文具完成版試買，保留兩次金額作為驗收標準。",
     "body": [
@@ -1007,7 +1283,7 @@
     ]
    },
    {
-    "number": 42,
+    "number": 52,
     "title": "代理做完了，我能說明結果嗎？",
     "intro": "用自己的話回答兩個問題，再決定能否交付。",
     "body": [
@@ -1039,40 +1315,331 @@
   "slides": [
    {
     "number": 1,
-    "title": "AI Coding Tools II　Coordinating agents with prompts",
-    "intro": "Two tabs, one dataset. How can a team of agents find the wrong Excel export?",
+    "title": "AI Coding Tools II　Why did a Chinese report arrive in English?",
+    "intro": "Start with a teacher’s report. Use prompts to coordinate an investigation, a fix and an independent review.",
     "body": [
      {
       "type": "text",
-      "text": "Week 16 · Course feedback analyzer · Tools and collaboration"
+      "text": "Week 16 · Course feedback analyzer · Agent collaboration"
      }
     ]
    },
    {
     "number": 2,
-    "title": "Same IDs, different results",
-    "intro": "Two tabs in one browser share a session.",
+    "title": "Two reports for one end-of-term meeting",
+    "intro": "Professor Lin and a co-teacher will meet next week to decide which lessons need a slower pace.",
     "body": [
      {
-      "type": "heading",
-      "text": "Tab A"
+      "type": "text",
+      "text": "The end-of-term survey covers many topics. Some students mention speed. Others want more practice."
      },
      {
       "type": "text",
-      "text": "4, 9, 14 in Chinese The pace filter still shows the first analysis."
-     },
-     {
-      "type": "heading",
-      "text": "Tab B"
+      "text": "Professor Lin wants a report in Chinese for the department, focusing on comments about pace."
      },
      {
       "type": "text",
-      "text": "4, 9, 14 in English Running the same CSV in English replaces the saved results."
+      "text": "The co-teacher needs the analysis in English. Both teachers want to discuss the same comments side by side."
      }
     ]
    },
    {
     "number": 3,
+    "title": "Which comments are about pace?",
+    "intro": "A survey CSV is a text table. Each response has an ID so the teachers can trace it back to the original wording.",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "Response ID",
+        "Original comment",
+        "About pace?"
+       ],
+       [
+        "2",
+        "希望投影片能附上完整可複製的程式碼。",
+        "No. It asks for code in the slides."
+       ],
+       [
+        "4",
+        "最後半小時的課程進度有一點快。",
+        "Yes. The last 30 minutes felt rushed."
+       ],
+       [
+        "9",
+        "The pace is too fast when new libraries are introduced.",
+        "Yes. It identifies a specific activity."
+       ],
+       [
+        "14",
+        "後半のペースを少しゆっくりにしてほしいです。",
+        "Yes. Slow down in the second half."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "number": 4,
+    "title": "Professor Lin opens the feedback analyzer",
+    "intro": "The site groups responses by topic and exports the original comments, summaries and suggestions to Excel.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Choose a language"
+     },
+     {
+      "type": "text",
+      "text": "Lin starts with Traditional Chinese for the department."
+     },
+     {
+      "type": "heading",
+      "text": "Load responses"
+     },
+     {
+      "type": "text",
+      "text": "Use the sample button to load 15 synthetic comments instead of a real survey."
+     },
+     {
+      "type": "heading",
+      "text": "Preview and analyze"
+     },
+     {
+      "type": "text",
+      "text": "Review the rows and run the analysis. Demo mode uses rules without calling a model."
+     }
+    ],
+    "image": "/materials/week16/home-en.png",
+    "imageAlt": "Professor Lin opens the feedback analyzer",
+    "imageWidth": 1230,
+    "imageHeight": 420,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 5,
+    "title": "The first report focuses on course pace",
+    "intro": "Lin chooses the pace topic and filters the results. Three of the 15 responses remain.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Check the IDs"
+     },
+     {
+      "type": "text",
+      "text": "The same three comments appear, numbered 4, 9 and 14."
+     },
+     {
+      "type": "heading",
+      "text": "Read the result language"
+     },
+     {
+      "type": "text",
+      "text": "The value zh means Chinese analysis. Each original comment keeps its own language."
+     },
+     {
+      "type": "heading",
+      "text": "Keep the page open"
+     },
+     {
+      "type": "text",
+      "text": "Lin wants to compare the English version before downloading anything."
+     }
+    ],
+    "image": "/materials/week16/first-zh.png",
+    "imageAlt": "The first report focuses on course pace",
+    "imageWidth": 1230,
+    "imageHeight": 705,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 6,
+    "title": "Why open two browser tabs?",
+    "intro": "Lin wants to switch between reports and compare how each comment appears in the two languages.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Tab A for the department"
+     },
+     {
+      "type": "text",
+      "text": "Keep the Chinese results on screen Lin expects to return here later and use Export XLSX to save the Chinese report."
+     },
+     {
+      "type": "heading",
+      "text": "Tab B for the co-teacher"
+     },
+     {
+      "type": "text",
+      "text": "Open the same site again A second tab in the same browser will be used to analyze the same survey in English."
+     }
+    ]
+   },
+   {
+    "number": 7,
+    "title": "A tab is like a photo of a whiteboard",
+    "intro": "Imagine taking a photo of a Chinese note on a whiteboard. Someone then replaces the note with an English one.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Browser tab"
+     },
+     {
+      "type": "text",
+      "text": "The photo still shows Chinese The tab displays the last result it received. This site does not automatically refresh the other tab."
+     },
+     {
+      "type": "heading",
+      "text": "Server"
+     },
+     {
+      "type": "text",
+      "text": "The board holds the latest note The server stores results and prepares the report. This site keeps one current analysis per browser session."
+     }
+    ]
+   },
+   {
+    "number": 8,
+    "title": "Why do both tabs share the same result?",
+    "intro": "Lin opened A and B in one browser session. The site treats both tabs as the same visitor.",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "Browser",
+        "Action",
+        "Server"
+       ],
+       [
+        "Tab B runs again",
+        "Save English →",
+        "Only the latest result remains, revision 2 in English"
+       ],
+       [
+        "Tab A keeps Chinese",
+        "Request file →",
+        "Only the latest result remains, revision 2 in English"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "When A requests a download, the original site uses the current server data. A Chinese result on screen is not a saved workbook."
+     }
+    ]
+   },
+   {
+    "number": 9,
+    "title": "Lin reruns the analysis in B and downloads from A",
+    "intro": "In B, Lin selects English, reloads the same survey, analyzes it and filters by Pace.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Check B"
+     },
+     {
+      "type": "text",
+      "text": "The IDs match, but the result language is en. Switching the interface alone does not rerun the analysis."
+     },
+     {
+      "type": "heading",
+      "text": "Return to A"
+     },
+     {
+      "type": "text",
+      "text": "A still shows zh. Lin clicks Export XLSX in A."
+     },
+     {
+      "type": "heading",
+      "text": "Open the workbook"
+     },
+     {
+      "type": "text",
+      "text": "All three cells in column F say en. The download contains the English analysis."
+     }
+    ],
+    "image": "/materials/week16/second-en.png",
+    "imageAlt": "Lin reruns the analysis in B and downloads from A",
+    "imageWidth": 1230,
+    "imageHeight": 865,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 10,
+    "title": "What should Lin tell the developer?",
+    "intro": "“I need separate Chinese and English reports. I exported from the Chinese tab and got the English analysis.”",
+    "body": [
+     {
+      "type": "text",
+      "text": "Steps   I kept the Chinese results open in A and analyzed the same survey in English in B."
+     },
+     {
+      "type": "text",
+      "text": "Expected   A still showed Chinese when I returned. I expected the file to match."
+     },
+     {
+      "type": "text",
+      "text": "Observed   Excel still lists IDs 4, 9 and 14, but column F says en in all three rows. I attached the screen and anonymized examples."
+     }
+    ]
+   },
+   {
+    "number": 11,
+    "title": "Turn Lin’s report into a request for an AI agent",
+    "intro": "Attach the report and both example workbooks. Ask the agent to investigate before choosing a design.",
+    "body": [
+     {
+      "type": "code",
+      "language": "agent-prompt",
+      "text": "In a feedback analyzer, A still shows Chinese. B reruns the same survey in English. Exporting from A returns English. Separate facts, possible causes and evidence to collect. Propose three options. Explain which preserve earlier reports and which only prevent a wrong download. Do not edit files yet.",
+      "label": "Prompt to copy"
+     },
+     {
+      "type": "text",
+      "text": "Preventing a wrong export and retrieving past versions are separate needs. This fix addresses the first. The second requires retaining history."
+     }
+    ]
+   },
+   {
+    "number": 12,
+    "title": "Compare columns A and F in the two workbooks",
+    "intro": "To check the report, we used the same link from A once before and once after B reran the analysis.",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "Export from A",
+        "Column A · IDs",
+        "Column F · Analysis language"
+       ],
+       [
+        "Before B reruns",
+        "4, 9, 14",
+        "All three show zh (Chinese)"
+       ],
+       [
+        "After B reruns",
+        "4, 9, 14",
+        "All three show en (English)"
+       ],
+       [
+        "What changed?",
+        "Same comments",
+        "A new analysis replaced the old one"
+       ]
+      ]
+     },
+     {
+      "type": "reference",
+      "text": "https://minhuangyuntech.github.io/oo2026/materials/week-16-reports.zip",
+      "label": "Download both workbooks"
+     }
+    ]
+   },
+   {
+    "number": 13,
     "title": "Which version did the old tab export?",
     "intro": "Open the two-tab simulation online or double-click the demo in the ZIP.",
     "body": [
@@ -1109,43 +1676,28 @@
     "image": "/materials/week16/demo-0-en.png",
     "imageAlt": "Which version did the old tab export?",
     "imageWidth": 1080,
-    "imageHeight": 700,
+    "imageHeight": 868,
     "imageLayout": "wide"
    },
    {
-    "number": 4,
-    "title": "Why does the old link return English?",
-    "intro": "Tab A retains its page. Django reads the data when the download request arrives.",
+    "number": 14,
+    "title": "The site creates the file when you click Export",
+    "intro": "The original site builds a workbook from the analysis stored at that moment.",
     "body": [
      {
-      "type": "table",
-      "rows": [
-       [
-        "Action",
-        "What tab A shows",
-        "Saved results"
-       ],
-       [
-        "A runs analysis",
-        "Chinese, revision 1",
-        "Chinese, revision 1"
-       ],
-       [
-        "B reruns analysis",
-        "Still Chinese, revision 1",
-        "English, revision 2"
-       ],
-       [
-        "A clicks the old link",
-        "The page is unchanged",
-        "The original app exports revision 2"
-       ]
-      ]
+      "type": "text",
+      "text": "The fix checks the revision first. If the page shows revision 1 and the server holds revision 2, the site asks the user to refresh before deciding to download."
      }
+    ],
+    "flow": [
+     "A shows Chinese · Revision 1",
+     "B saves English · Revision 2",
+     "A requests a file · Latest data used",
+     "Excel column F · shows en"
     ]
    },
    {
-    "number": 5,
+    "number": 15,
     "title": "How does the fixed version respond?",
     "intro": "Keep both tabs as they are. Select Fixed and try exporting from A again.",
     "body": [
@@ -1182,13 +1734,13 @@
     "image": "/materials/week16/demo-1-en.png",
     "imageAlt": "How does the fixed version respond?",
     "imageWidth": 1080,
-    "imageHeight": 570,
+    "imageHeight": 738,
     "imageLayout": "wide"
    },
    {
-    "number": 6,
-    "title": "Give AI the observations first",
-    "intro": "Ask what the user experienced and what information is missing.",
+    "number": 16,
+    "title": "Add the simulation log to the investigation",
+    "intro": "Paste the activity log into the same conversation. Ask which evidence is still missing.",
     "body": [
      {
       "type": "code",
@@ -1203,7 +1755,7 @@
     ]
    },
    {
-    "number": 7,
+    "number": 17,
     "title": "What can your tool actually see?",
     "intro": "Choose a tool that can reach the evidence. You do not need every product.",
     "body": [
@@ -1240,7 +1792,7 @@
     ]
    },
    {
-    "number": 8,
+    "number": 18,
     "title": "Plan in VS Code with Copilot",
     "intro": "Open the before folder and choose a Copilot session that supports planning in Chat.",
     "body": [
@@ -1264,7 +1816,7 @@
     ]
    },
    {
-    "number": 9,
+    "number": 19,
     "title": "Review changes in Claude Desktop",
     "intro": "Open the Code tab, select the working folder and start a session.",
     "body": [
@@ -1288,7 +1840,7 @@
     ]
    },
    {
-    "number": 10,
+    "number": 20,
     "title": "Delegate investigations in VS Code",
     "intro": "Subagents work on assigned questions. The main agent combines the findings.",
     "body": [
@@ -1312,7 +1864,7 @@
     ]
    },
    {
-    "number": 11,
+    "number": 21,
     "title": "Separate responsibilities in Orca chats",
     "intro": "Open two conversations for the same project. Name them by task.",
     "body": [
@@ -1353,7 +1905,7 @@
     "imageLayout": "wide"
    },
    {
-    "number": 12,
+    "number": 22,
     "title": "Hand off work when switching tools",
     "intro": "Get a summary from the first chat and attach the same evidence in the second.",
     "body": [
@@ -1370,7 +1922,7 @@
     ]
    },
    {
-    "number": 13,
+    "number": 23,
     "title": "What is missing from “Fix my Excel file”?",
     "intro": "Two ways to describe one issue can lead to different work.",
     "body": [
@@ -1393,7 +1945,7 @@
     ]
    },
    {
-    "number": 14,
+    "number": 24,
     "title": "Four questions behind a useful prompt",
     "intro": "Include details that change a decision.",
     "body": [
@@ -1430,7 +1982,7 @@
     ]
    },
    {
-    "number": 15,
+    "number": 25,
     "title": "Ask before implementing",
     "intro": "When several designs make sense, ask the agent to expose the decision.",
     "body": [
@@ -1447,7 +1999,7 @@
     ]
    },
    {
-    "number": 16,
+    "number": 26,
     "title": "Challenge an answer with a counterexample",
     "intro": "The agent suggests comparing language. Try a case where the language stays the same.",
     "body": [
@@ -1464,7 +2016,7 @@
     ]
    },
    {
-    "number": 17,
+    "number": 27,
     "title": "Three proposed fixes",
     "intro": "Test each suggestion against a concrete counterexample.",
     "body": [
@@ -1496,7 +2048,7 @@
     ]
    },
    {
-    "number": 18,
+    "number": 28,
     "title": "Request a plan you can review",
     "intro": "Pair each change with a way to verify it.",
     "body": [
@@ -1513,7 +2065,7 @@
     ]
    },
    {
-    "number": 19,
+    "number": 29,
     "title": "Who can start now and who must wait?",
     "intro": "A and B refer to browser tabs. Agents have job titles.",
     "body": [
@@ -1550,7 +2102,7 @@
     ]
    },
    {
-    "number": 20,
+    "number": 30,
     "title": "First dispatch two read-only tasks",
     "intro": "Attach the activity log from the simulation. Use a tool that supports delegation.",
     "body": [
@@ -1567,7 +2119,7 @@
     ]
    },
    {
-    "number": 21,
+    "number": 31,
     "title": "Brief for the investigator",
     "intro": "With ordinary chat, paste this into the first conversation with the activity log.",
     "body": [
@@ -1584,7 +2136,7 @@
     ]
    },
    {
-    "number": 22,
+    "number": 32,
     "title": "Brief for the test designer",
     "intro": "Give the second chat the requirement before sharing the investigator’s conclusions.",
     "body": [
@@ -1601,7 +2153,7 @@
     ]
    },
    {
-    "number": 23,
+    "number": 33,
     "title": "Use status to decide what to ask next",
     "intro": "Orca shows agent activity in the workspace. Labels and icons vary by version.",
     "body": [
@@ -1642,7 +2194,7 @@
     "imageLayout": "wide"
    },
    {
-    "number": 24,
+    "number": 34,
     "title": "Combine both reports into a decision",
     "intro": "Return to the coordinator. For a manual handoff, attach both replies.",
     "body": [
@@ -1659,7 +2211,7 @@
     ]
    },
    {
-    "number": 25,
+    "number": 35,
     "title": "Case 1. Write a useful notice",
     "intro": "Once the decision is to block stale links, two agents can improve the message.",
     "body": [
@@ -1682,7 +2234,7 @@
     ]
    },
    {
-    "number": 26,
+    "number": 36,
     "title": "Separate writing from reviewing",
     "intro": "The writer goes first. The reviewer needs the proposed wording.",
     "body": [
@@ -1699,7 +2251,7 @@
     ]
    },
    {
-    "number": 27,
+    "number": 37,
     "title": "Case 2. Compare two ways to fix the problem",
     "intro": "Two plausible solutions require different amounts of work.",
     "body": [
@@ -1736,7 +2288,7 @@
     ]
    },
    {
-    "number": 28,
+    "number": 38,
     "title": "Approve one editor and keep others read-only",
     "intro": "For real edits, make a working copy of before and open that copy.",
     "body": [
@@ -1753,7 +2305,7 @@
     ]
    },
    {
-    "number": 29,
+    "number": 39,
     "title": "What if two agents edit the same area?",
     "intro": "Pause overlapping work and preserve both versions.",
     "body": [
@@ -1770,7 +2322,7 @@
     ]
    },
    {
-    "number": 30,
+    "number": 40,
     "title": "Decide what to approve in the tool",
     "intro": "Compare the requested action with the task you assigned.",
     "body": [
@@ -1789,7 +2341,7 @@
     ]
    },
    {
-    "number": 31,
+    "number": 41,
     "title": "Three checks for the fixed behavior",
     "intro": "Reset and select Fixed before each row. Keep A open while acting in B.",
     "body": [
@@ -1821,7 +2373,7 @@
     ]
    },
    {
-    "number": 32,
+    "number": 42,
     "title": "Ask an independent agent to review",
     "intro": "Share the requirement and candidate version. Let the reviewer draw their own conclusions.",
     "body": [
@@ -1838,7 +2390,7 @@
     ]
    },
    {
-    "number": 33,
+    "number": 43,
     "title": "Look for a timing gap in the second pass",
     "intro": "Ask the tester to explain the scenario and evidence first.",
     "body": [
@@ -1855,7 +2407,7 @@
     ]
    },
    {
-    "number": 34,
+    "number": 44,
     "title": "What does “passed” mean here?",
     "intro": "Ask the agent to name its tool and describe what it observed.",
     "body": [
@@ -1878,7 +2430,7 @@
     ]
    },
    {
-    "number": 35,
+    "number": 45,
     "title": "Ask for a readable test summary",
     "intro": "An agent with test access can compare the two advanced projects.",
     "body": [
@@ -1895,7 +2447,7 @@
     ]
    },
    {
-    "number": 36,
+    "number": 46,
     "title": "Results of all 45 tests",
     "intro": "Reference run for the bundled Django example. Both versions use the same tests. Report your own runs separately.",
     "body": [
@@ -1927,7 +2479,7 @@
     ]
    },
    {
-    "number": 37,
+    "number": 47,
     "title": "Review a change on GitHub",
     "intro": "A team using pull requests can discuss the proposed change in context.",
     "body": [
@@ -1951,7 +2503,7 @@
     ]
    },
    {
-    "number": 38,
+    "number": 48,
     "title": "Turn vague feedback into a useful review",
     "intro": "Give the agent specific observations to draft a comment.",
     "body": [
@@ -1968,7 +2520,7 @@
     ]
    },
    {
-    "number": 39,
+    "number": 49,
     "title": "Write the final handoff",
     "intro": "Give the next teammate a clear starting point.",
     "body": [
@@ -1985,7 +2537,7 @@
     ]
    },
    {
-    "number": 40,
+    "number": 50,
     "title": "Use the same roles on other websites",
     "intro": "Change the scenario and define the outcome that must be protected.",
     "body": [
@@ -2017,7 +2569,7 @@
     ]
    },
    {
-    "number": 41,
+    "number": 51,
     "title": "One more assignment. Check a shop assistant",
     "intro": "Use the completed stationery shop and compare two purchases.",
     "body": [
@@ -2039,7 +2591,7 @@
     ]
    },
    {
-    "number": 42,
+    "number": 52,
     "title": "Can I explain the result myself?",
     "intro": "Answer two questions before deciding to deliver.",
     "body": [
@@ -2071,40 +2623,331 @@
   "slides": [
    {
     "number": 1,
-    "title": "AIプログラミングツール②　対話で複数のエージェントを動かす",
-    "intro": "同じ回答を開いた2つのタブ。Excelの出力ミスをどう分担して調べる？",
+    "title": "AIプログラミングツール②　中国語の報告書がなぜ英語に？",
+    "intro": "先生から届いた不具合の報告をもとに、AIに調査、修正、検証を分担してもらいます。",
     "body": [
      {
       "type": "text",
-      "text": "第16週 · 授業アンケート分析 · ツール選びと分担"
+      "text": "第16週 · 授業アンケート分析 · エージェントの連携"
      }
     ]
    },
    {
     "number": 2,
-    "title": "同じIDでも分析結果が違う",
-    "intro": "同じブラウザーの2つのタブでセッションを共有している。",
+    "title": "学期末の会議で使う2つの報告書",
+    "intro": "林先生は共同担当の先生と、どの単元にもっと時間をかけるか来週相談します。",
     "body": [
      {
-      "type": "heading",
-      "text": "タブA"
+      "type": "text",
+      "text": "学期末アンケートには、授業の速さや実習の量など、さまざまな意見が集まりました。"
      },
      {
       "type": "text",
-      "text": "4、9、14 は中国語 pace で絞り込んだ画面に、最初の分析結果が残っている。"
-     },
-     {
-      "type": "heading",
-      "text": "タブB"
+      "text": "林先生は授業の進度に関する回答を抜き出し、学科向けに中国語で報告をまとめます。"
      },
      {
       "type": "text",
-      "text": "4、9、14 は英語 同じCSVを英語で再分析すると、保存されている結果が第2版に変わる。"
+      "text": "共同担当の先生には英語の分析が必要です。会議では同じ回答を1件ずつ見比べます。"
      }
     ]
    },
    {
     "number": 3,
+    "title": "授業の速さに関する回答はどれ？",
+    "intro": "アンケートから出力したCSVは表形式のテキストです。回答番号があれば原文に戻れます。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "回答番号",
+        "学生の原文",
+        "進度に関係するか"
+       ],
+       [
+        "2",
+        "希望投影片能附上完整可複製的程式碼。",
+        "教材にコードを載せてほしいという意見です。"
+       ],
+       [
+        "4",
+        "最後半小時的課程進度有一點快。",
+        "最後の30分が速いと指摘しています。"
+       ],
+       [
+        "9",
+        "The pace is too fast when new libraries are introduced.",
+        "新しいライブラリを扱うときが速いという意見です。"
+       ],
+       [
+        "14",
+        "後半のペースを少しゆっくりにしてほしいです。",
+        "後半の進度についての意見です。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "number": 4,
+    "title": "林先生がアンケート分析サイトを開く",
+    "intro": "回答を話題ごとに分類し、原文、要約、改善提案をExcelにまとめるサイトです。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "言語を選ぶ"
+     },
+     {
+      "type": "text",
+      "text": "まず学科用に繁體中文を選びます。"
+     },
+     {
+      "type": "heading",
+      "text": "回答を読み込む"
+     },
+     {
+      "type": "text",
+      "text": "実際の回答の代わりに練習用のサンプル15件を読み込みます。"
+     },
+     {
+      "type": "heading",
+      "text": "確認して分析"
+     },
+     {
+      "type": "text",
+      "text": "内容を確認して全件を分析します。デモではモデルを呼び出さず、固定の規則を使います。"
+     }
+    ],
+    "image": "/materials/week16/home-ja.png",
+    "imageAlt": "林先生がアンケート分析サイトを開く",
+    "imageWidth": 1230,
+    "imageHeight": 420,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 5,
+    "title": "最初の報告書は「授業の進度」に絞る",
+    "intro": "林先生は中国語の結果画面で「課程進度」を選びます。15件から3件に絞られます。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "番号を見る"
+     },
+     {
+      "type": "text",
+      "text": "先ほどの4、9、14が残ります。"
+     },
+     {
+      "type": "heading",
+      "text": "結果の言語を見る"
+     },
+     {
+      "type": "text",
+      "text": "zhは中国語で分析した印です。学生が書いた原文は元の言語のままです。"
+     },
+     {
+      "type": "heading",
+      "text": "画面を残す"
+     },
+     {
+      "type": "text",
+      "text": "英語版と比べてから保存するため、まだダウンロードしません。"
+     }
+    ],
+    "image": "/materials/week16/first-zh.png",
+    "imageAlt": "最初の報告書は「授業の進度」に絞る",
+    "imageWidth": 1230,
+    "imageHeight": 705,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 6,
+    "title": "ブラウザーのタブを2つ開く理由",
+    "intro": "林先生は同じ回答の中国語版と英語版を切り替えて見比べたいと考えました。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "タブA　学科向け"
+     },
+     {
+      "type": "text",
+      "text": "中国語の結果を開いたままにする 後でここに戻って出力すれば、中国語の報告書が保存できると思っています。"
+     },
+     {
+      "type": "heading",
+      "text": "タブB　共同担当者向け"
+     },
+     {
+      "type": "text",
+      "text": "同じサイトをもう一度開く 同じブラウザーの別のタブで、同じアンケートを英語で分析します。"
+     }
+    ]
+   },
+   {
+    "number": 7,
+    "title": "タブはホワイトボードを撮った写真",
+    "intro": "中国語で書いた板書を撮影した後、同じボードに英語で書き直す場面を想像します。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "ブラウザーのタブ"
+     },
+     {
+      "type": "text",
+      "text": "写真には中国語が残る タブには最後に受け取った内容が表示されます。このサイトでは別のタブは自動更新されません。"
+     },
+     {
+      "type": "heading",
+      "text": "サーバー"
+     },
+     {
+      "type": "text",
+      "text": "ボードには最新版だけが残る サーバーは結果を保存し、報告書を作ります。この例では同じ利用中に保持する分析結果は1つです。"
+     }
+    ]
+   },
+   {
+    "number": 8,
+    "title": "2つのタブが同じ結果を使う理由",
+    "intro": "同じ先生が同じブラウザーで開いたAとBを、サイトは同じ利用者の一続きの操作として扱います。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "ブラウザー",
+        "操作",
+        "サーバー"
+       ],
+       [
+        "タブB　英語で再分析",
+        "英語を保存 →",
+        "現在は英語の第2版だけを保存"
+       ],
+       [
+        "タブA　中国語を表示",
+        "出力を依頼 →",
+        "現在は英語の第2版だけを保存"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Aから出力を頼むと、元のサイトはサーバーに今ある結果を使います。画面を残しても中国語のファイルはまだ保存されていません。"
+     }
+    ]
+   },
+   {
+    "number": 9,
+    "title": "Bで再分析した後、Aに戻って出力する",
+    "intro": "BをEnglishに切り替え、同じ回答を読み込んでもう一度分析し、Paceで絞り込みます。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Bで確認"
+     },
+     {
+      "type": "text",
+      "text": "同じ3件で結果の言語はenです。画面の言語を変えるだけでは再分析されません。"
+     },
+     {
+      "type": "heading",
+      "text": "Aに戻る"
+     },
+     {
+      "type": "text",
+      "text": "Aはまだzhと表示しています。ここで「匯出 XLSX」を押します。"
+     },
+     {
+      "type": "heading",
+      "text": "保存したExcelを開く"
+     },
+     {
+      "type": "text",
+      "text": "F列は3件ともenです。中国語の画面から英語の分析が出力されました。"
+     }
+    ],
+    "image": "/materials/week16/second-en.png",
+    "imageAlt": "Bで再分析した後、Aに戻って出力する",
+    "imageWidth": 1230,
+    "imageHeight": 865,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 10,
+    "title": "林先生はどう報告する？",
+    "intro": "「中国語版と英語版が必要です。中国語のタブから出力したのに、分析結果が英語でした。」",
+    "body": [
+     {
+      "type": "text",
+      "text": "操作　Aに中国語の分析を残し、Bで同じ回答を英語で再分析しました。"
+     },
+     {
+      "type": "text",
+      "text": "期待　Aに戻ると中国語のままだったので、ファイルも中国語だと思いました。"
+     },
+     {
+      "type": "text",
+      "text": "実際　Excelの番号は4、9、14ですが、F列はすべてenです。画面と個人情報を除いた例を添えます。"
+     }
+    ]
+   },
+   {
+    "number": 11,
+    "title": "先生の報告をAIへの依頼に変える",
+    "intro": "報告と2つのExcelを添え、方針を決める前に調査してもらいます。",
+    "body": [
+     {
+      "type": "code",
+      "language": "agent-prompt",
+      "text": "アンケート分析サイトのAに中国語が表示されています。Bで同じ回答を英語で再分析したところ、Aから英語の結果が出ました。事実、考えられる原因、確認すべき根拠を分けてください。対策を3つ挙げ、以前の報告を残せる案と誤出力を防ぐだけの案を区別してください。編集はまだしません。",
+      "label": "コピーできる依頼文"
+     },
+     {
+      "type": "text",
+      "text": "誤出力を防ぐことと過去の版を取り出すことは別の要件です。今回は前者を扱い、後者には履歴保存が必要です。"
+     }
+    ]
+   },
+   {
+    "number": 12,
+    "title": "2つのExcelでA列とF列を比べる",
+    "intro": "確認のため、Bでの再分析の前後に、Aの同じリンクから1回ずつ出力しました。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "Aから出力した時点",
+        "A列　回答番号",
+        "F列　結果の言語"
+       ],
+       [
+        "Bの再分析前",
+        "4、9、14",
+        "3件ともzh（中国語）"
+       ],
+       [
+        "Bの再分析後",
+        "4、9、14",
+        "3件ともen（英語）"
+       ],
+       [
+        "比較結果",
+        "同じ回答",
+        "最新の分析に置き換わった"
+       ]
+      ]
+     },
+     {
+      "type": "reference",
+      "text": "https://minhuangyuntech.github.io/oo2026/materials/week-16-reports.zip",
+      "label": "比較用Excelを2つダウンロード"
+     }
+    ]
+   },
+   {
+    "number": 13,
     "title": "古いタブからどの版が出力された？",
     "intro": "教材ページかZIP内のシミュレーションを開きます。",
     "body": [
@@ -2141,43 +2984,28 @@
     "image": "/materials/week16/demo-0-ja.png",
     "imageAlt": "古いタブからどの版が出力された？",
     "imageWidth": 1080,
-    "imageHeight": 700,
+    "imageHeight": 868,
     "imageLayout": "wide"
    },
    {
-    "number": 4,
-    "title": "古いリンクで英語の結果が出る理由",
-    "intro": "タブAには前の画面が残る。Djangoがデータを読むのはダウンロードの時点だ。",
+    "number": 14,
+    "title": "出力ボタンを押した時点でファイルを作る",
+    "intro": "元のサイトはその時点で保存されている分析からExcelを作ります。",
     "body": [
      {
-      "type": "table",
-      "rows": [
-       [
-        "操作",
-        "タブAの表示",
-        "保存された結果"
-       ],
-       [
-        "Aで分析",
-        "中国語、第1版",
-        "中国語、第1版"
-       ],
-       [
-        "Bで再分析",
-        "中国語、第1版のまま",
-        "英語、第2版"
-       ],
-       [
-        "Aでリンクを開く",
-        "表示は変わらない",
-        "修正前は第2版を出力"
-       ]
-      ]
+      "type": "text",
+      "text": "修正後は出力前に版を照合します。画面が第1版でサーバーが第2版なら、再読み込みしてから出力するかを決めます。"
      }
+    ],
+    "flow": [
+     "Aは中国語 · 第1版を表示",
+     "Bは英語 · 第2版を保存",
+     "Aが出力を依頼 · 最新版を使用",
+     "ExcelのF列 · enと表示"
     ]
    },
    {
-    "number": 5,
+    "number": 15,
     "title": "修正後はどう知らせる？",
     "intro": "そのまま「修正後」に切り替え、Aで出力をもう一度試します。",
     "body": [
@@ -2214,13 +3042,13 @@
     "image": "/materials/week16/demo-1-ja.png",
     "imageAlt": "修正後はどう知らせる？",
     "imageWidth": 1080,
-    "imageHeight": 570,
+    "imageHeight": 738,
     "imageLayout": "wide"
    },
    {
-    "number": 6,
-    "title": "最初は観察したことをAIに渡す",
-    "intro": "利用者の体験を整理し、足りない情報を確認します。",
+    "number": 16,
+    "title": "模擬の操作記録を調査担当に渡す",
+    "intro": "同じ会話に操作記録を貼り、不足している資料を確認します。",
     "body": [
      {
       "type": "code",
@@ -2235,7 +3063,7 @@
     ]
    },
    {
-    "number": 7,
+    "number": 17,
     "title": "手元の資料でツールを選ぶ",
     "intro": "必要な証拠にアクセスできるツールを選びます。すべてを入れる必要はありません。",
     "body": [
@@ -2272,7 +3100,7 @@
     ]
    },
    {
-    "number": 8,
+    "number": 18,
     "title": "VS CodeのCopilotで計画を立てる",
     "intro": "beforeフォルダーを開き、チャットで計画機能に対応するCopilotセッションを選びます。",
     "body": [
@@ -2296,7 +3124,7 @@
     ]
    },
    {
-    "number": 9,
+    "number": 19,
     "title": "Claude Desktopで変更を確認する",
     "intro": "Codeタブで作業フォルダーを選び、新しいセッションを開きます。",
     "body": [
@@ -2320,7 +3148,7 @@
     ]
    },
    {
-    "number": 10,
+    "number": 20,
     "title": "VS Codeで調査を分担する",
     "intro": "サブエージェントが個別に調べ、親エージェントが結果をまとめます。",
     "body": [
@@ -2344,7 +3172,7 @@
     ]
    },
    {
-    "number": 11,
+    "number": 21,
     "title": "Orcaで役割ごとにチャットを分ける",
     "intro": "同じプロジェクトに会話を2つ開き、作業に合わせて名前を付けます。",
     "body": [
@@ -2385,7 +3213,7 @@
     "imageLayout": "wide"
    },
    {
-    "number": 12,
+    "number": 22,
     "title": "ツールを切り替えるときの引き継ぎ",
     "intro": "最初の会話で要約を作り、次の会話には同じ根拠を添付します。",
     "body": [
@@ -2402,7 +3230,7 @@
     ]
    },
    {
-    "number": 13,
+    "number": 23,
     "title": "「Excelを直して」に何を足す？",
     "intro": "同じ問題でも、伝え方で作業の方向が変わります。",
     "body": [
@@ -2425,7 +3253,7 @@
     ]
    },
    {
-    "number": 14,
+    "number": 24,
     "title": "依頼文に入れる4つの問い",
     "intro": "判断に必要な情報を選びます。",
     "body": [
@@ -2462,7 +3290,7 @@
     ]
    },
    {
-    "number": 15,
+    "number": 25,
     "title": "編集の前に選択肢を聞く",
     "intro": "複数の解釈があるときは、判断する点を明らかにしてもらいます。",
     "body": [
@@ -2479,7 +3307,7 @@
     ]
    },
    {
-    "number": 16,
+    "number": 26,
     "title": "反例で提案を確かめる",
     "intro": "言語を比較する案には、言語を変えない例を使います。",
     "body": [
@@ -2496,7 +3324,7 @@
     ]
    },
    {
-    "number": 17,
+    "number": 27,
     "title": "エージェントの修正案を比較する",
     "intro": "もっともらしい案を具体的な反例で検討する。",
     "body": [
@@ -2528,7 +3356,7 @@
     ]
    },
    {
-    "number": 18,
+    "number": 28,
     "title": "判断しやすい計画を頼む",
     "intro": "変更と確認方法を同じ行にまとめます。",
     "body": [
@@ -2545,7 +3373,7 @@
     ]
    },
    {
-    "number": 19,
+    "number": 29,
     "title": "同時に始める作業と待つ作業",
     "intro": "AとBはブラウザーのタブです。エージェントは役割で呼び分けます。",
     "body": [
@@ -2582,7 +3410,7 @@
     ]
    },
    {
-    "number": 20,
+    "number": 30,
     "title": "最初は2つの読み取り専用作業を依頼する",
     "intro": "シミュレーションの操作記録を添え、分担に対応するツールを使います。",
     "body": [
@@ -2599,7 +3427,7 @@
     ]
    },
    {
-    "number": 21,
+    "number": 31,
     "title": "調査担当への依頼",
     "intro": "通常のチャットでは最初の会話に操作記録と一緒に貼ります。",
     "body": [
@@ -2616,7 +3444,7 @@
     ]
    },
    {
-    "number": 22,
+    "number": 32,
     "title": "検証担当への依頼",
     "intro": "2つ目の会話には要件を渡し、調査担当の結論はまだ見せません。",
     "body": [
@@ -2633,7 +3461,7 @@
     ]
    },
    {
-    "number": 23,
+    "number": 33,
     "title": "状態を見て次の依頼を決める",
     "intro": "Orcaの作業画面に担当の状態が表示されます。名称やアイコンは版により異なります。",
     "body": [
@@ -2674,7 +3502,7 @@
     "imageLayout": "wide"
    },
    {
-    "number": 24,
+    "number": 34,
     "title": "2つの報告から次の判断を決める",
     "intro": "取りまとめ役に戻ります。手動なら両方の回答を添付します。",
     "body": [
@@ -2691,7 +3519,7 @@
     ]
    },
    {
-    "number": 25,
+    "number": 35,
     "title": "例1　次の操作が分かる案内を書く",
     "intro": "古いリンクを止めると決めたら、2つの視点から案内を改善できます。",
     "body": [
@@ -2714,7 +3542,7 @@
     ]
    },
    {
-    "number": 26,
+    "number": 36,
     "title": "案内文の作成と確認を分ける",
     "intro": "先に文章を作り、その案を別の担当が確認します。",
     "body": [
@@ -2731,7 +3559,7 @@
     ]
    },
    {
-    "number": 27,
+    "number": 37,
     "title": "例2　2つの修正方針を比較する",
     "intro": "同じ出力ミスを防ぐ案でも、必要な作業は異なります。",
     "body": [
@@ -2768,7 +3596,7 @@
     ]
    },
    {
-    "number": 28,
+    "number": 38,
     "title": "編集担当を1つに絞る",
     "intro": "実際に変更するときはbeforeのコピーを作り、そのコピーを開きます。",
     "body": [
@@ -2785,7 +3613,7 @@
     ]
    },
    {
-    "number": 29,
+    "number": 39,
     "title": "2つの担当が同じ場所を編集したら？",
     "intro": "重なる編集を止め、両方の成果を残します。",
     "body": [
@@ -2802,7 +3630,7 @@
     ]
    },
    {
-    "number": 30,
+    "number": 40,
     "title": "ツールの許可画面で判断する",
     "intro": "依頼した作業と、求められた操作を比べます。",
     "body": [
@@ -2821,7 +3649,7 @@
     ]
    },
    {
-    "number": 31,
+    "number": 41,
     "title": "修正後の動作を3通りで確認する",
     "intro": "各行の前に最初に戻して「修正後」を選びます。Aを開いたままBを操作します。",
     "body": [
@@ -2853,7 +3681,7 @@
     ]
    },
    {
-    "number": 32,
+    "number": 42,
     "title": "修正に参加していない担当に確認を頼む",
     "intro": "要件と対象の版を渡し、独立に判断してもらいます。",
     "body": [
@@ -2870,7 +3698,7 @@
     ]
    },
    {
-    "number": 33,
+    "number": 43,
     "title": "次の調査では時間差に注目する",
     "intro": "検証担当に状況と根拠を説明してもらいます。",
     "body": [
@@ -2887,7 +3715,7 @@
     ]
    },
    {
-    "number": 34,
+    "number": 44,
     "title": "「合格」の根拠は何か？",
     "intro": "使ったツールと観察した内容を聞きます。",
     "body": [
@@ -2910,7 +3738,7 @@
     ]
    },
    {
-    "number": 35,
+    "number": 45,
     "title": "テスト結果を読みやすくまとめてもらう",
     "intro": "実行権限のある担当が発展版の2つのプロジェクトを比較できます。",
     "body": [
@@ -2927,7 +3755,7 @@
     ]
    },
    {
-    "number": 36,
+    "number": 46,
     "title": "全45件のテスト結果",
     "intro": "同じテストで比較したDjangoの参考記録です。自分で実行した結果とは区別します。",
     "body": [
@@ -2959,7 +3787,7 @@
     ]
    },
    {
-    "number": 37,
+    "number": 47,
     "title": "GitHubにレビューを残す",
     "intro": "プルリクエストを使うチームでは、変更箇所に合わせて話し合えます。",
     "body": [
@@ -2983,7 +3811,7 @@
     ]
    },
    {
-    "number": 38,
+    "number": 48,
     "title": "「何か変」を伝わる指摘にする",
     "intro": "具体的な観察結果を渡し、コメントの下書きを頼みます。",
     "body": [
@@ -3000,7 +3828,7 @@
     ]
    },
    {
-    "number": 39,
+    "number": 49,
     "title": "最後の依頼で引き継ぎをまとめる",
     "intro": "次の人がどこから始めればよいか分かる形にします。",
     "body": [
@@ -3017,7 +3845,7 @@
     ]
    },
    {
-    "number": 40,
+    "number": 50,
     "title": "ほかのサイトにも分担を応用する",
     "intro": "利用場面に合わせて、守るべき結果を決めます。",
     "body": [
@@ -3049,7 +3877,7 @@
     ]
    },
    {
-    "number": 41,
+    "number": 51,
     "title": "もう1例　カートと接客の金額を照合する",
     "intro": "完成した島日文具で2回の金額を比べます。",
     "body": [
@@ -3071,7 +3899,7 @@
     ]
    },
    {
-    "number": 42,
+    "number": 52,
     "title": "結果を自分で説明できるか？",
     "intro": "引き渡しを決める前に、2つの問いに答えます。",
     "body": [

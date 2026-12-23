@@ -420,8 +420,8 @@ for lang,prefix in [('zh',''),('en','/en'),('ja','/ja')]:
     lesson=week16_lessons[lang]
     route=prefix+'/week/16/'
     page=pages[route]
-    assert len(lesson['slides'])==42
-    assert {f'chapter-{n}' for n in range(1,8)}<=page.ids
+    assert len(lesson['slides'])==52
+    assert {f'chapter-{n}' for n in range(1,9)}<=page.ids
     assert BASE+route in pages[prefix+'/week/15/'].links
     assert BASE+'/archive/week-16/' in page.links
     assert all(BASE+loc+'/week/16/' in page.links for loc in ['','/en','/ja'])
@@ -429,11 +429,16 @@ for lang,prefix in [('zh',''),('en','/en'),('ja','/ja')]:
         assert BASE+'/materials/'+name in page.links
         assert (OUT/'materials'/name).read_bytes()==(ROOT/'public/materials'/name).read_bytes()
     prompts=[b for slide in lesson['slides'] for b in slide['body'] if b['type']=='code']
-    assert len(prompts)==18 and all(b.get('language')=='agent-prompt' for b in prompts)
+    assert len(prompts)==19 and all(b.get('language')=='agent-prompt' for b in prompts)
     with zipfile.ZipFile(OUT/'materials'/lesson['examples']) as z:
         for name in [f'week-16-demo-{lang}.html', f'week-16-prompts-{lang}.txt']:
             assert BASE+'/materials/'+name in page.links
             assert z.read(name)==(OUT/'materials'/name).read_bytes()
+        assert BASE+'/materials/week-16-reports.zip' in page.links
+        with zipfile.ZipFile(OUT/'materials/week-16-reports.zip') as reports:
+            for locale in ['zh','en']:
+                filename=f'week-16-report-{locale}.xlsx'
+                assert reports.read(filename)==z.read(filename)
         text=z.read(f'week-16-prompts-{lang}.txt').decode('utf-8-sig')
         assert all(b['text'] in text for b in prompts)
     assert all(BASE+s['image'] in page.assets for s in lesson['slides'] if s.get('image'))

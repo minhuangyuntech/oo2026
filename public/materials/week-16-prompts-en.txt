@@ -1,92 +1,97 @@
-﻿Week 16 · 18 prompts
-Choose by task. Use a coordinator or separate chats on slides 20–24. Use slide 28 only with an authorized working copy.
+﻿Week 16 · 19 prompts
+Choose by task. Use a coordinator or separate chats on slides 30–34. Use slide 38 only with an authorized working copy.
 
-06   Give AI the observations first
+11   Turn Lin’s report into a request for an AI agent
+In a feedback analyzer, A still shows Chinese. B reruns the same survey in English. Exporting from A returns English. Separate facts, possible causes and evidence to collect. Propose three options. Explain which preserve earlier reports and which only prevent a wrong download. Do not edit files yet.
+
+Preventing a wrong export and retrieving past versions are separate needs. This fix addresses the first. The second requires retaining history.
+
+16   Add the simulation log to the investigation
 Here is my two-tab activity log. Reconstruct my actions, what I expected and what I saw. Identify one thing worth checking next. Do not edit files. Clearly separate possible causes from confirmed observations.
 
 If the agent blames the language setting, ask how it ruled out an update in the other tab.
 
-12   Hand off work when switching tools
+22   Hand off work when switching tools
 Write a five-line handoff with the goal, original steps, known results, remaining uncertainty and next action. Remove names and accounts. List the attachments the next reviewer needs. Assume they cannot read this conversation.
 
 Ask the recipient to restate the goal. If they think the job is to translate Excel, correct the brief.
 
-15   Ask before implementing
+25   Ask before implementing
 Yesterday’s result is still on screen, but the same data was analyzed today. Compare exporting the latest result, asking me to refresh and retaining past versions. Give one user risk for each and ask which I need. Do not edit the project yet.
 
 This project keeps only the latest result. We choose a refresh notice. Recreating yesterday’s export would require history.
 
-16   Challenge an answer with a counterexample
+26   Challenge an answer with a counterexample
 Suppose B analyzes in Chinese again. A and B show Chinese and the same IDs. Can a language check detect that A is stale? Identify the first wrong decision and suggest evidence that distinguishes the two analyses.
 
 Reset the simulation and reanalyze in Chinese. The language stays the same but the revision changes.
 
-18   Request a plan you can review
+28   Request a plan you can review
 Write a three-column plan covering the visible change, existing behavior to preserve and a check I can perform. Focus on stale download links. Pause and explain any need for new packages, historical storage or test changes.
 
 Use the table to spot extra work such as redesigning the site or adding a login system.
 
-20   First dispatch two read-only tasks
+30   First dispatch two read-only tasks
 Coordinate this investigation. First check whether you can actually start two workers. Ask the investigator to reconstruct the issue from the log. Have a test designer independently write three checks. No edits. Report workspace, owners and verifiable task records. If dispatch is unavailable, write two briefs I can paste into separate chats.
 
 Look for distinct task records or conversations. A list of proposed roles alone is only a plan.
 
-21   Brief for the investigator
+31   Brief for the investigator
 Reconstruct the user experience. In order, describe what A showed, what B changed and what A received. Cite the screen or activity log for each step. State whether you saw a real workbook. Give one cause that remains uncertain.
 
 The report should be reproducible. A screenshot alone cannot prove what happened inside the server.
 
-22   Brief for the test designer
+32   Brief for the test designer
 The system keeps only the latest analysis. An outdated page should ask the user to refresh. Design three checks for no update, a change to English and another Chinese analysis. For each include setup, actions, expected result and failure signal. Label these planned checks, not observed results.
 
 Always include a successful download. Blocking every download would otherwise look like a fix.
 
-24   Combine both reports into a decision
+34   Combine both reports into a decision
 Summarize the existing work without launching new tasks. Separate observed facts, shared interpretations and disagreements. For any dispute, name the cheapest check that could resolve it. End with decisions I need to make. Do not edit yet.
 
 Both agents might agree the languages differ but disagree on why. Reanalyze in Chinese and inspect the revision.
 
-26   Separate writing from reviewing
+36   Separate writing from reviewing
 Have a writer draft two short messages for an expired link. Both must explain how to get the latest report. Then ask a reviewer to read them as a first-time student and flag misleading wording. Return the original, concern and revision. Discuss only. Leave the site unchanged.
 
 One option is “The analysis has changed. Refresh the page, check the results and download again.”
 
-28   Approve one editor and keep others read-only
+38   Approve one editor and keep others read-only
 I choose the refresh notice. Assign one editor to change the download link and export checks in the working copy only. Preserve filters, normal exports and existing tests. Other agents may only review. Explain and wait for approval before changing storage or installing new tools.
 
 With a simulation log alone, ask for a proposal. Without access to the project the agent cannot confirm a real fix.
 
-29   What if two agents edit the same area?
+39   What if two agents edit the same area?
 Both agents want to change the results page. Pause edits. List each goal, changed area and overlap. Preserve both sets of changes without overwriting either one. Recommend one integrator, explain which behaviors will remain and wait for my approval.
 
 Check filtering and downloads after integration. Two working changes can interfere when combined.
 
-32   Ask an independent agent to review
+42   Ask an independent agent to review
 Review this change independently without editing it. For each of the three checks, give expected behavior, actual behavior, evidence and verdict. Mark browser or workbook checks untested when you lack access. Find one scenario that could pass all three tests and still go wrong.
 
 For example, the other tab might update the results while the file is being prepared.
 
-33   Look for a timing gap in the second pass
+43   Look for a timing gap in the second pass
 A requests revision 1. Before the file is ready, B updates to revision 2. Identify a point where an earlier check might miss the change. Propose a repeatable way to verify it, then say whether you actually ran it. Leave unrelated working features alone.
 
 Switching tabs manually may miss this moment. The advanced project includes a test for this sequence.
 
-35   Ask for a readable test summary
+45   Ask for a readable test summary
 Compare the existing tests in before and after under the same conditions. Keep the tests intact. Explain failures as user scenarios. Report passed, failed and unrun counts with logs. If the environment is missing, explain the limitation. Never present reference numbers as a fresh run.
 
 Check the total count before comparing failures. A pass rate alone can hide tests that were removed.
 
-38   Turn vague feedback into a useful review
+48   Turn vague feedback into a useful review
 Draft a review comment for a teammate. A shows revision 1. B runs another Chinese analysis. The old link in A still works. Explain impact, reproduction, expected behavior and missing evidence. Identify this as a simulation and avoid assigning blame. Draft only. Do not post.
 
 The reader should know to check two revisions in the same language.
 
-39   Write the final handoff
+49   Write the final handoff
 Summarize each task with its owner, completed behavior, evidence and unverified risk. Separate simulations, actual project tests and reference answers. End with one sentence recommending whether to deliver. Leave the final decision to me.
 
 For example, “Simulation checked. The actual workbook is still unverified. The reviewer needs to inspect column F.”
 
-41   One more assignment. Check a shop assistant
+51   One more assignment. Check a shop assistant
 Ask one agent to calculate amounts independently from prices and discount rules. Ask another to compare the cart, receipt and assistant. Add one notebook and pen, apply ORCA100 and then remove the notebook. Collect separate totals and evidence before comparing. If browser access is missing, list pending checks only.
 
 Expect NT$1,010 and NT$590. The second purchase reveals a stale answer.

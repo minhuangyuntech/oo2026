@@ -4,23 +4,23 @@
     "language": "zh",
     "source": "week-16-zh.pptx",
     "download": "week-16-zh.pptx",
-    "slides": 42,
-    "sha256": "73bc9be75da4325c7c14e08698710f19c2fa4d45994f9e4259e49ed73e8ce040"
+    "slides": 52,
+    "sha256": "4644b4357f1e5977ec47980eaa18f005614a478b09678330091b873f7322bd9d"
   },
   {
     "week": 16,
     "language": "en",
     "source": "week-16-en.pptx",
     "download": "week-16-en.pptx",
-    "slides": 42,
-    "sha256": "9ea80f7a1ce039017925a43c8c5f216f35594f44533fedc9a10d8d276d7f3b82"
+    "slides": 52,
+    "sha256": "ded212965b224dc103741c75eb86ed007b5d8778ce0048f80ffc36000afc2973"
   },
   {
     "week": 16,
     "language": "ja",
     "source": "week-16-ja.pptx",
     "download": "week-16-ja.pptx",
-    "slides": 42,
-    "sha256": "db91177135d5f27ff110e29b2c2cc91a3da8dadc54181cec8ccc6ca8ec6a04f6"
+    "slides": 52,
+    "sha256": "a33d80f81fbf01b45416b7ea57430d2f99f78665fe2e7c701132c89bab9117c8"
   }
 ]

@@ -1,7 +1,7 @@
 export const week16Info = {
  "zh": {
   "title": "AI 程式設計工具（二）",
-  "summary": "兩個分頁，為什麼下載到不同版本？用互動模擬蒐集證據，練習寫提示詞，讓多位代理分工調查、修正與驗收。",
+  "summary": "林老師用同一份問卷製作中英文報告。為什麼在中文畫面按下載，卻拿到英文檔？從兩個瀏覽器分頁的操作，學習如何請 AI 代理分工調查與驗收。",
   "tag": "AI 工具 · 提示詞 · 多代理協作",
   "outcomes": [
    "依任務選擇規劃、修改或審查工具",
@@ -11,7 +11,7 @@ export const week16Info = {
  },
  "en": {
   "title": "AI Coding Tools II",
-  "summary": "Use a two-tab simulation to investigate an export mix-up. Write prompts and coordinate agents to investigate, edit and review.",
+  "summary": "Professor Lin needs two reports from one survey. Why does the Chinese page export an English file? Trace the actions in both browser tabs and assign AI agents to investigate and verify the fix.",
   "tag": "AI tools · Prompts · Teamwork",
   "outcomes": [
    "Select tools for planning, editing and review",
@@ -21,7 +21,7 @@ export const week16Info = {
  },
  "ja": {
   "title": "AIプログラミングツール②",
-  "summary": "2つのタブを使って出力のずれを再現します。依頼文を作り、複数のエージェントで調査、修正、検証を分担します。",
+  "summary": "林先生は同じアンケートから中国語と英語の報告書を作ります。中国語の画面から英語のファイルが出力されるのはなぜでしょうか。2つのタブでの操作をたどり、AIエージェントに調査と検証を分担してもらいます。",
   "tag": "AIツール・依頼文・分担",
   "outcomes": [
    "計画、編集、確認に合うツールを選ぶ",
@@ -31,43 +31,48 @@ export const week16Info = {
  }
 };
 export const week16ResourceNote = {
- "zh": "先開啟雙分頁模擬，不必安裝 Python。另附 18 段提示詞。進階 ZIP 保留修正前後的 Django 專案及 45 項測試，操作說明收在 README。",
- "en": "Start with the browser simulation. No Python installation is needed. The 18 prompts are available as text. The optional ZIP retains both Django projects, 45 tests and setup guides.",
- "ja": "ブラウザーの模擬画面はインストール不要です。依頼文18例をテキストで配布します。発展版ZIPには修正前後のDjango、45件のテストと説明書が入っています。"
+ "zh": "先看林老師的操作，再用雙分頁模擬重現問題，比對兩份 Excel 的 A 欄與 F 欄。模擬免安裝，另附 19 段提示詞。範例包含修正前後的 Django 專案與 45 項測試。",
+ "en": "Follow Professor Lin’s steps, try the simulation and compare columns A and F of the two Excel files. The simulation needs no installation. Download 19 prompts or explore both versions of the Django project with 45 tests.",
+ "ja": "林先生の操作を読み、インストール不要の模擬画面で再現して、2つのExcelファイルのA列とF列を比べます。依頼文19例のほか、修正前後のDjangoプロジェクトと45件のテストを用意しました。"
 };
 export const week16Ranges = [
  [
   1,
-  6
+  11
  ],
  [
-  7,
-  12
+  12,
+  16
  ],
  [
-  13,
-  18
+  17,
+  22
  ],
  [
-  19,
-  24
+  23,
+  28
  ],
  [
-  25,
-  30
+  29,
+  34
  ],
  [
-  31,
-  36
+  35,
+  40
  ],
  [
-  37,
-  42
+  41,
+  46
+ ],
+ [
+  47,
+  52
  ]
 ];
 export const week16Chapters = {
  "zh": [
-  "先看使用者遇到的問題",
+  "林老師的兩份報告",
+  "重現錯誤與比對證據",
   "根據工作選工具",
   "把模糊要求改成可驗收的提示詞",
   "多代理分工與進度追蹤",
@@ -76,7 +81,8 @@ export const week16Chapters = {
   "審查、交接與其他應用"
  ],
  "en": [
-  "Start with the user’s experience",
+  "Two reports for one meeting",
+  "Reproduce the issue and compare evidence",
   "Choose a tool for the task",
   "Write prompts with a clear finish line",
   "Coordinate several agents",
@@ -85,7 +91,8 @@ export const week16Chapters = {
   "Review, handoff and reuse"
  ],
  "ja": [
-  "利用者の体験から考える",
+  "林先生の2つの報告書",
+  "不具合の再現と照合",
   "作業に合うツールを選ぶ",
   "確認できる依頼文に直す",
   "複数の担当と進捗管理",

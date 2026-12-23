@@ -113,9 +113,11 @@ export default function WeekLesson({lang,week,lesson}:{lang:Language;week:UnitId
       {week===16&&<section className="lesson-resources">
         <h2>{t.resources}</h2><p>{week16ResourceNote[lang]}</p>
         <div className="resource-links">
-          <a className="action-primary" href={`${basePath}/materials/week-16-demo-${lang}.html`} target="_blank" rel="noopener noreferrer">{{zh:"開啟雙分頁模擬",en:"Try the two-tab simulation",ja:"2タブの模擬画面を開く"}[lang]} ↗</a>
-          <a className="action-secondary" href="#chapter-4">{{zh:"多代理分工",en:"Team assignments",ja:"担当の分け方"}[lang]} ↓</a>
-          <a className="action-secondary" download href={`${basePath}/materials/week-16-prompts-${lang}.txt`}>↓ {{zh:"18 段提示詞",en:"18 prompts",ja:"依頼文18例"}[lang]}</a>
+          <a className="action-primary" href="#chapter-1">{{zh:"林老師的兩份報告",en:"Professor Lin’s two reports",ja:"林先生の2つの報告書"}[lang]} ↓</a>
+          <a className="action-secondary" href={`${basePath}/materials/week-16-demo-${lang}.html`} target="_blank" rel="noopener noreferrer">{{zh:"開啟雙分頁模擬",en:"Try the two-tab simulation",ja:"2タブの模擬画面を開く"}[lang]} ↗</a>
+          <a className="action-secondary" download href={`${basePath}/materials/week-16-reports.zip`}>↓ {{zh:"兩份 Excel 對照檔",en:"Both Excel reports",ja:"比較用のExcel 2点"}[lang]} ZIP</a>
+          <a className="action-secondary" href="#chapter-5">{{zh:"多代理分工",en:"Team assignments",ja:"担当の分け方"}[lang]} ↓</a>
+          <a className="action-secondary" download href={`${basePath}/materials/week-16-prompts-${lang}.txt`}>↓ {{zh:"19 段提示詞",en:"19 prompts",ja:"依頼文19例"}[lang]}</a>
           <a className="action-secondary" download href={`${basePath}/materials/week-16-${lang}.pptx`}>↓ PPTX</a>
           <a className="action-secondary" download href={`${basePath}/materials/week-16-${lang}.pdf`}>↓ PDF</a>
           <a className="action-secondary" download href={`${basePath}/materials/week-16-agent-lab.zip`}>↓ {{zh:"範例包",en:"Examples",ja:"サンプル"}[lang]} ZIP</a>
