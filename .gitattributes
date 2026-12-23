@@ -1,4 +1,5 @@
 # Installation-guide checksums must remain stable across platforms.
 public/materials/mblog-guide-*.html text eol=lf
 public/materials/orca-demo-*.html text eol=lf
+public/materials/orca-team-*.html text eol=lf
 *.pdf binary

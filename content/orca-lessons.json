@@ -707,6 +707,284 @@
    },
    {
     "number": 27,
+    "title": "先確認 Orca 能否自動派工",
+    "intro": "在設定中搜尋「編排」或 Orchestration。不同版本可用的選項會有差異。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "看技能狀態"
+     },
+     {
+      "type": "text",
+      "text": "若有「編排技能」，檢查要用的代理是否具備這項技能。"
+     },
+     {
+      "type": "heading",
+      "text": "回到聊天"
+     },
+     {
+      "type": "text",
+      "text": "選一位代理當協調者，負責派工及收集結果。其他代理各接一項工作。"
+     },
+     {
+      "type": "heading",
+      "text": "找不到編排？"
+     },
+     {
+      "type": "text",
+      "text": "這項功能仍在實驗中。可改用第 38 頁的雙聊天分頁做法。"
+     },
+     {
+      "type": "reference",
+      "text": "https://orca.dev/docs/cli/orchestration",
+      "label": "官方說明"
+     }
+    ],
+    "image": "/materials/orca-images/orchnew.jpg",
+    "imageAlt": "先確認 Orca 能否自動派工 · Orca 1.4.318",
+    "imageWidth": 891,
+    "imageHeight": 392,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 28,
+    "title": "先讓協調者確認工作範圍",
+    "intro": "對代理說　解壓縮範例包，在 Orca 開啟 team-shop。搜尋欄已經畫好，還不能篩選。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請當島日文具的協調者。我們要加商品搜尋。先讀取目前資料夾，確認能否使用 Orca 的編排功能，讓兩位代理在這個資料夾分工。請列出可用代理、工作位置和要改的檔案。這一步只做規劃，先不要派工或改檔。如果無法派工，請明說原因，給我兩段可分別貼到聊天分頁的委託。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "看到分工表只表示計畫已完成。先確認資料夾是 team-shop，再同意啟動兩位代理。"
+     }
+    ]
+   },
+   {
+    "number": 29,
+    "title": "案例一：兩位代理一起做商品搜尋",
+    "intro": "對代理說　沿用剛才的對話。A 負責看起來如何，B 負責按下去會發生什麼事。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請用 Orca 在目前工作區啟動兩位代理。A 只改 search.css，讓搜尋欄和清除按鈕在手機上並排且不超出畫面。B 只改 search.js，輸入部分品名就篩選商品，查無結果時顯示提示，按清除恢復三項商品。兩人都不能改購物車或首頁。請回報實際派工的任務編號和負責人。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "兩人可同時工作，因為修改的是不同檔案。若只有角色名稱而沒有派工紀錄，請先確認有沒有真的啟動。"
+     }
+    ]
+   },
+   {
+    "number": 30,
+    "title": "中途追問進度，不重複派工",
+    "intro": "對代理說　協調者可以整理誰已完成、誰正在等你做決定。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請只查詢剛才兩項工作的狀態，不要再啟動代理。逐項列出負責人、任務編號、派工編號、實際改動和還需要我決定的事。若有人要修改另一位的檔案，先暫停該項修改。兩人完成後，請在同一個首頁檢查搜尋「鋼筆」、搜尋「雨傘」及按清除的結果。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "預期依序是 1、0、3 項。若代理無法開啟瀏覽器，請它標為「未實測」，再雙擊 index.html 自行核對。"
+     }
+    ]
+   },
+   {
+    "number": 31,
+    "title": "案例二：先做免運提醒，再交給第三位驗收",
+    "intro": "對代理說　留在 team-shop。首頁已預留提示位置，商品金額變動時會通知提醒功能。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請用 Orca 分成三項任務。A 只改 benefit.js，依折扣後商品金額顯示還差多少免運，空車請提示加入商品。B 只改 benefit.css，讓提醒在手機也清楚可讀。A 和 B 可以同時開始。等兩人都完成，才請 C 只讀檢查購物車，依下一頁的四筆資料回報預期與實際結果。我提供資料後才開始驗收。不要改原本的運費規則。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "C 必須看到 A、B 的成果才能驗收。若一次只能使用兩位代理，等其中一位結束再啟動 C。"
+     }
+    ]
+   },
+   {
+    "number": 32,
+    "title": "交給 C 的四筆驗收資料",
+    "intro": "將下表貼給協調者。還差多少免運、這次付多少運費，要分開判斷。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "購物車內容",
+        "免運提醒",
+        "運費與合計"
+       ],
+       [
+        "空車",
+        "請加入商品",
+        "0 元，合計 0 元"
+       ],
+       [
+        "筆記本一件",
+        "還差 580 元",
+        "60 元，合計 480 元"
+       ],
+       [
+        "筆記本＋提袋",
+        "已免運",
+        "0 元，合計 1,000 元"
+       ],
+       [
+        "筆記本＋鋼筆，套用 ORCA100",
+        "還差 50 元",
+        "60 元，合計 1,010 元"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "number": 33,
+    "title": "搜尋只改變商品清單，購物車保持原樣",
+    "intro": "雙擊 team-result.html 開啟完成版。先把筆記本和鋼筆加入購物車，再套用 ORCA100。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "輸入「鋼筆」"
+     },
+     {
+      "type": "text",
+      "text": "商品區只剩一項，購物車仍有兩項。"
+     },
+     {
+      "type": "heading",
+      "text": "看免運提示"
+     },
+     {
+      "type": "text",
+      "text": "折後 950 元，再買 50 元可免運。本次仍收 60 元。"
+     },
+     {
+      "type": "heading",
+      "text": "按「清除」"
+     },
+     {
+      "type": "text",
+      "text": "三項商品都回來，合計仍是 1,010 元。"
+     },
+     {
+      "type": "text",
+      "text": "team-result.html"
+     }
+    ],
+    "image": "/materials/orca-images/team-zh.png",
+    "imageAlt": "搜尋只改變商品清單，購物車保持原樣 · team-result.html",
+    "imageWidth": 1180,
+    "imageHeight": 632,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 34,
+    "title": "兩位代理都想改首頁，怎麼辦？",
+    "intro": "對代理說　假設 A 想新增提醒區，B 也想重新排版。先確認首頁是不是已經有這個位置。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請先暫停對首頁的修改。請 A 和 B 各自指出能否沿用現有的提醒區，以及最少要改哪個檔案。請你比較兩個建議，保留原本的搜尋和計價功能。如果真的需要改首頁，先告訴我原因，等我確認後只由你整合一次。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "team-shop 已有提醒區，通常可直接沿用。先重新整理首頁，再測一次搜尋和免運提醒。"
+     }
+    ]
+   },
+   {
+    "number": 35,
+    "title": "案例三：客服與購物車的金額不同",
+    "intro": "對代理說　另開 support-lab 專案，雙擊裡面的 index.html。這份練習刻意讓客服報錯金額。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請用 Orca 讓兩位代理先查原因，先不要改檔。筆記本和鋼筆各一件，加上 ORCA100。A 從顧客的角度核對購物車和結帳明細。B 追查客服回答「確認合計」時，實際讀的是哪個金額。請分別回報證據，並說明哪一邊需要修正。無法操作畫面的部分請標示未實測。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "購物車與結帳都是 1,010 元，客服卻回覆 1,050 元。B 應查出客服引用了折扣前的小計。"
+     }
+    ]
+   },
+   {
+    "number": 36,
+    "title": "讓 B 修正，請 A 換一筆資料驗收",
+    "intro": "對代理說　把原本的調查結果留在同一段對話，指定先後順序。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請 B 只修正客服引用的金額，讓回答使用購物車最後的合計。保留原本運費規則。等 B 儲存後，再請 A 重新開啟頁面，用原來的組合測一次，接著移除筆記本，保留鋼筆和優惠碼再問一次。兩次都要比較購物車、結帳與客服。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "第一筆三處都應為 1,010 元，第二筆應為 590 元。若仍有差異，請協調者列出失敗的是哪一筆、哪個畫面。"
+     }
+    ]
+   },
+   {
+    "number": 37,
+    "title": "請協調者交付一份看得懂的結果",
+    "intro": "對代理說　回到要驗收的專案。在協調者原本的聊天中送出這段話。",
+    "body": [
+     {
+      "type": "code",
+      "text": "請整理這次分工的結果。每位代理用一行寫出負責項目、改了什麼、如何確認，以及尚未驗證的地方。請區分「代理完成工作」與「網站通過測試」。最後列出我要開啟的檔案和最短的試用步驟。請停在本機，不要發布。",
+      "language": "orca-chat",
+      "label": "代理提示詞"
+     },
+     {
+      "type": "text",
+      "text": "回報範例：「B 已修改客服合計。A 已核對 1,010 元，590 元那筆尚未測試。」這時還需要補測第二筆。"
+     }
+    ]
+   },
+   {
+    "number": 38,
+    "title": "無法自動派工時，用兩個聊天分頁接力",
+    "intro": "在 team-shop 開兩個新聊天，確認看到同一個資料夾。由你負責轉交結果。",
+    "body": [
+     {
+      "type": "text",
+      "text": "分頁 A 送出「只改 search.css，讓手機上的搜尋欄和清除按鈕排在同一列。完成後告訴我修改了什麼。」"
+     },
+     {
+      "type": "text",
+      "text": "分頁 B 送出「只改 search.js，按品名篩選，沒有符合商品就提示。按清除要恢復三項商品，不可更動購物車。」"
+     },
+     {
+      "type": "text",
+      "text": "雙擊 index.html，搜尋鋼筆再按清除。若按鈕被擠出畫面，回 A 說明。若搜尋結果不對，回 B 說明。"
+     },
+     {
+      "type": "reference",
+      "text": "https://orca.dev/docs/agents/native-chat",
+      "label": "官方說明"
+     }
+    ]
+   },
+   {
+    "number": 39,
     "title": "換一台電腦，先決定要看什麼",
     "intro": "只想試買時，傳一份完成的網頁即可。要接續原工作區，才需要遠端連線。",
     "body": [
@@ -747,7 +1025,7 @@
     "imageLayout": "compact"
    },
    {
-    "number": 28,
+    "number": 40,
     "title": "何時才需要真的串接 LLM？",
     "intro": "想讓顧客用不同說法提問，例如「打完折怎麼反而多了一筆費用？」",
     "body": [
@@ -766,7 +1044,7 @@
     ]
    },
    {
-    "number": 29,
+    "number": 41,
     "title": "請代理協助啟動進階版",
     "intro": "對代理說　解壓縮後開啟 advanced，先閱讀裡面的說明。以下以已準備好 Ollama 的電腦為例。",
     "body": [
@@ -783,7 +1061,7 @@
     ]
    },
    {
-    "number": 30,
+    "number": 42,
     "title": "把這段對話用在下一個網站",
     "intro": "對代理說　把使用者、動作、限制和驗收方式放進同一段話。",
     "body": [
@@ -1509,6 +1787,284 @@
    },
    {
     "number": 27,
+    "title": "Can Orca assign work automatically?",
+    "intro": "Search Settings for Orchestration. Available controls vary by version.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Check the skill"
+     },
+     {
+      "type": "text",
+      "text": "If you see an orchestration skill, check that your agent has it."
+     },
+     {
+      "type": "heading",
+      "text": "Return to chat"
+     },
+     {
+      "type": "text",
+      "text": "Pick a coordinator to assign work and collect results. Each worker gets one task."
+     },
+     {
+      "type": "heading",
+      "text": "No orchestration option?"
+     },
+     {
+      "type": "text",
+      "text": "The feature is experimental. Use the two-chat method on slide 38."
+     },
+     {
+      "type": "reference",
+      "text": "https://orca.dev/docs/cli/orchestration",
+      "label": "Official documentation"
+     }
+    ],
+    "image": "/materials/orca-images/orchnew.jpg",
+    "imageAlt": "Can Orca assign work automatically? · Orca 1.4.318",
+    "imageWidth": 891,
+    "imageHeight": 392,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 28,
+    "title": "Ask the coordinator to check the workspace",
+    "intro": "In chat     Extract the ZIP and open team-shop in Orca. The search box is visible but does not filter yet.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Coordinate work on Shimabi Stationery. We want product search. Read the current folder and check whether Orca orchestration can assign two workers here. List available agents, the working folder and the files each would edit. Plan only. Do not start workers or edit files yet. If you cannot dispatch, tell me why and write two handoffs I can paste into separate chats.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "A plan alone is not proof of dispatch. Check that the folder is team-shop before approving two workers."
+     }
+    ]
+   },
+   {
+    "number": 29,
+    "title": "Example 1. Two agents build product search",
+    "intro": "In chat     Continue in the same chat. A owns the layout and B owns the behavior.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Use Orca to start two workers in this workspace. A edits only search.css to keep the search field and Clear button on one row on phones without overflow. B edits only search.js to filter by part of a name, show an empty result message and restore all three products on Clear. Leave the cart and homepage files alone. Report the actual task IDs and owners.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "The files are independent. If the reply only names roles, ask whether the workers actually started."
+     }
+    ]
+   },
+   {
+    "number": 30,
+    "title": "Check progress without starting duplicate workers",
+    "intro": "In chat     Ask who has finished and who is waiting for a decision.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Check the two existing tasks without starting more workers. For each, report the owner, task ID, dispatch ID, actual changes and decisions still needed. Pause any edit to the other worker’s file. When both finish, check the same homepage with “pen”, “umbrella” and Clear in that order.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "Expect 1, 0 and 3 items. If the agent cannot open a browser, mark this untested and double-click index.html to verify."
+     }
+    ]
+   },
+   {
+    "number": 31,
+    "title": "Example 2. Build a shipping reminder, then review it",
+    "intro": "In chat     Stay in team-shop. The page already has a message area and notifies it when the cart changes.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Create three tasks in Orca. A edits only benefit.js to show how much more to spend for free shipping after discounts. For an empty cart, invite the shopper to add an item. B edits only benefit.css for readability on phones. Start A and B together. Once both finish, have C check the cart without editing and wait for my four test cases before reporting expected and actual results. Keep shipping rules intact.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "C needs both changes to review. If only two workers can run at once, wait for a free slot before starting C."
+     }
+    ]
+   },
+   {
+    "number": 32,
+    "title": "Four checks for reviewer C",
+    "intro": "Send this table to the coordinator. Check the gap to free shipping separately from the fee.",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "Cart",
+        "Reminder",
+        "Shipping and total"
+       ],
+       [
+        "Empty",
+        "Add an item",
+        "NT$0, total NT$0"
+       ],
+       [
+        "One notebook",
+        "NT$580 more",
+        "NT$60, total NT$480"
+       ],
+       [
+        "Notebook and tote",
+        "Free shipping",
+        "NT$0, total NT$1,000"
+       ],
+       [
+        "Notebook and pen with ORCA100",
+        "NT$50 more",
+        "NT$60, total NT$1,010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "number": 33,
+    "title": "Search filters the catalog and keeps the cart",
+    "intro": "Open team-result.html. Add a notebook and pen, then apply ORCA100.",
+    "body": [
+     {
+      "type": "heading",
+      "text": "Search for “pen”"
+     },
+     {
+      "type": "text",
+      "text": "One product is visible. Both items stay in the cart."
+     },
+     {
+      "type": "heading",
+      "text": "Read the reminder"
+     },
+     {
+      "type": "text",
+      "text": "The net is NT$950. Spend NT$50 more for free shipping. Shipping still costs NT$60."
+     },
+     {
+      "type": "heading",
+      "text": "Select Clear"
+     },
+     {
+      "type": "text",
+      "text": "All three products return. The total stays at NT$1,010."
+     },
+     {
+      "type": "text",
+      "text": "team-result.html"
+     }
+    ],
+    "image": "/materials/orca-images/team-en.png",
+    "imageAlt": "Search filters the catalog and keeps the cart · team-result.html",
+    "imageWidth": 1180,
+    "imageHeight": 632,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 34,
+    "title": "What if both workers want to edit the homepage?",
+    "intro": "In chat     Suppose A wants a new message area and B wants to rearrange the page.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Pause homepage edits. Ask A and B separately whether they can reuse the existing message area and which file each needs to change. Compare their proposals and preserve search and pricing. If the homepage really must change, explain why, wait for my approval and make the shared edit yourself just once.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "The starter already includes the message area. Refresh the page, then recheck both search and the shipping reminder."
+     }
+    ]
+   },
+   {
+    "number": 35,
+    "title": "Example 3. Support and checkout disagree",
+    "intro": "In chat     Open support-lab as a separate project and double-click its index.html. This exercise contains a deliberate pricing error.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Use Orca to assign two investigators. No edits yet. Add a notebook and a pen, then apply ORCA100. A compares the cart and checkout as a shopper. B traces the value used by support for Check total. Collect evidence from each and explain which side needs a fix. Mark any browser checks you could not perform as untested.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "Both cart and checkout show NT$1,010. Support says NT$1,050 because it reads the subtotal before the discount."
+     }
+    ]
+   },
+   {
+    "number": 36,
+    "title": "Have B fix the reply and A test a different cart",
+    "intro": "In chat     Keep the investigation in the same chat and specify who goes first.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Ask B to change only the amount used in the support reply. Use the cart’s final total and keep the shipping rule. After B saves, have A reopen the page, test the original combination, then remove the notebook, keep the pen and coupon and ask again. Compare cart, checkout and support for both purchases.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "All three should show NT$1,010 first and NT$590 next. If they disagree, ask the coordinator to identify the purchase and screen that failed."
+     }
+    ]
+   },
+   {
+    "number": 37,
+    "title": "Ask for a handover you can check",
+    "intro": "In chat     Return to the project under review and use the original coordinator chat.",
+    "body": [
+     {
+      "type": "code",
+      "text": "Summarize the team’s work. Give each agent one line covering ownership, changes, evidence and outstanding checks. Distinguish a worker finishing a task from the website passing a test. End with the file I should open and the shortest way to try it. Keep everything local and do not publish.",
+      "language": "orca-chat",
+      "label": "Agent prompt"
+     },
+     {
+      "type": "text",
+      "text": "Example report — “B fixed the reply. A confirmed NT$1,010. The NT$590 case is untested.” The second purchase still needs a check."
+     }
+    ]
+   },
+   {
+    "number": 38,
+    "title": "If dispatch is unavailable, use two chat tabs",
+    "intro": "Open two chats in team-shop and verify the folder is the same. You coordinate the handoff.",
+    "body": [
+     {
+      "type": "text",
+      "text": "In A, send “Edit only search.css. Keep the search field and Clear button on one row on phones. Tell me what changed.”"
+     },
+     {
+      "type": "text",
+      "text": "In B, send “Edit only search.js. Filter by product name, show a message when empty and restore all three products on Clear. Preserve the cart.”"
+     },
+     {
+      "type": "text",
+      "text": "Double-click index.html, search for pen and select Clear. Report layout problems to A and incorrect results to B."
+     },
+     {
+      "type": "reference",
+      "text": "https://orca.dev/docs/agents/native-chat",
+      "label": "Official documentation"
+     }
+    ]
+   },
+   {
+    "number": 39,
     "title": "What do you need on the second computer?",
     "intro": "Testing a copy and resuming a workspace are different tasks.",
     "body": [
@@ -1549,7 +2105,7 @@
     "imageLayout": "compact"
    },
    {
-    "number": 28,
+    "number": 40,
     "title": "When does the shop need an LLM?",
     "intro": "A shopper might ask “Why did an extra charge appear after my discount?”",
     "body": [
@@ -1568,7 +2124,7 @@
     ]
    },
    {
-    "number": 29,
+    "number": 41,
     "title": "Ask the agent to start the advanced project",
     "intro": "In chat     Open advanced in the extracted ZIP and read its instructions. This example assumes Ollama is set up.",
     "body": [
@@ -1585,7 +2141,7 @@
     ]
    },
    {
-    "number": 30,
+    "number": 42,
     "title": "Reuse the conversation for another site",
     "intro": "In chat     Name the user, action, limit and result you can check.",
     "body": [
@@ -2311,6 +2867,284 @@
    },
    {
     "number": 27,
+    "title": "Orcaで自動分担ができるか確認する",
+    "intro": "設定でOrchestrationを検索します。利用できる項目はバージョンによって異なります。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "スキルを確認"
+     },
+     {
+      "type": "text",
+      "text": "編成用スキルの項目があれば、使うエージェントが対応しているか確認します。"
+     },
+     {
+      "type": "heading",
+      "text": "チャットに戻る"
+     },
+     {
+      "type": "text",
+      "text": "担当を決め、結果を集める役を1つ選びます。各担当には作業を1つずつ渡します。"
+     },
+     {
+      "type": "heading",
+      "text": "項目がない場合"
+     },
+     {
+      "type": "text",
+      "text": "実験的な機能です。38枚目のチャットを2つ使う方法でも進められます。"
+     },
+     {
+      "type": "reference",
+      "text": "https://orca.dev/docs/cli/orchestration",
+      "label": "公式ドキュメント"
+     }
+    ],
+    "image": "/materials/orca-images/orchnew.jpg",
+    "imageAlt": "Orcaで自動分担ができるか確認する · Orca 1.4.318",
+    "imageWidth": 891,
+    "imageHeight": 392,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 28,
+    "title": "まず担当範囲を確認してもらう",
+    "intro": "チャットで　ZIPを展開し、Orcaでteam-shopを開きます。検索欄はありますが、まだ絞り込みはできません。",
+    "body": [
+     {
+      "type": "code",
+      "text": "島日文具の取りまとめ役をお願いします。商品検索を作ります。このフォルダーを読み、Orcaで2つのエージェントに作業を割り当てられるか確認してください。利用できる担当、作業場所、編集するファイルを示してください。今は計画だけで、起動や編集はまだしません。割り当てができなければ理由と、別々のチャットに貼れる依頼文を2つください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "担当表だけでは開始を確認できません。作業場所がteam-shopであることを確認してから起動を許可します。"
+     }
+    ]
+   },
+   {
+    "number": 29,
+    "title": "例1　商品検索を2つの担当に分ける",
+    "intro": "チャットで　同じ会話で続けます。Aは見た目、Bは動作を担当します。",
+    "body": [
+     {
+      "type": "code",
+      "text": "Orcaでこの作業場所に2つの担当を起動してください。Aはsearch.cssだけを変更し、スマホでも検索欄とクリアボタンが横に収まるようにします。Bはsearch.jsだけを変更し、商品名の一部で絞り込み、該当なしの表示とクリアで全3商品に戻す動作を作ります。カートとトップページのファイルは変更しません。実際のタスク番号と担当を報告してください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "別のファイルを扱うため同時に進められます。役名しか表示されない場合は、実際に起動したか確認します。"
+     }
+    ]
+   },
+   {
+    "number": 30,
+    "title": "重複して依頼せずに進捗を聞く",
+    "intro": "チャットで　完了した担当と判断を待っている担当を確認します。",
+    "body": [
+     {
+      "type": "code",
+      "text": "新しい担当を起動せず、先ほどの2件について、担当者、タスク番号、割り当て番号、実際の変更、私の判断が必要なことを教えてください。相手のファイルを変更しようとしたら、その変更は保留してください。両方が終わったら同じページで「万年筆」「傘」「クリア」の順に試してください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "結果は1件、0件、3件です。ブラウザーを開けない場合は「未確認」と記録し、index.htmlをダブルクリックして自分で確認します。"
+     }
+    ]
+   },
+   {
+    "number": 31,
+    "title": "例2　送料無料の案内を作ってから3人目が確認",
+    "intro": "チャットで　team-shopで続けます。案内の表示場所と、カート変更時に通知する仕組みは用意してあります。",
+    "body": [
+     {
+      "type": "code",
+      "text": "Orcaで作業を3つに分けてください。Aはbenefit.jsだけを編集し、割引後に送料無料まであといくらかを表示します。空なら商品の追加を促します。Bはbenefit.cssだけを編集し、スマホでも読みやすくします。AとBは同時に開始します。両方が終わり、私が4例を渡したらCが編集せずに期待値と実測結果を報告します。送料の規則は変えないでください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "Cは両方の変更を確認します。同時に2つしか起動できない場合は、空きができてからCを起動します。"
+     }
+    ]
+   },
+   {
+    "number": 32,
+    "title": "担当Cに渡す4つの確認例",
+    "intro": "表を取りまとめ役に渡し、不足額と実際の送料を別々に確認します。",
+    "body": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        "カートの内容",
+        "案内",
+        "送料と合計"
+       ],
+       [
+        "空のカート",
+        "商品を追加",
+        "送料0元、合計0元"
+       ],
+       [
+        "ノート1冊",
+        "あと580元",
+        "送料60元、合計480元"
+       ],
+       [
+        "ノートとトートバッグ",
+        "送料無料",
+        "送料0元、合計1,000元"
+       ],
+       [
+        "ノートと万年筆、ORCA100適用",
+        "あと50元",
+        "送料60元、合計1,010元"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "number": 33,
+    "title": "検索してもカートの中身は変わらない",
+    "intro": "team-result.htmlを開きます。ノートと万年筆を追加し、ORCA100を適用します。",
+    "body": [
+     {
+      "type": "heading",
+      "text": "「万年筆」で検索"
+     },
+     {
+      "type": "text",
+      "text": "一覧は1件、カートは2点のままです。"
+     },
+     {
+      "type": "heading",
+      "text": "案内を確認"
+     },
+     {
+      "type": "text",
+      "text": "割引後950元で、あと50元で送料無料。今回は送料60元です。"
+     },
+     {
+      "type": "heading",
+      "text": "クリアを押す"
+     },
+     {
+      "type": "text",
+      "text": "3商品が戻り、合計は1,010元のままです。"
+     },
+     {
+      "type": "text",
+      "text": "team-result.html"
+     }
+    ],
+    "image": "/materials/orca-images/team-ja.png",
+    "imageAlt": "検索してもカートの中身は変わらない · team-result.html",
+    "imageWidth": 1180,
+    "imageHeight": 632,
+    "imageLayout": "wide"
+   },
+   {
+    "number": 34,
+    "title": "両方がトップページを直したいときは？",
+    "intro": "チャットで　Aは案内欄の追加、Bは配置変更を提案したとします。",
+    "body": [
+     {
+      "type": "code",
+      "text": "トップページの変更を保留してください。AとBに既存の案内欄を使えるか、最低限どのファイルを変更するかを聞いてください。提案を比較し、検索と計算の機能を残してください。トップページの変更が必要なら理由を説明し、私の確認後に取りまとめ役だけが一度編集してください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "ひな形には案内欄があります。更新後、検索と送料無料の案内をもう一度試します。"
+     }
+    ]
+   },
+   {
+    "number": 35,
+    "title": "例3　接客の回答とカートの金額が違う",
+    "intro": "チャットで　support-labを別のプロジェクトとして開き、index.htmlをダブルクリックします。演習用に誤りを1つ残してあります。",
+    "body": [
+     {
+      "type": "code",
+      "text": "Orcaで2つの担当に調査を依頼します。まだ編集しません。ノートと万年筆を1点ずつ入れてORCA100を適用します。Aは買い手としてカートと明細を比較し、Bは「合計を確認」の回答が参照する金額を追跡します。それぞれの根拠と、直すべき箇所を報告してください。画面を操作できない場合は未確認と書いてください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "カートと明細は1,010元ですが、接客の回答は1,050元です。割引前の小計を参照しているためです。"
+     }
+    ]
+   },
+   {
+    "number": 36,
+    "title": "Bが修正し、Aが別の買い物でも確認する",
+    "intro": "チャットで　調査した会話を続け、作業の順序を指定します。",
+    "body": [
+     {
+      "type": "code",
+      "text": "Bは接客の回答が参照する金額だけを直し、送料の規則を変えずにカートの最終合計を使ってください。Bの保存後にAが開き直し、元の組み合わせで確認します。次にノートを外し、万年筆とクーポンを残して再度質問します。2回ともカート、明細、回答を比較してください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "最初は3か所とも1,010元、次は590元です。異なる場合はどの買い物のどの画面か報告してもらいます。"
+     }
+    ]
+   },
+   {
+    "number": 37,
+    "title": "取りまとめ役に結果を整理してもらう",
+    "intro": "チャットで　確認したいプロジェクトに戻り、元の取りまとめ役のチャットで依頼します。",
+    "body": [
+     {
+      "type": "code",
+      "text": "今回の分担結果を、担当ごとに1行で整理してください。担当範囲、変更点、確認の根拠、未確認の点を含めます。作業完了とテスト合格を区別し、最後に開くファイルと最短の確認手順を書いてください。ローカルに保存し、公開はしないでください。",
+      "language": "orca-chat",
+      "label": "エージェントへの依頼"
+     },
+     {
+      "type": "text",
+      "text": "報告例は「Bが回答を修正。Aは1,010元を確認。590元のケースは未確認」です。2回目の確認が残っています。"
+     }
+    ]
+   },
+   {
+    "number": 38,
+    "title": "自動で割り当てられないときはチャットを2つ開く",
+    "intro": "team-shopでチャットを2つ開き、同じフォルダーであることを確認します。自分で結果を引き継ぎます。",
+    "body": [
+     {
+      "type": "text",
+      "text": "タブAで「search.cssだけを変更し、スマホで検索欄とクリアボタンを横並びにしてください。変更点も教えてください」と頼みます。"
+     },
+     {
+      "type": "text",
+      "text": "タブBで「search.jsだけを変更し、商品名で絞り込み、該当なしの表示とクリアで全3商品に戻す動作を作ってください。カートは変えません」と頼みます。"
+     },
+     {
+      "type": "text",
+      "text": "index.htmlで万年筆を検索してクリアします。ボタンの配置はAに、検索結果の誤りはBに伝えます。"
+     },
+     {
+      "type": "reference",
+      "text": "https://orca.dev/docs/agents/native-chat",
+      "label": "公式ドキュメント"
+     }
+    ]
+   },
+   {
+    "number": 39,
     "title": "別のPCで何をしたいか決める",
     "intro": "買い物を試すだけならファイルを渡せば十分です。",
     "body": [
@@ -2351,7 +3185,7 @@
     "imageLayout": "compact"
    },
    {
-    "number": 28,
+    "number": 40,
     "title": "本物のLLMはいつ必要？",
     "intro": "「値引きしたのに、なぜ別の料金が増えたの？」という聞き方もあります。",
     "body": [
@@ -2370,7 +3204,7 @@
     ]
    },
    {
-    "number": 29,
+    "number": 41,
     "title": "発展版の起動を頼む",
     "intro": "チャットで　展開したadvancedを開き、説明を読みます。ここではOllamaが準備済みのPCを使います。",
     "body": [
@@ -2387,7 +3221,7 @@
     ]
    },
    {
-    "number": 30,
+    "number": 42,
     "title": "別のサイトにも応用する",
     "intro": "チャットで　使う人、操作、制限、確認方法を1つの依頼にまとめます。",
     "body": [
