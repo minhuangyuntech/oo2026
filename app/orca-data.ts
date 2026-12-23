@@ -1,144 +1,109 @@
 export const orcaInfo = {
   "zh": {
-    "title": "Orca 多代理與跨電腦協作",
-    "summary": "以島日文具電商網站為例，讓不同代理分別檢查購物車、計價與 LLM 客服，再從筆電連到工作站，核對兩台電腦上的成果。",
-    "tag": "Orca · 多代理 · SSH",
+    "summary": "從一句需求開始，用對話做出島日文具。先逛範例商店，再請代理建立商品頁、購物車和客服，逐步對照畫面修正。",
+    "tag": "Orca · 用自然語言做網站",
     "outcomes": [
-      "用獨立工作樹分配任務，追蹤代理回報",
-      "分辨 SSH 開發、遠端配對與跨機派工",
-      "驗證折扣後的運費和客服回答"
-    ]
+      "用自己的話描述商品頁與購物流程",
+      "根據畫面請代理修改並保留原有功能",
+      "核對折扣、運費和客服回答"
+    ],
+    "title": "用 Orca 說出你想做的網站"
   },
   "en": {
-    "title": "Orca across multiple agents and computers",
-    "summary": "Build Shimabi Stationery with coding agents. Check cart pricing and LLM support, connect a laptop to a workstation and verify the results on both.",
-    "tag": "Orca · Agents · SSH",
+    "summary": "Try Shimabi Stationery, then describe your own site in chat. Ask an agent to build the catalog, cart and support features. Review the preview after each change.",
+    "tag": "Orca · Building a site in chat",
     "outcomes": [
-      "Assign separate worktrees and track worker reports",
-      "Choose between SSH, server pairing and remote dispatch",
-      "Verify discounted shipping and the assistant’s reply"
-    ]
+      "Describe the products and the shopping flow",
+      "Ask for precise changes to a preview",
+      "Check discounts, shipping and support answers"
+    ],
+    "title": "Build a shop by talking to an agent in Orca"
   },
   "ja": {
-    "title": "Orcaで複数のエージェントとPCを連携",
-    "summary": "島日文具のオンラインショップを題材に、カート、送料計算、LLM接客を分担します。ノートPCから作業用PCに接続し、両方の結果を確認します。",
-    "tag": "Orca · エージェント · SSH",
+    "summary": "島日文具を試し、チャットで商品ページ、カート、接客機能を作ります。プレビューを見て、直したい点を具体的に伝えます。",
+    "tag": "Orca · 会話でサイト制作",
     "outcomes": [
-      "作業ツリーを分けて進捗と結果を追う",
-      "SSH、ペアリング、別PCへの割り当てを使い分ける",
-      "割引後の送料と接客の回答を照合する"
-    ]
+      "商品の見せ方と購入の流れを言葉にする",
+      "画面を見ながら修正箇所を指定する",
+      "割引、送料、接客の回答を確認する"
+    ],
+    "title": "Orcaで対話しながらお店を作る"
   }
 };
 export const orcaRanges = [
   [
     1,
-    8
+    5
   ],
   [
-    9,
-    16
+    6,
+    10
   ],
   [
-    17,
-    32
+    11,
+    15
   ],
   [
-    33,
-    45
+    16,
+    20
   ],
   [
-    46,
-    53
+    21,
+    25
   ],
   [
-    54,
-    61
-  ],
-  [
-    62,
-    74
-  ],
-  [
-    75,
-    84
-  ],
-  [
-    85,
-    91
-  ],
-  [
-    92,
-    105
-  ],
-  [
-    106,
-    117
+    26,
+    30
   ]
 ];
 export const orcaChapters = {
   "zh": [
-    "島日文具的開發任務",
-    "安裝與新版繁中介面",
-    "工作樹與平行工作區",
-    "多代理編排與任務交接",
-    "兩台電腦如何連線",
-    "用遠端 Orca 伺服器接續工作",
-    "跨電腦派工與程式交接",
-    "分工建立文具商店",
-    "客服如何查詢商店資料",
-    "整合網站與模型服務",
-    "比較代理成果與驗收"
+    "從對話開始",
+    "第一版商品頁",
+    "購物車與優惠碼",
+    "畫面修改與結帳",
+    "讓客服讀懂購物車",
+    "選讀：多人分工與 LLM 客服"
   ],
   "en": [
-    "The Shimabi Stationery project",
-    "Installation and interface",
-    "Worktrees and parallel work",
-    "Orchestration and handoffs",
-    "Connect two computers",
-    "Resume on a Remote Orca Server",
-    "Remote dispatch and code sharing",
-    "Build the shop in parallel",
-    "Connect the assistant to store data",
-    "Integrate the site and model services",
-    "Compare and verify agent work"
+    "Start with a conversation",
+    "The first storefront",
+    "Cart and coupons",
+    "Design changes and checkout",
+    "Support that reads the cart",
+    "Optional collaboration and LLM support"
   ],
   "ja": [
-    "島日文具の開発課題",
-    "導入と画面の見方",
-    "作業ツリーと並行作業",
-    "エージェントの編成と引き継ぎ",
-    "2台のPCを接続する",
-    "リモートOrcaサーバーで作業を再開",
-    "別のPCへの割り当てとコードの受け渡し",
-    "文具店の分担開発",
-    "商品データと接客の連携",
-    "サイトとモデルの統合",
-    "変更の比較と検証"
+    "会話から始める",
+    "最初の商品ページ",
+    "カートとクーポン",
+    "画面の修正と注文確認",
+    "カートを参照する接客機能",
+    "発展編　分担とLLM接客"
   ]
 };
 export const orcaResourceNote = {
-  "zh": "完整版共 117 頁，另附 30 頁操作圖解。解壓縮專案後，請先閱讀「開始使用.md」。Python 3.10 以上即可啟動，demo 模式免金鑰。",
-  "en": "The 117-slide deck includes a separate 30-page visual guide. Screenshots retain the original Chinese or English UI. Extract the ZIP and read START.md. Demo mode requires Python 3.10+ and no key.",
-  "ja": "全117枚のスライドと別冊30ページの図解ガイド。画面は原版の繁体字中国語または英語です。ZIPを展開して「はじめに.md」をお読みください。デモはPython 3.10以上で動き、キーは不要です。"
+  "zh": "前 25 頁用對話完成網站，最後 5 頁選讀。解壓縮 ZIP 後雙擊 shop.html 即可試逛，不需安裝。請在 Orca 開啟 my-shop 製作自己的版本。進階版與原技術參考收在 advanced。",
+  "en": "Build the site in 25 slides, followed by 5 optional slides. Extract the ZIP and double-click shop.html to try the shop without installing anything. Open my-shop in Orca to build your version. The advanced folder includes the original technical reference.",
+  "ja": "最初の25枚でお店を作り、最後の5枚は発展編です。ZIPを展開してshop.htmlをダブルクリックすると、インストール不要で試せます。Orcaでmy-shopを開いて自分のサイトを作ります。従来の技術資料はadvancedにあります。"
 };
 export const orcaLabels = {
   "zh": [
-    "完整投影片 PPTX",
-    "完整教材 PDF",
+    "投影片 PPTX",
+    "教材 PDF",
     "操作圖解 PDF",
-    "電商網站與 Git 範例 ZIP"
+    "範例商店與對話範本 ZIP"
   ],
   "en": [
-    "Full slides PPTX",
-    "Full slides PDF",
+    "Slides PPTX",
+    "Slides PDF",
     "Visual guide PDF",
-    "Shop and Git project ZIP"
+    "Shop and prompts ZIP"
   ],
   "ja": [
-    "全スライド PPTX",
-    "全スライド PDF",
+    "スライド PPTX",
+    "教材 PDF",
     "図解ガイド PDF",
-    "ショップとGitのサンプル ZIP"
+    "お店と依頼文の例 ZIP"
   ]
 };

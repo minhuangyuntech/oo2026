@@ -60,11 +60,14 @@ for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/
     assert BASE+prefix+'/orca/' in home.links
     orca=pages[prefix+'/orca/']
     assert all(BASE+p+'/orca/' in orca.links for p in ['', '/en', '/ja'])
-    assert {f'chapter-{n}' for n in range(1,12)} <= orca.ids
+    assert {f'chapter-{n}' for n in range(1,7)} <= orca.ids
     slides=orca_lessons[locale]['slides']
-    assert [s['number'] for s in slides]==list(range(1,118))
+    assert [s['number'] for s in slides]==list(range(1,31))
     images={BASE+s['image'] for s in slides if s.get('image')}
-    assert len(images)==24 and images <= set(orca.assets)
+    assert len(images)==10 and images <= set(orca.assets)
+    demo=f'orca-demo-{locale}.html'
+    assert BASE+'/materials/'+demo in orca.links
+    assert all(b['language']=='orca-chat' for x in slides for b in x['body'] if b['type']=='code')
     for name in (f'orca-{locale}.pptx', f'orca-{locale}.pdf', f'orca-guide-{locale}.pdf', f'orca-shop-{locale}.zip'):
         assert BASE+'/materials/'+name in orca.links
         file=OUT/'materials'/name
@@ -74,8 +77,10 @@ for locale, prefix, html_lang in [('zh','','zh-Hant'),('en','/en','en'),('ja','/
             with zipfile.ZipFile(file) as z:
                 assert z.testzip() is None
                 if name.endswith('.pptx'):
-                    assert sum(bool(re.fullmatch(r'ppt/slides/slide\d+\.xml',p)) for p in z.namelist())==117
+                    assert sum(bool(re.fullmatch(r'ppt/slides/slide\d+\.xml',p)) for p in z.namelist())==30
                 else:
+                    assert z.read('shop.html') == (OUT/'materials'/demo).read_bytes()
+                    assert 'my-shop/README.txt' in z.namelist()
                     assert any(p.endswith('island-shop.bundle') for p in z.namelist())
                     assert any(p.endswith('/island-shop/server.py') for p in z.namelist())
     for week in units:
